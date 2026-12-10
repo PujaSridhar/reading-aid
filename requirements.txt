@@ -1,0 +1,15 @@
+numpy
+pillow
+opencv-python-headless
+onnxruntime
+onnx
+rapidocr>=3.10
+tesserocr
+espeakng-loader
+easyocr
+torch
+torchvision
+pytorch-lightning
+timm
+nltk
+pyyaml

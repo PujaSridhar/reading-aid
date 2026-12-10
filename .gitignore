@@ -1,0 +1,6 @@
+third_party/
+__pycache__/
+*.ckpt
+*.pth
+data/synth/
+results/*.wav
