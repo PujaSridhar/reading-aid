@@ -1,0 +1,110 @@
+{
+ "parseq": {
+  "reader": "indicphotoocr_parseq_marathi",
+  "settings": {
+   "unclip": 1.8,
+   "pad": 0.12,
+   "merge": false,
+   "split": true
+  },
+  "photos": 3,
+  "words": 15,
+  "word_recall": 0.467,
+  "word_precision": 0.333,
+  "cer": 1.239,
+  "signs_all_right": 0.667,
+  "ms_per_photo_median": 2246,
+  "rows": [
+   {
+    "photo": "image_141.jpg",
+    "truth": "राजीव चौक | बाराखम्बा रोड | मण्डी हाऊस",
+    "read": "राजीव चौक बाराखम्बा रोड मण्डी हाऊस | रिभां ८१०७ जिगाची 1005९ | िहार्भीगां0र २०वर्ष",
+    "found": "6/6"
+   },
+   {
+    "photo": "image_1164.jpg",
+    "truth": "पीतमपुरा",
+    "read": "पीतमपुरा | शिंभागऴप्र | 04",
+    "found": "1/1"
+   },
+   {
+    "photo": "image_88.jpg",
+    "truth": "आनन्द विहार आई एस बी टी | मेट्रो स्टेशन",
+    "read": "आनन्दविहारावजीकची | मेट्रोस्टेशन | 40ग्वांऐ 1111वा 158ा | 110110 5100100 | गेटनं३ | 64ा1 03",
+    "found": "0/8"
+   }
+  ]
+ },
+ "easyocr": {
+  "reader": "easyocr_devanagari",
+  "settings": {
+   "unclip": 1.8,
+   "pad": 0.12,
+   "merge": false,
+   "split": false
+  },
+  "photos": 3,
+  "words": 15,
+  "word_recall": 1.0,
+  "word_precision": 0.833,
+  "cer": 0.09,
+  "signs_all_right": 1.0,
+  "ms_per_photo_median": 4043,
+  "rows": [
+   {
+    "photo": "image_141.jpg",
+    "truth": "राजीव चौक | बाराखम्बा रोड | मण्डी हाऊस",
+    "read": "राजीव चौक बाराखम्बा रोड मण्डी हाऊस | Rajiv Chowk Mandi House | Barakhamba Road",
+    "found": "6/6"
+   },
+   {
+    "photo": "image_1164.jpg",
+    "truth": "पीतमपुरा",
+    "read": "पीतमपुरा | Pitampura | CA",
+    "found": "1/1"
+   },
+   {
+    "photo": "image_88.jpg",
+    "truth": "आनन्द विहार आई एस बी टी | मेट्रो स्टेशन",
+    "read": "आनन्द विहार (आई एस बी टी) | मेट्रो स्टेशन | 7 Anand Vihar (ISBT) | Metro Station | गेट न॰.३ | GATE No. 3",
+    "found": "8/8"
+   }
+  ]
+ },
+ "tesseract": {
+  "reader": "tesseract_hin_fast",
+  "settings": {
+   "unclip": 1.8,
+   "pad": 0.12,
+   "merge": false,
+   "split": false
+  },
+  "photos": 3,
+  "words": 15,
+  "word_recall": 0.867,
+  "word_precision": 0.351,
+  "cer": 0.955,
+  "signs_all_right": 0.667,
+  "ms_per_photo_median": 1335,
+  "rows": [
+   {
+    "photo": "image_141.jpg",
+    "truth": "राजीव चौक | बाराखम्बा रोड | मण्डी हाऊस",
+    "read": "राजीव चौक बाराखम्बा रोड मण्डी हाऊस | २िग्रॉं४ (0४ |भा0त 005९ | ४: 5॥ (५६५",
+    "found": "6/6"
+   },
+   {
+    "photo": "image_1164.jpg",
+    "truth": "पीतमपुरा",
+    "read": "पीतमपुरा | शंएशाण[एणाव | 08,",
+    "found": "1/1"
+   },
+   {
+    "photo": "image_88.jpg",
+    "truth": "आनन्द विहार आई एस बी टी | मेट्रो स्टेशन",
+    "read": "आनन्द विहार (आई एस बी टी) । । | हैं ॥.00 ४४97४ (587) क् | |/९(॥ं 5गांंणा | गेट नं.३ | ७»६ |५०. 3",
+    "found": "6/8"
+   }
+  ]
+ }
+}

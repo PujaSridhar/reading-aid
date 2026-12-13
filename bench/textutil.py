@@ -37,20 +37,45 @@ def score(pairs):
 
 
 import re
-_KN_LETTER = r"[ಀ-಼ಾ-ೖೝ-ೣ]"  # Kannada letters and signs, not digits
+from langs import LANGS
 
 
-def cleanup(s: str) -> str:
+def _ranges(lang):
+    b = LANGS[lang]["block"]
+    c = lambda lo, hi: f"\\u{b + lo:04x}-\\u{b + hi:04x}"
+    letter = f"[{c(0x00, 0x65)}{c(0x70, 0x7F)}]"          # letters and signs, not digits
+    signs = f"[{c(0x01, 0x03)}{c(0x3C, 0x3C)}{c(0x3E, 0x4D)}{c(0x55, 0x57)}{c(0x62, 0x63)}]"
+    return letter, signs, chr(b + 0x66), chr(b + 0x02), f"[{c(0x00, 0x7F)}]"
+
+
+def cleanup(s: str, lang: str = "kn") -> str:
     """Post-process a recogniser's output before scoring or speaking.
 
-    1. Kannada digit zero (U+0CE6) after a Kannada letter is almost always
-       the anusvara (U+0C82): the two glyphs look the same, so readers mix
-       them up, and a speech engine would say "zero".
-    2. Drop short stray tokens with no letters or digits at all ("^", "~"),
-       which come from board edges.
+    1. The script's digit zero after a letter is almost always the anusvara
+       (Kannada U+0CE6 vs U+0C82, Devanagari U+0966 vs U+0902, and so on):
+       the glyphs look alike, readers mix them up, and speech would say "zero".
+       Tamil has no anusvara in normal use, so it is left alone.
+    2. Drop short stray tokens with no letters or digits ("^", "~") from board edges,
+       and tokens that are only vowel signs.
     """
+    letter, signs, zero, anusvara, anyc = _ranges(lang)
     s = norm(s)
-    s = re.sub(rf"(?<={_KN_LETTER})೦", "ಂ", s)
-    toks = [t for t in s.split() if re.search(r"[ಀ-೿\w]", t) and not (len(t) == 1 and not re.search(_KN_LETTER, t) and not t.isdigit())]
-    toks = [t for t in toks if not re.fullmatch(r"[\u0c81-\u0c83\u0cbc\u0cbe-\u0cd6]+", t)]  # lone vowel signs
+    if lang == "kn":
+        # Old sign-painting style writes the "r" of a cluster (arkavattu) after it, a
+        # mark that looks like the Kannada digit nine: ಗಾಡ್೯ -> ಗಾರ್ಡ್, ಪಾಕಿ೯೦ಗ್ -> ಪಾರ್ಕಿಂಗ್
+        s = re.sub(r"([\u0c95-\u0cb9](?:\u0ccd[\u0c95-\u0cb9])*)([\u0cbe-\u0ccc\u0cd5\u0cd6]*)(\u0ccd?)\u0cef",
+                   "\u0cb0\u0ccd\\1\\2\\3", s)
+    if lang != "ta":
+        s = re.sub(f"(?<={letter}){zero}", anusvara, s)
+    toks = [t for t in s.split() if re.search(f"({anyc}|\\w)", t)
+            and not (len(t) == 1 and not re.search(letter, t) and not t.isdigit())]
+    toks = [t for t in toks if not re.fullmatch(f"{signs}+", t)]
     return " ".join(toks)
+
+
+_PUNCT = re.compile(r"[^\w\s\u0900-\u0d7f]")
+
+
+def strip_punct(s: str) -> str:
+    """For scoring real photos: drop punctuation such as . , & on both sides."""
+    return " ".join(_PUNCT.sub(" ", norm(s)).split())

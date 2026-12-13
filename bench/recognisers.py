@@ -1,18 +1,19 @@
-"""Kannada word recognisers behind one interface: rec(PIL.Image) -> str.
+"""Word recognisers for Indian languages behind one interface: rec(PIL.Image) -> str.
 
 Models are loaded from paths you pass in; nothing is downloaded here.
 """
+import io
 import os, sys
 import numpy as np
 from PIL import Image
 
 
 class Tesseract:
-    """Tesseract 5 LSTM, tessdata_fast kan (3.6 MB). Built for printed pages."""
-    name = "tesseract_kan_fast"
+    """Tesseract 5 LSTM, tessdata_fast (kan is 3.6 MB). Built for printed pages."""
 
     def __init__(self, tessdata_dir, lang="kan"):
         import tesserocr
+        self.name = f"tesseract_{lang}_fast"
         self.api = tesserocr.PyTessBaseAPI(path=tessdata_dir, lang=lang,
                                            psm=tesserocr.PSM.SINGLE_LINE)
         self.size_mb = os.path.getsize(os.path.join(tessdata_dir, f"{lang}.traineddata")) / 1e6
@@ -26,16 +27,30 @@ class Tesseract:
         return self.api.GetUTF8Text().strip()
 
 
-class EasyOCRKannada:
-    """EasyOCR 'kannada_g2' CRNN (15 MB .pth), recogniser only."""
-    name = "easyocr_kannada_g2"
+def _fix_easyocr_tamil():
+    """EasyOCR's tamil.pth (143 classes) was trained on the full ta_char.txt, but the
+    package config lists only 126 characters (no vowel signs, no va/sha/sa/ha), so the
+    model will not load. Rebuild the list the way the other scripts do."""
+    import easyocr, easyocr.config as c
+    m = c.recognition_models["gen1"]["tamil_g1"]
+    path = os.path.join(os.path.dirname(easyocr.__file__), "character", "ta_char.txt")
+    ta = [x for x in open(path, encoding="utf-8").read().split("\n") if x]
+    base = "".join(ch for ch in m["characters"] if not 0x0B80 <= ord(ch) <= 0x0BFF)
+    m["characters"] = base + "".join(ta)
 
-    def __init__(self, model_dir):
+
+class EasyOCR:
+    """EasyOCR CRNN recogniser only (Kannada g2 is 15 MB). lang e.g. "kn", "hi", "ta"."""
+
+    def __init__(self, model_dir, lang="kn", weights="kannada.pth"):
         import easyocr
-        self.r = easyocr.Reader(["kn", "en"], gpu=False, detector=False,
+        if lang == "ta":
+            _fix_easyocr_tamil()
+        self.name = f"easyocr_{os.path.splitext(weights)[0]}"
+        self.r = easyocr.Reader([lang, "en"], gpu=False, detector=False,
                                 model_storage_directory=model_dir, download_enabled=False,
                                 verbose=False)
-        self.size_mb = os.path.getsize(os.path.join(model_dir, "kannada.pth")) / 1e6
+        self.size_mb = os.path.getsize(os.path.join(model_dir, weights)) / 1e6
 
     def __call__(self, img):
         a = np.asarray(img.convert("RGB"))
@@ -44,20 +59,69 @@ class EasyOCRKannada:
         return " ".join(out).strip()
 
 
-class ParseqKannada:
-    """IndicPhotoOCR (IIT Jodhpur) PARSeq Kannada, 23.8M params.
+def load_ckpt(path):
+    """Read a Lightning checkpoint without running any code from it.
+
+    Most PARSeq checkpoints load with torch.load(weights_only=True). Some
+    (hi, mr, te, ml, bn) also store a learning-rate scheduler that the
+    safe loader refuses. For those we unpickle with a whitelist of plain
+    containers and tensors, and anything else becomes an inert stub.
+    """
+    import torch
+    try:
+        return torch.load(path, map_location="cpu", weights_only=True)
+    except Exception:
+        pass
+    import pickle, zipfile, collections
+    import numpy as np
+    z = zipfile.ZipFile(path)
+    pkl = [n for n in z.namelist() if n.endswith("/data.pkl")][0]
+    root = pkl[:-len("data.pkl")]
+    dtypes = {"FloatStorage": torch.float32, "HalfStorage": torch.float16,
+              "LongStorage": torch.int64, "IntStorage": torch.int32,
+              "BoolStorage": torch.bool, "DoubleStorage": torch.float64,
+              "ByteStorage": torch.uint8, "BFloat16Storage": torch.bfloat16}
+
+    class Stub:
+        def __init__(self, *a, **k): pass
+        def __call__(self, *a, **k): return None
+        def __setstate__(self, st): pass
+
+    def rebuild(storage, offset, size, stride, *rest):
+        return torch.as_strided(storage, size, stride, offset).clone()
+
+    class U(pickle.Unpickler):
+        def find_class(self, mod, name):
+            if (mod, name) == ("collections", "OrderedDict"):
+                return collections.OrderedDict
+            if (mod, name) == ("torch._utils", "_rebuild_tensor_v2"):
+                return rebuild
+            if mod == "torch" and name in dtypes:
+                return name
+            return Stub()
+
+        def persistent_load(self, pid):
+            _, stype, key, _loc, _n = pid
+            dt = dtypes[stype] if isinstance(stype, str) else torch.float32
+            raw = bytearray(z.read(f"{root}data/{key}"))
+            return torch.frombuffer(raw, dtype=dt)
+
+    return U(io.BytesIO(z.read(pkl))).load()
+
+
+class Parseq:
+    """IndicPhotoOCR (IIT Jodhpur) PARSeq, one checkpoint per language (Kannada: 23.8M params).
 
     Loaded WITHOUT unpickling: weights via torch.load(weights_only=True),
     model built from the repo's own PARSeq class.
     """
-    name = "indicphotoocr_parseq_kn"
-
     def __init__(self, ckpt, ipocr_repo):
         import torch
+        self.name = "indicphotoocr_parseq_" + os.path.splitext(os.path.basename(ckpt))[0]
         sys.path.insert(0, ipocr_repo)
         from IndicPhotoOCR.utils.strhub.models.parseq.system import PARSeq
         from torchvision import transforms as T
-        ck = torch.load(ckpt, map_location="cpu", weights_only=True)
+        ck = load_ckpt(ckpt)
         hp = dict(ck["hyper_parameters"])
         self.model = PARSeq(**hp).eval()
         self.model.load_state_dict(ck["state_dict"])
@@ -73,3 +137,23 @@ class ParseqKannada:
             p = self.model(x).softmax(-1)
             preds, _ = self.model.tokenizer.decode(p)
             return self.model.charset_adapter(preds[0]).strip()
+
+
+# Names used by week 1 code
+EasyOCRKannada = EasyOCR
+ParseqKannada = Parseq
+
+
+def build(kind, lang, tessdata="", easyocr_dir="", parseq_dir="", ipocr_repo=""):
+    """Make a recogniser for a language from the folders that hold the weights."""
+    from langs import LANGS
+    L = LANGS[lang]
+    if kind == "tesseract":
+        return Tesseract(tessdata, L["tess"])
+    if kind == "easyocr":
+        if not L["easyocr"]:
+            raise ValueError(f"EasyOCR has no {L['name']} model")
+        return EasyOCR(easyocr_dir, *L["easyocr"])
+    if kind == "parseq":
+        return Parseq(os.path.join(parseq_dir, L["parseq"] + ".ckpt"), ipocr_repo)
+    raise ValueError(kind)

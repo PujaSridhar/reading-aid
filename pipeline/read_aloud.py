@@ -7,11 +7,12 @@ Stages (all offline once models are on disk):
   2. Read each line: one of the Kannada recognisers in bench/recognisers.py
   3. Clean up (anusvara vs zero, stray marks)
   4. Speak: eSpeak NG Kannada voice to a WAV file
-Model paths come from env vars: TESSDATA, EASYOCR_DIR, PARSEQ_KN, IPOCR_REPO.
+Model paths come from env vars: TESSDATA, EASYOCR_DIR, PARSEQ_DIR, IPOCR_REPO.
+Languages: --lang kn (default), hi, mr, ta, te, ml, bn.
 """
 import argparse, json, os, sys, time
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 import cv2
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -20,6 +21,7 @@ sys.path.insert(0, HERE)
 from textutil import cleanup  # noqa: E402
 import recognisers as R  # noqa: E402
 from tts_espeak import synth_to_wav  # noqa: E402
+from langs import LANGS  # noqa: E402
 
 
 def drop_fragments(boxes):
@@ -60,6 +62,44 @@ def order_boxes(boxes):
     if cur:
         lines.append(sorted(cur, key=lambda t: t[1]))
     return [[c[2] for c in ln] for ln in lines]
+
+
+def _order_pts(pts):
+    """Corners as top-left, top-right, bottom-right, bottom-left."""
+    pts = np.asarray(pts, dtype=np.float32)
+    s, d = pts.sum(1), np.diff(pts, axis=1).ravel()
+    return np.float32([pts[s.argmin()], pts[d.argmin()], pts[s.argmax()], pts[d.argmax()]])
+
+
+def merge_overlaps(line, min_overlap=0.5):
+    """Join boxes on one line that overlap sideways.
+
+    On real signs the detector sometimes cuts one big word into two
+    overlapping boxes; reading both gives a word and a half twice.
+    """
+    line = [np.asarray(q, dtype=np.float32) for q in line]
+    merged = True
+    while merged and len(line) > 1:
+        merged = False
+        for i in range(len(line) - 1):
+            a, b = line[i], line[i + 1]
+            ov = min(a[:, 0].max(), b[:, 0].max()) - max(a[:, 0].min(), b[:, 0].min())
+            narrow = min(np.ptp(a[:, 0]), np.ptp(b[:, 0]))
+            if ov > min_overlap * narrow:
+                box = cv2.boxPoints(cv2.minAreaRect(np.concatenate([a, b])))
+                line[i:i + 2] = [_order_pts(box)]
+                merged = True
+                break
+    return line
+
+
+def pad_image(img, frac=0.12):
+    """Add a plain border so text that fills the photo is still found."""
+    h, w = img.shape[:2]
+    p = int(frac * max(h, w))
+    edge = np.concatenate([img[0], img[-1], img[:, 0], img[:, -1]])
+    col = [int(v) for v in np.median(edge, axis=0)]
+    return cv2.copyMakeBorder(img, p, p, p, p, cv2.BORDER_CONSTANT, value=col)
 
 
 def crop_quad(img, q, pad=0.08):
@@ -122,29 +162,36 @@ def split_words(crop: Image.Image, min_gap=0.14):
 
 
 class Reader:
-    def __init__(self, rec="parseq", split=None):
+    def __init__(self, rec="parseq", lang="kn", split=None, unclip=1.8, pad=0.12, merge=False):
+        self.lang = lang
         self.split = (rec == "parseq") if split is None else split
-        self.unclip = 2.0
+        self.unclip, self.pad, self.merge = unclip, pad, merge
         from rapidocr import RapidOCR
         self.det = RapidOCR()
-        self.rec = {"parseq": lambda: R.ParseqKannada(os.environ["PARSEQ_KN"], os.environ["IPOCR_REPO"]),
-                    "easyocr": lambda: R.EasyOCRKannada(os.environ["EASYOCR_DIR"]),
-                    "tesseract": lambda: R.Tesseract(os.environ["TESSDATA"])}[rec]()
+        env = os.environ.get
+        self.rec = R.build(rec, lang, env("TESSDATA", ""), env("EASYOCR_DIR", ""),
+                           env("PARSEQ_DIR", ""), env("IPOCR_REPO", ""))
 
     def read(self, path):
         t0 = time.perf_counter()
-        img = np.array(Image.open(path).convert("RGB"))
+        img = np.array(ImageOps.exif_transpose(Image.open(path)).convert("RGB"))
         # Larger unclip so Kannada subscript letters (ottakshara) stay inside the box
         d = self.det(img, use_det=True, use_cls=False, use_rec=False, unclip_ratio=self.unclip)
+        if self.pad and d.boxes is None:
+            # Nothing found: often the sign fills the whole photo. Add a border and look again.
+            img = pad_image(img, self.pad)
+            d = self.det(img, use_det=True, use_cls=False, use_rec=False, unclip_ratio=self.unclip)
         t1 = time.perf_counter()
         boxes = [] if d.boxes is None else list(d.boxes)
         lines = []
         for ln in order_boxes(boxes):
+            if self.merge:
+                ln = merge_overlaps(ln)
             words = []
             for q in ln:
                 c = crop_quad(img, q)
                 for wc in (split_words(c) if self.split else [c]):
-                    words.append(cleanup(self.rec(wc)))
+                    words.append(cleanup(self.rec(wc), self.lang))
             words = [w for w in words if w]
             if words:
                 lines.append(" ".join(words))
@@ -157,18 +204,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("photo", nargs="+")
     ap.add_argument("--rec", default="parseq")
+    ap.add_argument("--lang", default="kn")
     ap.add_argument("--wav_dir", default=None)
     ap.add_argument("--threads", type=int, default=1)
     a = ap.parse_args()
     import torch; torch.set_num_threads(a.threads)
-    rd = Reader(a.rec)
+    rd = Reader(a.rec, a.lang)
     for p in a.photo:
         r = rd.read(p)
         text = ". ".join(r["lines"])
         if a.wav_dir and text:
             os.makedirs(a.wav_dir, exist_ok=True)
             wav = os.path.join(a.wav_dir, os.path.splitext(os.path.basename(p))[0] + f"_{a.rec}.wav")
-            t = time.perf_counter(); r["audio_s"] = round(synth_to_wav(text, wav), 2)
+            t = time.perf_counter(); r["audio_s"] = round(synth_to_wav(text, wav, voice=LANGS[a.lang]["espeak"]), 2)
             r["ms_speak"] = round(1000 * (time.perf_counter() - t)); r["wav"] = wav
         r["photo"] = os.path.basename(p); r["text"] = text
         print(json.dumps(r, ensure_ascii=False), flush=True)

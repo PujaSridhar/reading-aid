@@ -4,3 +4,4 @@ __pycache__/
 *.pth
 data/synth/
 results/*.wav
+data/real_kn/src/

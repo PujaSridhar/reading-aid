@@ -1,12 +1,14 @@
-"""Render a SYNTHETIC Kannada word-image test set (cropped words).
+"""Render a SYNTHETIC word-image test set (cropped words) for one language.
 
-This is a stand-in until real photos arrive. It is useful for comparing
-recognisers against each other, not for claiming real-world accuracy.
+Useful for comparing recognisers against each other, not for claiming
+real-world accuracy (see bench/eval_real.py for real photos).
 
-Two splits:
+Three splits:
   clean  - flat text, good contrast, slight rotation
   street - blur, perspective, low light, JPEG, noise, LED-style boards
-Usage: python bench/make_synth.py --fonts DIR --words FILE [--extra FILE] --out DIR --n 300
+  hard   - street plus a glare spot, very dim light, or a medicine-strip look
+           (grey print on shiny silver foil)
+Usage: python bench/make_synth.py --lang hi --fonts DIR --words FILE [--extra FILE] --out DIR
 """
 import argparse, json, random, os, glob
 import numpy as np
@@ -15,21 +17,25 @@ import cv2
 
 
 def load_words(path, extra, n_extra, rng):
-    words = [w.strip() for w in open(path, encoding="utf-8") if w.strip()]
+    # PARSeq reads at most 25 characters, so very long phrases are left out for every reader
+    words = [w.strip() for w in open(path, encoding="utf-8") if 0 < len(w.strip()) <= 24]
     if extra and os.path.exists(extra):
         ex = [w.strip() for w in open(extra, encoding="utf-8") if 2 <= len(w.strip()) <= 14]
         words += rng.sample(ex, min(n_extra, len(ex)))
     return words
 
 
+LANG = "kn"
+
+
 def render(text, font_path, size, fg, bg, rng):
     font = ImageFont.truetype(font_path, size, layout_engine=ImageFont.Layout.RAQM)
-    l, t, r, b = font.getbbox(text, language="kn")
+    l, t, r, b = font.getbbox(text, language=LANG)
     pad = int(size * 0.35)
     px = int(size * 0.6)  # extra side room so perspective never cuts letters
     w, h = r - l + 2 * px, b - t + 2 * pad
     img = Image.new("RGB", (w, h), bg)
-    ImageDraw.Draw(img).text((px - l, pad - t), text, font=font, fill=fg, language="kn")
+    ImageDraw.Draw(img).text((px - l, pad - t), text, font=font, fill=fg, language=LANG)
     return img
 
 
@@ -63,6 +69,28 @@ def degrade(img, rng, hard):
     return Image.fromarray(a)
 
 
+def foil(w, h, rng):
+    """Silver blister-pack foil: grey with a soft diagonal sheen and fine lines."""
+    x = np.linspace(0, 1, w)[None, :]; y = np.linspace(0, 1, h)[:, None]
+    sheen = np.exp(-((x + y * 0.6 - rng.uniform(0.2, 1.0)) ** 2) / 0.03)
+    base = 150 + 70 * sheen + 6 * np.sin(np.arange(w)[None, :] * 1.7)
+    return np.clip(np.repeat(base[:, :, None], 3, 2), 0, 255)
+
+
+def make_hard(img, rng, kind):
+    a = np.array(img).astype(np.float32)
+    h, w = a.shape[:2]
+    if kind == "glare":  # bright reflection over part of the word
+        cx, cy, r = rng.uniform(0.2, 0.8) * w, rng.uniform(0.2, 0.8) * h, rng.uniform(0.25, 0.5) * w
+        yy, xx = np.mgrid[0:h, 0:w]
+        g = np.exp(-((xx - cx) ** 2 + (yy - cy) ** 2) / (2 * (r / 2) ** 2))[:, :, None]
+        a = a * (1 - 0.85 * g) + 255 * 0.85 * g
+    elif kind == "dark":  # dim evening light: low contrast, strong noise
+        a = a * rng.uniform(0.15, 0.3) + rng.uniform(5, 20)
+        a = a + rng.normal(0, rng.uniform(6, 12), a.shape)
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+
 def colours(rng, hard):
     if not hard or rng.random() < 0.4:
         return (20, 20, 20), rng.choice([(250, 250, 245), (255, 236, 160), (230, 240, 255)])
@@ -80,8 +108,11 @@ def main():
     ap.add_argument("--extra")
     ap.add_argument("--n_extra", type=int, default=150)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--lang", default="kn")
     ap.add_argument("--seed", type=int, default=7)
     a = ap.parse_args()
+    global LANG
+    LANG = a.lang
     rng = random.Random(a.seed)
     nrng = np.random.default_rng(a.seed)
 
@@ -90,18 +121,30 @@ def main():
         choice = staticmethod(rng.choice); normal = staticmethod(nrng.normal)
 
     fonts = sorted(glob.glob(os.path.join(a.fonts, "**", "*.ttf"), recursive=True))
-    fonts = [f for f in fonts if "Italic" not in f and "Thambi" not in f]  # Thambi is a Tamil font
+    fonts = [f for f in fonts if "Italic" not in f]
     words = load_words(a.words, a.extra, a.n_extra, rng)
-    for split, hard in (("clean", False), ("street", True)):
+    for split, hard in (("clean", False), ("street", True), ("hard", True)):
         d = os.path.join(a.out, split); os.makedirs(d, exist_ok=True)
         labels = {}
         for i, w in enumerate(words):
             f = rng.choice(fonts)
             fg, bg = colours(rng, hard)
-            img = degrade(render(w, f, rng.randint(36, 64), fg, bg, rng), R, hard)
+            kind = None
+            if split == "hard":
+                kind = rng.choice(["glare", "dark", "foil"])
+                if kind == "foil":  # small grey print, like a tablet strip
+                    fg, bg = (rng.randint(40, 90),) * 3, (190, 190, 190)
+            size = rng.randint(22, 34) if kind == "foil" else rng.randint(36, 64)
+            img = render(w, f, size, fg, bg, rng)
+            if kind == "foil":
+                t = np.array(img).astype(np.float32); mask = (t.mean(2, keepdims=True) < 150)
+                t = np.where(mask, t, foil(t.shape[1], t.shape[0], rng)); img = Image.fromarray(t.astype(np.uint8))
+            img = degrade(img, R, hard)
+            if kind in ("glare", "dark"):
+                img = make_hard(img, R, kind)
             name = f"{split}_{i:04d}.png"
             img.save(os.path.join(d, name))
-            labels[name] = {"text": w, "font": os.path.basename(f)}
+            labels[name] = {"text": w, "font": os.path.basename(f), "kind": kind}
         json.dump(labels, open(os.path.join(d, "labels.json"), "w"), ensure_ascii=False, indent=1)
         print(split, len(labels))
 

@@ -1,46 +1,71 @@
-# Reading aid (Kannada first)
+# Reading aid for Indian languages
 
 An offline app that reads text aloud for blind and low-vision people in India:
 bus boards, medicine strips, shop signs. Point the phone, hear the words, no internet.
 
-Week 1 status (10 Dec 2026): a working pipeline on a laptop/cloud CPU, and a first
-benchmark of three open Kannada text readers. **Every score so far is on synthetic
-images**; no real photo of a Kannada sign has been tested yet.
+Status (13 Dec 2026): a working pipeline on a laptop or cloud CPU for **Kannada, Hindi,
+Marathi, Tamil, Telugu, Malayalam and Bengali**. On 32 real Bengaluru sign photos it
+had not been tuned on, it finds 67% of the Kannada words. Other languages are tested on
+synthetic images only (Hindi also on 3 real photos). Full numbers and what is real vs
+synthetic: [results/RESULTS.md](results/RESULTS.md).
 
 ## Pipeline
 
 ```
-photo -> find text lines -> cut into words -> read Kannada -> clean up -> speak
-         PP-OCRv6 det_small   (gap splitter)    see below      ಂ vs ೦    eSpeak NG kn
-         ONNX, 9.9 MB                                                    ~10 MB, offline
+photo -> find text lines -> cut into words -> read words -> clean up -> speak
+         PP-OCRv6 det_small   (gap splitter)    PARSeq,       ಂ vs ೦,    eSpeak NG
+         ONNX, 9.9 MB                           one model     ರ್ mark    ~10 MB, offline
+                                                per language
 ```
 
 ```bash
-./setup_models.sh            # downloads models into third_party/, prints env vars
-export TESSDATA=... EASYOCR_DIR=... PARSEQ_KN=... IPOCR_REPO=...
-python pipeline/read_aloud.py photo.jpg --rec easyocr --wav_dir out/
-python bench/make_synth.py --fonts third_party/gfonts/ofl --words data/kn_phrases.txt \
-    --extra <easyocr>/character/kn.txt --out data/synth
-python bench/run_bench.py --data data/synth/clean --data data/synth/street --out results/synth.json
+./setup_models.sh all        # or: ./setup_models.sh kn ta   (prints the env vars to export)
+export TESSDATA=... EASYOCR_DIR=... PARSEQ_DIR=... IPOCR_REPO=...
+
+# read a photo aloud
+python pipeline/read_aloud.py photo.jpg --lang ta --wav_dir out/
+
+# real photos: Kannada (86 Bengaluru photos, labels in data/real_kn)
+data/real_kn/fetch.sh
+python bench/eval_real.py --lang kn --labels data/real_kn/heldout.tsv \
+    --images "data/real_kn/src/Kannada Text Scene Images" --out results/real_kn_heldout.json
+
+# synthetic word crops for any language (clean, street, hard splits)
+python bench/make_synth.py --lang ta --fonts third_party/fonts/ta --words data/ta_phrases.txt \
+    --extra data/ta_extra_words.txt --out data/synth/ta
+python bench/run_bench.py --lang ta --data data/synth/ta/clean --data data/synth/ta/street \
+    --data data/synth/ta/hard --out results/synth_ta_v2.json
+python bench/summarise.py    # markdown table of every results/synth_<lang>_v2.json
 ```
+
+Languages: `kn` Kannada, `hi` Hindi, `mr` Marathi, `ta` Tamil, `te` Telugu,
+`ml` Malayalam, `bn` Bengali. Per-language settings live in `bench/langs.py`.
 
 ## Layout
 
-- `bench/` text scoring, recogniser wrappers, synthetic test-set maker, benchmark runner
+- `bench/` scoring, recogniser wrappers, language table, synthetic set maker, benchmark
+  runners (`run_bench.py` for word crops, `eval_real.py` for real photos end to end)
 - `pipeline/` read_aloud.py (end to end), tts_espeak.py, export_easyocr_onnx.py
+- `data/` phrase and word lists per language; `real_kn/` and `real_hi/` labels
+  (photos are fetched, not committed)
 - `models/` EasyOCR Kannada recogniser exported to ONNX (fp32 15 MB, int8 3.9 MB)
 - `demo/` two synthetic boards and the WAV files the pipeline spoke for them
 - `results/` benchmark JSON and RESULTS.md
-- `PLAN.md` weeks 2-4
+- `PLAN.md` what comes next
 
 ## Licences of what is used
 
 Tesseract tessdata (Apache-2.0), EasyOCR (Apache-2.0), IndicPhotoOCR code and
-checkpoints (MIT), Bharat Scene Text data (images CC-BY-SA-4.0, repo Apache-2.0),
-PaddleOCR / RapidOCR (Apache-2.0), eSpeak NG (GPL-3.0: fine for a prototype, check
-before shipping inside a closed app), fonts (OFL).
+checkpoints (MIT), PaddleOCR / RapidOCR (Apache-2.0), eSpeak NG (GPL-3.0: fine for a
+prototype, check before shipping inside a closed app), fonts (OFL), Google language
+sample texts (Apache-2.0). The Kannada sign photos come from
+github.com/Anoshor/KannadaSceneTextDataset, whose README says "Feel free to use" but
+which has no licence file, so they are fetched by script and not copied here. Ask the
+owner before using them in anything public.
 
 ## Safety note
 
-The PARSeq checkpoint is loaded with `torch.load(weights_only=True)` and the model is
-rebuilt from the repo's class, so no pickled code from the checkpoint is run.
+PARSeq checkpoints are never unpickled with code execution: `torch.load(weights_only=True)`
+where possible, and for the five checkpoints that also store a training scheduler, a
+loader that only accepts plain tensors and dicts and turns anything else into an inert
+stub (`bench/recognisers.py: load_ckpt`). The model is rebuilt from the repo's own class.
