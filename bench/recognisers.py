@@ -131,12 +131,44 @@ class Parseq:
         n = sum(p.numel() for p in self.model.parameters())
         self.size_mb = n * 4 / 1e6  # fp32 weights only
 
-    def __call__(self, img):
+    def read(self, img):
+        """-> (text, confidence), confidence = product of the per-character probabilities."""
         with self.torch.no_grad():
             x = self.tf(img.convert("RGB")).unsqueeze(0)
             p = self.model(x).softmax(-1)
-            preds, _ = self.model.tokenizer.decode(p)
-            return self.model.charset_adapter(preds[0]).strip()
+            preds, probs = self.model.tokenizer.decode(p)
+            return self.model.charset_adapter(preds[0]).strip(), float(probs[0].prod())
+
+    def __call__(self, img):
+        return self.read(img)[0]
+
+
+EN_CHARSET = ("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+              "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~")
+
+
+class ParseqEnglish(Parseq):
+    """English PARSeq-tiny (Bautista & Atienza, Apache-2.0), 6.0M params, 24 MB fp32.
+
+    Weights: github.com/baudm/parseq/releases/download/v1.0.0/parseq_tiny-e7a21b54.pt,
+    a plain state dict (loaded with weights_only=True) built into the same PARSeq class.
+    """
+    def __init__(self, weights, ipocr_repo):
+        import torch
+        from torchvision import transforms as T
+        sys.path.insert(0, ipocr_repo)
+        from IndicPhotoOCR.utils.strhub.models.parseq.system import PARSeq
+        self.name = "parseq_tiny_english"
+        hp = dict(charset_train=EN_CHARSET, charset_test=EN_CHARSET, max_label_length=25, batch_size=384,
+                  lr=7e-4, warmup_pct=0.075, weight_decay=0.0, img_size=[32, 128], patch_size=[4, 8],
+                  embed_dim=192, enc_num_heads=3, enc_mlp_ratio=4, enc_depth=12, dec_num_heads=6,
+                  dec_mlp_ratio=4, dec_depth=1, perm_num=6, perm_forward=True, perm_mirrored=True,
+                  decode_ar=True, refine_iters=1, dropout=0.1)
+        self.model = PARSeq(**hp).eval()
+        self.model.model.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True))
+        self.tf = T.Compose([T.Resize((32, 128), T.InterpolationMode.BICUBIC), T.ToTensor(), T.Normalize(0.5, 0.5)])
+        self.torch = torch
+        self.size_mb = sum(p.numel() for p in self.model.parameters()) * 4 / 1e6
 
 
 # Names used by week 1 code

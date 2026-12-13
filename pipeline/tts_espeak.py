@@ -50,6 +50,27 @@ def synth_to_wav(text: str, path: str, voice: str = "kn", rate: int = 150) -> fl
     return len(buf) / st["sr"]
 
 
+def synth_segments_to_wav(segments, path: str, rate: int = 150, gap_s: float = 0.15) -> float:
+    """segments: [(text, voice)], e.g. [("ಮೆಟ್ರೋ", "kn"), ("Metro", "en")]. One WAV, voices switched per piece."""
+    st = _init(); lib = st["lib"]; buf = st["buf"]
+    out = array.array("h")
+    prev = None
+    for text, voice in segments:
+        if prev is not None and voice != prev:
+            out.extend([0] * int(gap_s * st["sr"]))
+        del buf[:]
+        lib.espeak_SetVoiceByName(voice.encode())
+        lib.espeak_SetParameter(1, rate, 0)
+        b = text.encode("utf-8")
+        lib.espeak_Synth(ctypes.c_char_p(b), len(b) + 1, 0, 0, 0, espeakCHARS_UTF8, None, None)
+        lib.espeak_Synchronize()
+        out.extend(buf); prev = voice
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(st["sr"])
+        w.writeframes(out.tobytes())
+    return len(out) / st["sr"]
+
+
 if __name__ == "__main__":
     import sys
     print(synth_to_wav(sys.argv[1], sys.argv[2]))

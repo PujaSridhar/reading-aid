@@ -17,10 +17,16 @@
       reachable from my workspace; try from the Rutgers cluster
 - [ ] PaddleOCR mobile recognisers (ka/ta/te/devanagari, about 8 MB): host blocked from my workspace
 
+## English on two-language signs (done 13 Dec)
+- [x] Every word read by the Indian-language PARSeq and an English PARSeq-tiny (24 MB);
+      the more confident one wins. English spoken with the English voice.
+- [x] Delhi signs: 11 of 12 English words right (was 0). Kannada-only photos unchanged (67%).
+- [ ] English and Indian text glued with no gap is still read as one word (IIITG pairs:
+      33% of English found). Split a box where the reader's script changes, or cut at
+      strong colour edges.
+- [ ] More real two-language photos, ideally your own (bus boards in Kannada + English).
+
 ## Next: fix what the real photos showed
-- English and Indian-language text on one sign: add a script check per word box
-  (IndicPhotoOCR ships a script identifier) and send English boxes to an English reader.
-  Without this, the English half of most signs comes out as nonsense.
 - Word gaps: better word splitting for Devanagari (headline hides gaps) and tight shop
   fonts; or train the reader on whole lines.
 - Duplicated words from split boxes.

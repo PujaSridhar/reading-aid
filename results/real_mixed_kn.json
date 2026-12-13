@@ -1,0 +1,932 @@
+{
+ "parseq_english": {
+  "reader": "indicphotoocr_parseq_kannada",
+  "settings": {
+   "unclip": 1.8,
+   "pad": 0.12,
+   "merge": false,
+   "split": true
+  },
+  "photos": 48,
+  "words": 48,
+  "word_recall": 0.438,
+  "word_precision": 0.538,
+  "cer": 0.437,
+  "signs_all_right": 0.438,
+  "ms_per_photo_median": 667,
+  "rows": [
+   {
+    "photo": "ek100.jpg",
+    "truth": "Pranab | ನಮ್ಮ",
+    "read": "಻",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek101.jpg",
+    "truth": "Andhra | ಸಿದ್ಧಾಂತದಲ್ಲಿ",
+    "read": "Andhra ಸಿದ್ಧಾಂತದಲ್ಲಿ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek102.jpg",
+    "truth": "Pradesh | ಬದಲಾವಣೆ",
+    "read": "ಆಗಿ ಹಬದಲಾವಣೆ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek103.jpg",
+    "truth": "action | ಇಲ್ಲ",
+    "read": "",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek104.jpg",
+    "truth": "MURRAY | ಬಿಜೆಪಿ",
+    "read": "",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek105.jpg",
+    "truth": "NINTENDO | ಸೋಲಿಸಲು",
+    "read": "",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek106.jpg",
+    "truth": "against | ಬಿಜೆಪಿ",
+    "read": "ಅಂತಗಳ಺",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek107.jpg",
+    "truth": "hate | ಸಂಖ್ಯೆಗಳು",
+    "read": "ಗತೀಪ್ರಸಂದ್ಯಗಳು",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek108.jpg",
+    "truth": "speech | ಶಾಸಕರ",
+    "read": "ನೀರ಴ಶಾಸಕರ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek109.jpg",
+    "truth": "of | ಕೊಟ್ಟರೆ",
+    "read": "of ಕೊಟ್ಟರೆ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek10.jpg",
+    "truth": "of | ಕೊಳ್ಳೇಗಾಲದ",
+    "read": "ಕೊಳ್ಳೇಗಾಲದ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek110.jpg",
+    "truth": "the | ಕನ್ನಡ",
+    "read": "",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek111.jpg",
+    "truth": "Preamble | ಬೇಡ",
+    "read": "ಬೀಟಗಾಂಬೇಡ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek113.jpg",
+    "truth": "PROFIT | ಬೆಂಗಳೂರಿನಲ್ಲಿ",
+    "read": "PROFIT ಬೆಂಗಳೂರಿನಲ್ಲಿ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek114.jpg",
+    "truth": "the | ಪ್ರತಿಪಕ್ಷ",
+    "read": "ಪ್ರತಿಪಕ್ಷ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek115.jpg",
+    "truth": "of | ಪ್ರತಿಪಕ್ಷ",
+    "read": "ಪ್ರತಿಪಕ್ಷ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek116.jpg",
+    "truth": "How | ನಾಯಕ",
+    "read": "",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek117.jpg",
+    "truth": "can | ಸಿದ್ದರಾಮಯ್ಯ",
+    "read": "can ಸಿದ್ದರಾಮಯ್ಯ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek119.jpg",
+    "truth": "justify | ಹೇಳಿಕೆ",
+    "read": "justify ಹೇಳಿಕೆ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek11.jpg",
+    "truth": "Hague | ರಾಮಯ್ಯ",
+    "read": "ಗಿಂಗ್ರ 000",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek120.jpg",
+    "truth": "his | ಫೇಸ್ಬುಕ್",
+    "read": "his ಫೇಸ್ ಬುಕ್",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek121.jpg",
+    "truth": "brother s | ಮೂಲಕ",
+    "read": "ಶೀಲೀಂರ್ಗೀ ಮೂಲಕ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek122.jpg",
+    "truth": "interactive | ಸಿನೆಮಾ",
+    "read": "interactive ಸಿ ಸಿನೆಮಾ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek123.jpg",
+    "truth": "speech | ಜಾಗೃತಿ",
+    "read": "",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek124.jpg",
+    "truth": "Why | ಮೂಡಿಸುತ್ತಿರುವ",
+    "read": "",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek126.jpg",
+    "truth": "after | ಬೆಂಗಳೂರಿನಲ್ಲಿ",
+    "read": "ಬೆಂಗಳೂರಿನಲ್ಲಿ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek127.jpg",
+    "truth": "so | ಪ್ರತಿಪಕ್ಷ",
+    "read": "so ಪ್ರತಿಪಕ್ಷ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek128.jpg",
+    "truth": "many | ನಾಯಕ",
+    "read": "",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek129.jpg",
+    "truth": "caste | ಚಿಕಿತ್ಸೆ",
+    "read": "",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek130.jpg",
+    "truth": "drive | ಸಿದ್ದರಾಮಯ್ಯ",
+    "read": "drive ಸಿದ್ದರಾಮಯ್ಯ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek131.jpg",
+    "truth": "not | ಹೇಳಿಕೆ",
+    "read": "",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek132.jpg",
+    "truth": "TRIAL | ಕನ್ನಡಿಗರೇ",
+    "read": "",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek133.jpg",
+    "truth": "insulted | ಕನ್ನಡ",
+    "read": "11501",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek134.jpg",
+    "truth": "be | ಕಣ್ಣಿಗೆ",
+    "read": "ಕಣ್ಣಿಗೆ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek135.jpg",
+    "truth": "epitome | ಮಾತನಾಡಲು",
+    "read": "epitome e ಮಾತನಾಡಲು",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek136.jpg",
+    "truth": "ABOUT | ನಾಚಿಕೆಪಟ್ಟರೆ",
+    "read": "48001 ಮಾಚೊಟ್ಟರ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek137.jpg",
+    "truth": "SAT | ಹೇಗೆ",
+    "read": "547ಹೇಗೆ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek138.jpg",
+    "truth": "IN | ಒಟ್ಟಾರೆಯಾಗಿ",
+    "read": "ಒಟ್ಟಾರೆಯಾರೆಯಾಗಿ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek139.jpg",
+    "truth": "to | ಬಿಜೆಪಿ",
+    "read": "to ಬಿಜೆಪಿ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek13.jpg",
+    "truth": "Nuclear | ಕೊಲೆಗೆ",
+    "read": "Nuclear ಕೊಲೆಗೆ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek140.jpg",
+    "truth": "KELLY | ಫಲಕಾರಿಯಾಗದೇ",
+    "read": "KELLY ಫಲಕಾರಿಯಾಗದೇ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek141.jpg",
+    "truth": "RIPA | ಸೋಲಿಸುವುದು",
+    "read": "80184ಸೋಲಿಸುವುದು",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek142.jpg",
+    "truth": "REGIS | ಎಲ್ಲರ",
+    "read": "REGIS ಎಲ್ಲರ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek143.jpg",
+    "truth": "TELL | ಮುಖ್ಯ",
+    "read": "7814ಮುಖ್ಯ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek144.jpg",
+    "truth": "THE | ಗುರಿ",
+    "read": "THETOO",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek145.jpg",
+    "truth": "MADE | ಶ್ರೀರಾಮುಲು",
+    "read": "MADE ಶ್ರೀರಾಮುಲು",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek146.jpg",
+    "truth": "COAT | ಸುಣ್ಣ",
+    "read": "0047ಸುಣ್ಣ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek147.jpg",
+    "truth": "OUT | ಮತ್ತು",
+    "read": "OUT ಮತ್ತು",
+    "found": "1/1"
+   }
+  ],
+  "english": true,
+  "en_words": 49,
+  "en_recall": 0.327,
+  "en_precision": 0.889
+ },
+ "parseq_no_english": {
+  "reader": "indicphotoocr_parseq_kannada",
+  "settings": {
+   "unclip": 1.8,
+   "pad": 0.12,
+   "merge": false,
+   "split": true
+  },
+  "photos": 48,
+  "words": 48,
+  "word_recall": 0.438,
+  "word_precision": 0.42,
+  "cer": 0.577,
+  "signs_all_right": 0.438,
+  "ms_per_photo_median": 656,
+  "rows": [
+   {
+    "photo": "ek100.jpg",
+    "truth": "Pranab | ನಮ್ಮ",
+    "read": "಻",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek101.jpg",
+    "truth": "Andhra | ಸಿದ್ಧಾಂತದಲ್ಲಿ",
+    "read": "ಸಿಗರ್ಗಿ ಸಿದ್ಧಾಂತದಲ್ಲಿ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek102.jpg",
+    "truth": "Pradesh | ಬದಲಾವಣೆ",
+    "read": "ಆಗಿ ಹಬದಲಾವಣೆ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek103.jpg",
+    "truth": "action | ಇಲ್ಲ",
+    "read": "",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek104.jpg",
+    "truth": "MURRAY | ಬಿಜೆಪಿ",
+    "read": "",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek105.jpg",
+    "truth": "NINTENDO | ಸೋಲಿಸಲು",
+    "read": "",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek106.jpg",
+    "truth": "against | ಬಿಜೆಪಿ",
+    "read": "ಅಂತಗಳ಺",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek107.jpg",
+    "truth": "hate | ಸಂಖ್ಯೆಗಳು",
+    "read": "ಗತೀಪ್ರಸಂದ್ಯಗಳು",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek108.jpg",
+    "truth": "speech | ಶಾಸಕರ",
+    "read": "ನೀರ಴ಶಾಸಕರ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek109.jpg",
+    "truth": "of | ಕೊಟ್ಟರೆ",
+    "read": "೦೯ ಕೊಟ್ಟರೆ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek10.jpg",
+    "truth": "of | ಕೊಳ್ಳೇಗಾಲದ",
+    "read": "ಕೊಳ್ಳೇಗಾಲದ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek110.jpg",
+    "truth": "the | ಕನ್ನಡ",
+    "read": "",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek111.jpg",
+    "truth": "Preamble | ಬೇಡ",
+    "read": "ಬೀಟಗಾಂಬೇಡ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek113.jpg",
+    "truth": "PROFIT | ಬೆಂಗಳೂರಿನಲ್ಲಿ",
+    "read": "ಬೆಂಗಳೂರಿನಲ್ಲಿ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek114.jpg",
+    "truth": "the | ಪ್ರತಿಪಕ್ಷ",
+    "read": "ಪ್ರತಿಪಕ್ಷ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek115.jpg",
+    "truth": "of | ಪ್ರತಿಪಕ್ಷ",
+    "read": "ಪ್ರತಿಪಕ್ಷ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek116.jpg",
+    "truth": "How | ನಾಯಕ",
+    "read": "",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek117.jpg",
+    "truth": "can | ಸಿದ್ದರಾಮಯ್ಯ",
+    "read": "ಡಿ ಸಿದ್ದರಾಮಯ್ಯ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek119.jpg",
+    "truth": "justify | ಹೇಳಿಕೆ",
+    "read": "಻ಆಗಗ ಹೇಳಿಕೆ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek11.jpg",
+    "truth": "Hague | ರಾಮಯ್ಯ",
+    "read": "ಗಿಂಗ್ರ 000",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek120.jpg",
+    "truth": "his | ಫೇಸ್ಬುಕ್",
+    "read": "ಗಿ15 ಫೇಸ್ ಬುಕ್",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek121.jpg",
+    "truth": "brother s | ಮೂಲಕ",
+    "read": "ಶೀಲೀಂರ್ಗೀ ಮೂಲಕ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek122.jpg",
+    "truth": "interactive | ಸಿನೆಮಾ",
+    "read": "1ಗೇಡಿಯ೪ ಸಿ ಸಿನೆಮಾ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek123.jpg",
+    "truth": "speech | ಜಾಗೃತಿ",
+    "read": "",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek124.jpg",
+    "truth": "Why | ಮೂಡಿಸುತ್ತಿರುವ",
+    "read": "",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek126.jpg",
+    "truth": "after | ಬೆಂಗಳೂರಿನಲ್ಲಿ",
+    "read": "ಬೆಂಗಳೂರಿನಲ್ಲಿ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek127.jpg",
+    "truth": "so | ಪ್ರತಿಪಕ್ಷ",
+    "read": "50 ಪ್ರತಿಪಕ್ಷ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek128.jpg",
+    "truth": "many | ನಾಯಕ",
+    "read": "",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek129.jpg",
+    "truth": "caste | ಚಿಕಿತ್ಸೆ",
+    "read": "",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek130.jpg",
+    "truth": "drive | ಸಿದ್ದರಾಮಯ್ಯ",
+    "read": "ರೆಗಳೇ ಸಿದ್ದರಾಮಯ್ಯ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek131.jpg",
+    "truth": "not | ಹೇಳಿಕೆ",
+    "read": "",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek132.jpg",
+    "truth": "TRIAL | ಕನ್ನಡಿಗರೇ",
+    "read": "",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek133.jpg",
+    "truth": "insulted | ಕನ್ನಡ",
+    "read": "11501",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek134.jpg",
+    "truth": "be | ಕಣ್ಣಿಗೆ",
+    "read": "ಕಣ್ಣಿಗೆ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek135.jpg",
+    "truth": "epitome | ಮಾತನಾಡಲು",
+    "read": "ಮಾತನಾಡಲು",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek136.jpg",
+    "truth": "ABOUT | ನಾಚಿಕೆಪಟ್ಟರೆ",
+    "read": "48001 ಮಾಚೊಟ್ಟರ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek137.jpg",
+    "truth": "SAT | ಹೇಗೆ",
+    "read": "547ಹೇಗೆ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek138.jpg",
+    "truth": "IN | ಒಟ್ಟಾರೆಯಾಗಿ",
+    "read": "ಒಟ್ಟಾರೆಯಾರೆಯಾಗಿ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek139.jpg",
+    "truth": "to | ಬಿಜೆಪಿ",
+    "read": "1೦ ಬಿಜೆಪಿ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek13.jpg",
+    "truth": "Nuclear | ಕೊಲೆಗೆ",
+    "read": "ಗಿಂದಲಿರ್ದ ಕೊಲೆಗೆ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek140.jpg",
+    "truth": "KELLY | ಫಲಕಾರಿಯಾಗದೇ",
+    "read": "ಫಲಕಾರಿಯಾಗದೇ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek141.jpg",
+    "truth": "RIPA | ಸೋಲಿಸುವುದು",
+    "read": "80184ಸೋಲಿಸುವುದು",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek142.jpg",
+    "truth": "REGIS | ಎಲ್ಲರ",
+    "read": "ಎಲ್ಲರ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek143.jpg",
+    "truth": "TELL | ಮುಖ್ಯ",
+    "read": "7814ಮುಖ್ಯ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek144.jpg",
+    "truth": "THE | ಗುರಿ",
+    "read": "",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek145.jpg",
+    "truth": "MADE | ಶ್ರೀರಾಮುಲು",
+    "read": "444೦೯ ಶ್ರೀರಾಮುಲು",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek146.jpg",
+    "truth": "COAT | ಸುಣ್ಣ",
+    "read": "0047ಸುಣ್ಣ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek147.jpg",
+    "truth": "OUT | ಮತ್ತು",
+    "read": "೦೦ಗ ಮತ್ತು",
+    "found": "1/1"
+   }
+  ],
+  "english": false,
+  "en_words": 49,
+  "en_recall": 0.0,
+  "en_precision": 0.0
+ },
+ "easyocr": {
+  "reader": "easyocr_kannada",
+  "settings": {
+   "unclip": 1.8,
+   "pad": 0.12,
+   "merge": false,
+   "split": false
+  },
+  "photos": 48,
+  "words": 48,
+  "word_recall": 0.292,
+  "word_precision": 0.275,
+  "cer": 0.335,
+  "signs_all_right": 0.292,
+  "ms_per_photo_median": 649,
+  "rows": [
+   {
+    "photo": "ek100.jpg",
+    "truth": "Pranab | ನಮ್ಮ",
+    "read": "(Pran:h ನಮ್ಮ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek101.jpg",
+    "truth": "Andhra | ಸಿದ್ಧಾಂತದಲ್ಲಿ",
+    "read": "Mura ಗಸಿದ್ದಾಂತದಲ್ಲಿ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek102.jpg",
+    "truth": "Pradesh | ಬದಲಾವಣೆ",
+    "read": "[]ಬದಲಾವಣೆ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek103.jpg",
+    "truth": "action | ಇಲ್ಲ",
+    "read": "IMಇಲ್ಲ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek104.jpg",
+    "truth": "MURRAY | ಬಿಜೆಪಿ",
+    "read": "MURRAY ಒಜಪ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek105.jpg",
+    "truth": "NINTENDO | ಸೋಲಿಸಲು",
+    "read": "NNTEND0ELೋ೮ಸ೮",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek106.jpg",
+    "truth": "against | ಬಿಜೆಪಿ",
+    "read": "agallst Eಜವ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek107.jpg",
+    "truth": "hate | ಸಂಖ್ಯೆಗಳು",
+    "read": "[ll\"ಬiw",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek108.jpg",
+    "truth": "speech | ಶಾಸಕರ",
+    "read": "[eeu] ಔಾಸಕರ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek109.jpg",
+    "truth": "of | ಕೊಟ್ಟರೆ",
+    "read": "[ಕೊಟ್ಟರ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek10.jpg",
+    "truth": "of | ಕೊಳ್ಳೇಗಾಲದ",
+    "read": "ಗಕೊಳ್ಳೀಗಾಲದ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek110.jpg",
+    "truth": "the | ಕನ್ನಡ",
+    "read": "(hಕನ್ನಡ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek111.jpg",
+    "truth": "Preamble | ಬೇಡ",
+    "read": "PrtanlkEೇಡ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek113.jpg",
+    "truth": "PROFIT | ಬೆಂಗಳೂರಿನಲ್ಲಿ",
+    "read": "PR0fll ಒ [ಬೆಂಗಳೂರಿನಲ್ಲಿ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek114.jpg",
+    "truth": "the | ಪ್ರತಿಪಕ್ಷ",
+    "read": "[ಪ್ರತಿಪಕ್ಷ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek115.jpg",
+    "truth": "of | ಪ್ರತಿಪಕ್ಷ",
+    "read": "[ಪ್ರತಿಪಕ್ಷ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek116.jpg",
+    "truth": "How | ನಾಯಕ",
+    "read": "[ನಾಯಕ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek117.jpg",
+    "truth": "can | ಸಿದ್ದರಾಮಯ್ಯ",
+    "read": "(illl [ಸಿದ್ದರಾಮಯ್ಯ]",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek119.jpg",
+    "truth": "justify | ಹೇಳಿಕೆ",
+    "read": "[til] ಹೇಳಿಕ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek11.jpg",
+    "truth": "Hague | ರಾಮಯ್ಯ",
+    "read": "[guರಾನುಯ್ಯ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek120.jpg",
+    "truth": "his | ಫೇಸ್ಬುಕ್",
+    "read": "^ll ಫೇಸಬು್",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek121.jpg",
+    "truth": "brother s | ಮೂಲಕ",
+    "read": "ltltry ಮೂಲ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek122.jpg",
+    "truth": "interactive | ಸಿನೆಮಾ",
+    "read": "interactive ಸ 8 ಸಿನಮಾ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek123.jpg",
+    "truth": "speech | ಜಾಗೃತಿ",
+    "read": "^{೧ ಔಗೃತಿ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek124.jpg",
+    "truth": "Why | ಮೂಡಿಸುತ್ತಿರುವ",
+    "read": "Ily ಮೂಡಿಸುತ್ತಿರವ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek126.jpg",
+    "truth": "after | ಬೆಂಗಳೂರಿನಲ್ಲಿ",
+    "read": "ೊ[uಬೆಂಗಳೂರಿನಲ್ಲಿ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek127.jpg",
+    "truth": "so | ಪ್ರತಿಪಕ್ಷ",
+    "read": "[ಪ್ರತಿಪಕ್ಷ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek128.jpg",
+    "truth": "many | ನಾಯಕ",
+    "read": "Lನಾಯಕ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek129.jpg",
+    "truth": "caste | ಚಿಕಿತ್ಸೆ",
+    "read": "(il4ಚಿಕ್ಸ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek130.jpg",
+    "truth": "drive | ಸಿದ್ದರಾಮಯ್ಯ",
+    "read": "[[i ಸಿದ್ದರಾಮಯ್ಯ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek131.jpg",
+    "truth": "not | ಹೇಳಿಕೆ",
+    "read": "[ಹೇಳಿಕ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek132.jpg",
+    "truth": "TRIAL | ಕನ್ನಡಿಗರೇ",
+    "read": "[ಕನ್ಟಿಗರಃ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek133.jpg",
+    "truth": "insulted | ಕನ್ನಡ",
+    "read": "AisullM u]",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek134.jpg",
+    "truth": "be | ಕಣ್ಣಿಗೆ",
+    "read": "^ಣ ಕಣ್ಣಗೆ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek135.jpg",
+    "truth": "epitome | ಮಾತನಾಡಲು",
+    "read": "@ltdilt ನೂತನಾಡಲ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek136.jpg",
+    "truth": "ABOUT | ನಾಚಿಕೆಪಟ್ಟರೆ",
+    "read": "AouT ata-d",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek137.jpg",
+    "truth": "SAT | ಹೇಗೆ",
+    "read": "SATET",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek138.jpg",
+    "truth": "IN | ಒಟ್ಟಾರೆಯಾಗಿ",
+    "read": "'IN ಒಟ್ಟಾರಯಾಗಿ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek139.jpg",
+    "truth": "to | ಬಿಜೆಪಿ",
+    "read": "ಬಿಜವಿ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek13.jpg",
+    "truth": "Nuclear | ಕೊಲೆಗೆ",
+    "read": "Nluur ಕೂಲೆಗ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek140.jpg",
+    "truth": "KELLY | ಫಲಕಾರಿಯಾಗದೇ",
+    "read": "KELLYಫ [ಫಲಕಾರಿಯಾಗದೇ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek141.jpg",
+    "truth": "RIPA | ಸೋಲಿಸುವುದು",
+    "read": "RIPA ಸೋಲಿಸುವದು",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek142.jpg",
+    "truth": "REGIS | ಎಲ್ಲರ",
+    "read": "REGIS ಎಲ್ಲರ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek143.jpg",
+    "truth": "TELL | ಮುಖ್ಯ",
+    "read": "TELL ಮುಖ್ಯ",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek144.jpg",
+    "truth": "THE | ಗುರಿ",
+    "read": "THt ಗುಲಿ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek145.jpg",
+    "truth": "MADE | ಶ್ರೀರಾಮುಲು",
+    "read": "MADE ಶ್ರೀರಾಮುಲು",
+    "found": "1/1"
+   },
+   {
+    "photo": "ek146.jpg",
+    "truth": "COAT | ಸುಣ್ಣ",
+    "read": "coATಸಣ",
+    "found": "0/1"
+   },
+   {
+    "photo": "ek147.jpg",
+    "truth": "OUT | ಮತ್ತು",
+    "read": "OUT ಮತ್ತು",
+    "found": "1/1"
+   }
+  ],
+  "english": false,
+  "en_words": 49,
+  "en_recall": 0.163,
+  "en_precision": 0.267
+ }
+}

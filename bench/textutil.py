@@ -73,6 +73,16 @@ def cleanup(s: str, lang: str = "kn") -> str:
     return " ".join(toks)
 
 
+def cleanup_en(s: str) -> str:
+    """English words read off a sign: keep letters, digits and a few joining marks."""
+    s = re.sub(r"[^A-Za-z0-9.&'/-]", " ", s)
+    toks = [t.strip(".-/'") or t for t in s.split()]
+    return " ".join(t for t in toks if re.search(r"[A-Za-z0-9]", t))
+
+
+LATIN = re.compile(r"[A-Za-z]")
+
+
 _PUNCT = re.compile(r"[^\w\s\u0900-\u0d7f]")
 
 

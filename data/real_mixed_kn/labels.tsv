@@ -1,0 +1,55 @@
+# English + Kannada word pairs from the IIITG-MLRIT2022 scene text test set
+# (github.com/Naosekpam/IIITG-MLRIT2022-Scene-Text, files ek*.jpg in Data/).
+# Each image is two real word crops joined side by side: English on the left, Kannada on the right,
+# mostly from TV news captions and posters, about 50 px high. The repo has no licence file,
+# so the images are not copied here: run fetch.sh to get them.
+# Transcriptions by Claude, from looking at each image (Dec 13). 48 pairs; 4 left out where
+# the Kannada word was unclear.
+ek100.jpg	Pranab | ನಮ್ಮ
+ek101.jpg	Andhra | ಸಿದ್ಧಾಂತದಲ್ಲಿ
+ek102.jpg	Pradesh | ಬದಲಾವಣೆ
+ek103.jpg	action | ಇಲ್ಲ
+ek104.jpg	MURRAY | ಬಿಜೆಪಿ
+ek105.jpg	NINTENDO | ಸೋಲಿಸಲು
+ek106.jpg	against | ಬಿಜೆಪಿ
+ek107.jpg	hate | ಸಂಖ್ಯೆಗಳು
+ek108.jpg	speech | ಶಾಸಕರ
+ek109.jpg	of | ಕೊಟ್ಟರೆ
+ek10.jpg	of | ಕೊಳ್ಳೇಗಾಲದ
+ek110.jpg	the | ಕನ್ನಡ
+ek111.jpg	Preamble | ಬೇಡ
+ek113.jpg	PROFIT | ಬೆಂಗಳೂರಿನಲ್ಲಿ
+ek114.jpg	the | ಪ್ರತಿಪಕ್ಷ
+ek115.jpg	of | ಪ್ರತಿಪಕ್ಷ
+ek116.jpg	How | ನಾಯಕ
+ek117.jpg	can | ಸಿದ್ದರಾಮಯ್ಯ
+ek119.jpg	justify | ಹೇಳಿಕೆ
+ek11.jpg	Hague | ರಾಮಯ್ಯ
+ek120.jpg	his | ಫೇಸ್ಬುಕ್
+ek121.jpg	brother's | ಮೂಲಕ
+ek122.jpg	interactive | ಸಿನೆಮಾ
+ek123.jpg	speech | ಜಾಗೃತಿ
+ek124.jpg	Why | ಮೂಡಿಸುತ್ತಿರುವ
+ek126.jpg	after | ಬೆಂಗಳೂರಿನಲ್ಲಿ
+ek127.jpg	so | ಪ್ರತಿಪಕ್ಷ
+ek128.jpg	many | ನಾಯಕ
+ek129.jpg	caste | ಚಿಕಿತ್ಸೆ
+ek130.jpg	drive | ಸಿದ್ದರಾಮಯ್ಯ
+ek131.jpg	not | ಹೇಳಿಕೆ
+ek132.jpg	TRIAL | ಕನ್ನಡಿಗರೇ
+ek133.jpg	insulted | ಕನ್ನಡ
+ek134.jpg	be | ಕಣ್ಣಿಗೆ
+ek135.jpg	epitome | ಮಾತನಾಡಲು
+ek136.jpg	ABOUT | ನಾಚಿಕೆಪಟ್ಟರೆ
+ek137.jpg	SAT | ಹೇಗೆ
+ek138.jpg	IN | ಒಟ್ಟಾರೆಯಾಗಿ
+ek139.jpg	to | ಬಿಜೆಪಿ
+ek13.jpg	Nuclear | ಕೊಲೆಗೆ
+ek140.jpg	KELLY | ಫಲಕಾರಿಯಾಗದೇ
+ek141.jpg	RIPA | ಸೋಲಿಸುವುದು
+ek142.jpg	REGIS | ಎಲ್ಲರ
+ek143.jpg	TELL | ಮುಖ್ಯ
+ek144.jpg	THE | ಗುರಿ
+ek145.jpg	MADE | ಶ್ರೀರಾಮುಲು
+ek146.jpg	COAT | ಸುಣ್ಣ
+ek147.jpg	OUT | ಮತ್ತು

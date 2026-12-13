@@ -1,6 +1,7 @@
-# Hand transcriptions (by Claude) of the Hindi text on the 3 Delhi sign photos that ship with
+# Hand transcriptions (by Claude) of the 3 Delhi sign photos that ship with
 # github.com/Bhashini-IITJ/IndicPhotoOCR (MIT) in test_images/.
-# Only Devanagari Hindi is labelled; English and Urdu on the same signs are left out. Lines joined with " | ".
-image_141.jpg	राजीव चौक | बाराखम्बा रोड | मण्डी हाऊस
-image_1164.jpg	पीतमपुरा
-image_88.jpg	आनन्द विहार आई एस बी टी | मेट्रो स्टेशन
+# Devanagari Hindi and the English on the same signs (added Dec 13); Urdu is left out.
+# Lines joined with " | ". eval_real.py scores Hindi and English words apart.
+image_141.jpg	राजीव चौक | Rajiv Chowk | बाराखम्बा रोड | Barakhamba Road | मण्डी हाऊस | Mandi House
+image_1164.jpg	पीतमपुरा | Pitampura
+image_88.jpg	आनन्द विहार आई एस बी टी | मेट्रो स्टेशन | Anand Vihar ISBT | Metro Station

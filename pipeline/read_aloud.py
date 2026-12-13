@@ -7,7 +7,10 @@ Stages (all offline once models are on disk):
   2. Read each line: one of the Kannada recognisers in bench/recognisers.py
   3. Clean up (anusvara vs zero, stray marks)
   4. Speak: eSpeak NG Kannada voice to a WAV file
-Model paths come from env vars: TESSDATA, EASYOCR_DIR, PARSEQ_DIR, IPOCR_REPO.
+English words on two-language signs: every word is also read by a small English
+reader (EN_PARSEQ, PARSeq-tiny, 24 MB); the more confident reader wins, and English
+words are spoken with the English voice.
+Model paths come from env vars: TESSDATA, EASYOCR_DIR, PARSEQ_DIR, IPOCR_REPO, EN_PARSEQ.
 Languages: --lang kn (default), hi, mr, ta, te, ml, bn.
 """
 import argparse, json, os, sys, time
@@ -18,9 +21,9 @@ import cv2
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "bench"))
 sys.path.insert(0, HERE)
-from textutil import cleanup  # noqa: E402
+from textutil import cleanup, cleanup_en  # noqa: E402
 import recognisers as R  # noqa: E402
-from tts_espeak import synth_to_wav  # noqa: E402
+from tts_espeak import synth_to_wav, synth_segments_to_wav  # noqa: E402
 from langs import LANGS  # noqa: E402
 
 
@@ -162,7 +165,16 @@ def split_words(crop: Image.Image, min_gap=0.14):
 
 
 class Reader:
-    def __init__(self, rec="parseq", lang="kn", split=None, unclip=1.8, pad=0.12, merge=False):
+    """english: None = on when EN_PARSEQ points at the English model and the reader is PARSeq.
+
+    With English on, each text box is cut into words and every word is read by
+    both the Indian-language PARSeq and a small English PARSeq. The word goes to
+    whichever reader is more sure of it (the English one also has to be at least
+    en_min sure). EasyOCR already reads Latin letters in its own models, so it is
+    left as it was.
+    """
+    def __init__(self, rec="parseq", lang="kn", split=None, unclip=1.8, pad=0.12, merge=False,
+                 english=None, en_min=0.5):
         self.lang = lang
         self.split = (rec == "parseq") if split is None else split
         self.unclip, self.pad, self.merge = unclip, pad, merge
@@ -171,10 +183,41 @@ class Reader:
         env = os.environ.get
         self.rec = R.build(rec, lang, env("TESSDATA", ""), env("EASYOCR_DIR", ""),
                            env("PARSEQ_DIR", ""), env("IPOCR_REPO", ""))
+        can = os.path.isfile(env("EN_PARSEQ", "")) and hasattr(self.rec, "read") and self.split
+        if english and not can:
+            raise ValueError("English reading needs the PARSeq reader and EN_PARSEQ (see setup_models.sh)")
+        self.english = can if english is None else english
+        self.en_min = en_min
+        if self.english:
+            self.en = R.ParseqEnglish(env("EN_PARSEQ"), env("IPOCR_REPO", ""))
+
+    def _read_word(self, wc):
+        if not self.english:
+            return cleanup(self.rec(wc), self.lang), self.lang
+        it, ic = self.rec.read(wc)
+        et, ec = self.en.read(wc)
+        et = cleanup_en(et)
+        if et and ec >= self.en_min and ec > ic:
+            return et, "en"
+        return cleanup(it, self.lang), self.lang
+
+    def _read_box(self, c):
+        """One detected box -> [(text, script)], script 'en' or the Indian language code."""
+        if not self.split:
+            return [(cleanup(self.rec(c), self.lang), self.lang)]
+        return [self._read_word(wc) for wc in split_words(c)]
+
+    def _load(self, path):
+        img = np.array(ImageOps.exif_transpose(Image.open(path)).convert("RGB"))
+        if min(img.shape[:2]) < 120:
+            # A tiny photo (often a crop of one word): the detector misses text this small
+            f = 150 / min(img.shape[:2])
+            img = pad_image(cv2.resize(img, None, fx=f, fy=f, interpolation=cv2.INTER_CUBIC), self.pad or 0.12)
+        return img
 
     def read(self, path):
         t0 = time.perf_counter()
-        img = np.array(ImageOps.exif_transpose(Image.open(path)).convert("RGB"))
+        img = self._load(path)
         # Larger unclip so Kannada subscript letters (ottakshara) stay inside the box
         d = self.det(img, use_det=True, use_cls=False, use_rec=False, unclip_ratio=self.unclip)
         if self.pad and d.boxes is None:
@@ -183,20 +226,18 @@ class Reader:
             d = self.det(img, use_det=True, use_cls=False, use_rec=False, unclip_ratio=self.unclip)
         t1 = time.perf_counter()
         boxes = [] if d.boxes is None else list(d.boxes)
-        lines = []
+        lines, segments = [], []
         for ln in order_boxes(boxes):
             if self.merge:
                 ln = merge_overlaps(ln)
-            words = []
+            segs = []
             for q in ln:
-                c = crop_quad(img, q)
-                for wc in (split_words(c) if self.split else [c]):
-                    words.append(cleanup(self.rec(wc), self.lang))
-            words = [w for w in words if w]
-            if words:
-                lines.append(" ".join(words))
+                segs += [(t, sc) for t, sc in self._read_box(crop_quad(img, q)) if t]
+            if segs:
+                lines.append(" ".join(t for t, _ in segs))
+                segments.append(segs)
         t2 = time.perf_counter()
-        return {"lines": lines, "n_boxes": len(boxes),
+        return {"lines": lines, "segments": segments, "n_boxes": len(boxes),
                 "ms_detect": round(1000 * (t1 - t0)), "ms_read": round(1000 * (t2 - t1))}
 
 
@@ -207,16 +248,19 @@ def main():
     ap.add_argument("--lang", default="kn")
     ap.add_argument("--wav_dir", default=None)
     ap.add_argument("--threads", type=int, default=1)
+    ap.add_argument("--no_english", action="store_true", help="read every word as the Indian language")
     a = ap.parse_args()
     import torch; torch.set_num_threads(a.threads)
-    rd = Reader(a.rec, a.lang)
+    rd = Reader(a.rec, a.lang, english=False if a.no_english else None)
     for p in a.photo:
         r = rd.read(p)
         text = ". ".join(r["lines"])
         if a.wav_dir and text:
             os.makedirs(a.wav_dir, exist_ok=True)
             wav = os.path.join(a.wav_dir, os.path.splitext(os.path.basename(p))[0] + f"_{a.rec}.wav")
-            t = time.perf_counter(); r["audio_s"] = round(synth_to_wav(text, wav, voice=LANGS[a.lang]["espeak"]), 2)
+            voice = {a.lang: LANGS[a.lang]["espeak"], "en": "en"}
+            segs = [(t_, voice[sc]) for ln in r["segments"] for t_, sc in ln]
+            t = time.perf_counter(); r["audio_s"] = round(synth_segments_to_wav(segs, wav), 2)
             r["ms_speak"] = round(1000 * (time.perf_counter() - t)); r["wav"] = wav
         r["photo"] = os.path.basename(p); r["text"] = text
         print(json.dumps(r, ensure_ascii=False), flush=True)

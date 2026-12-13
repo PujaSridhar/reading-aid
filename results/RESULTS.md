@@ -8,6 +8,54 @@ Synthetic scores are useful for comparing readers and languages, but they are al
 higher than what a phone will get on the street. All labels for the real photos were
 typed by me from looking at each photo, so a few may be wrong.
 
+## 0. English words on two-language signs (added 13 Dec, evening)
+
+Most Indian signs carry English next to the Indian-language text. Until now every word
+went to the Indian-language reader, so the English half came out as nonsense in the
+wrong script (and the speech read it out). Now every word is also read by a small
+English reader, [PARSeq-tiny](https://github.com/baudm/parseq) (Apache-2.0, 6M
+parameters, 24 MB), and the word goes to whichever reader is more sure of it. English
+words are spoken with eSpeak's English voice, in the same audio file.
+
+| Test (real photos) | English words found | Indian words found | Indian words output that are right | Char. error, Indian text |
+|---|---|---|---|---|
+| Delhi Metro, 3 signs, 12 English + 15 Hindi words, **before** | 0% | 47% | 33% | 124% |
+| Delhi Metro, **after** | **92%** (11/12) | 47% | 64% | 25% |
+| English+Kannada word pairs, 48 pairs, **before** | 0% | 44% | 42% | 58% |
+| English+Kannada word pairs, **after** | **33%** (16/49) | 44% | 54% | 44% |
+| Kannada held-out 32 photos, **before** | - | 67% | 55% | 34% |
+| Kannada held-out 32 photos, **after** | - | **67%** (no change) | 56% | 33% |
+
+(PARSeq reader. "Before" is the same code with `--no_english`.)
+
+What this shows:
+
+- **When an English word sits apart from the Indian-language text, it is read right
+  almost every time**: on the word pairs, all 16 English words that were cut out on
+  their own were read and sent to English correctly. On the Delhi signs the one miss
+  is "(ISBT)" in brackets.
+- **The 33% on the word pairs is a cutting problem, not a reading problem.** Those
+  images (from the [IIITG-MLRIT2022](https://github.com/Naosekpam/IIITG-MLRIT2022-Scene-Text)
+  test set, mostly TV news captions) glue the English and Kannada crops edge to edge,
+  so the gap splitter sees one word and both readers fail. Real signs usually put the
+  two languages on separate lines, as the Delhi signs do.
+- **Kannada-only signs are not hurt**: same 67% of words found, slightly fewer wrong
+  words, because junk English-looking marks now go to the English reader and are dropped.
+- Cost: about 0.1-0.2 s more per photo on one CPU thread (the English reader is
+  4x smaller than the Kannada one), and 24 MB more on disk.
+- EasyOCR's Hindi model already includes English letters, so it reads both halves of
+  the Delhi signs (100%). Its Kannada model does much worse on the word pairs (16%
+  English, 29% Kannada), so PARSeq + the English reader stays the main path.
+
+Tried first and dropped: a tiny script classifier (0.2 MB CNN) trained on 21,000
+rendered words in the 7 scripts and English. It was 98% right on held-out rendered
+words but called many real English words "Indian" (PROFIT, KELLY, justify at 99%),
+so it was not used. Comparing the two readers' own confidence worked far better and
+needs no extra model.
+
+Caveats: the real English test is small (12 words on 3 Delhi signs, 49 words in
+TV-style crops), and I typed all the labels myself from the images.
+
 ## 1. Real photos, end to end (photo -> words)
 
 ### Kannada: 86 photos of Bengaluru shop, road and office signs

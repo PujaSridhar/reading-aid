@@ -5,3 +5,4 @@ __pycache__/
 data/synth/
 results/*.wav
 data/real_kn/src/
+data/real_mixed_kn/src/

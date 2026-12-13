@@ -6,8 +6,10 @@ bus boards, medicine strips, shop signs. Point the phone, hear the words, no int
 Status (13 Dec 2026): a working pipeline on a laptop or cloud CPU for **Kannada, Hindi,
 Marathi, Tamil, Telugu, Malayalam and Bengali**. On 32 real Bengaluru sign photos it
 had not been tuned on, it finds 67% of the Kannada words. Other languages are tested on
-synthetic images only (Hindi also on 3 real photos). Full numbers and what is real vs
-synthetic: [results/RESULTS.md](results/RESULTS.md).
+synthetic images only (Hindi also on 3 real photos). English words on two-language
+signs are now read by a small English reader and spoken in English (11 of 12 English
+words right on the real Delhi signs). Full numbers and what is real vs synthetic:
+[results/RESULTS.md](results/RESULTS.md).
 
 ## Pipeline
 
@@ -15,15 +17,24 @@ synthetic: [results/RESULTS.md](results/RESULTS.md).
 photo -> find text lines -> cut into words -> read words -> clean up -> speak
          PP-OCRv6 det_small   (gap splitter)    PARSeq,       ಂ vs ೦,    eSpeak NG
          ONNX, 9.9 MB                           one model     ರ್ mark    ~10 MB, offline
-                                                per language
+                                                per language,            English words in
+                                                + English                the English voice
+                                                PARSeq-tiny
+                                                (more sure wins)
 ```
 
 ```bash
 ./setup_models.sh all        # or: ./setup_models.sh kn ta   (prints the env vars to export)
-export TESSDATA=... EASYOCR_DIR=... PARSEQ_DIR=... IPOCR_REPO=...
+export TESSDATA=... EASYOCR_DIR=... PARSEQ_DIR=... IPOCR_REPO=... EN_PARSEQ=...
 
 # read a photo aloud
 python pipeline/read_aloud.py photo.jpg --lang ta --wav_dir out/
+#   (--no_english reads every word as the Indian language, as before 13 Dec)
+
+# English + Kannada word pairs (IIITG-MLRIT2022 test images)
+data/real_mixed_kn/fetch.sh
+python bench/eval_real.py --lang kn --labels data/real_mixed_kn/labels.tsv \
+    --images data/real_mixed_kn/src/Data --recs parseq --out results/real_mixed_kn.json
 
 # real photos: Kannada (86 Bengaluru photos, labels in data/real_kn)
 data/real_kn/fetch.sh
@@ -46,8 +57,8 @@ Languages: `kn` Kannada, `hi` Hindi, `mr` Marathi, `ta` Tamil, `te` Telugu,
 - `bench/` scoring, recogniser wrappers, language table, synthetic set maker, benchmark
   runners (`run_bench.py` for word crops, `eval_real.py` for real photos end to end)
 - `pipeline/` read_aloud.py (end to end), tts_espeak.py, export_easyocr_onnx.py
-- `data/` phrase and word lists per language; `real_kn/` and `real_hi/` labels
-  (photos are fetched, not committed)
+- `data/` phrase and word lists per language; `real_kn/`, `real_hi/` and
+  `real_mixed_kn/` labels (photos are fetched, not committed)
 - `models/` EasyOCR Kannada recogniser exported to ONNX (fp32 15 MB, int8 3.9 MB)
 - `demo/` two synthetic boards and the WAV files the pipeline spoke for them
 - `results/` benchmark JSON and RESULTS.md
@@ -56,12 +67,13 @@ Languages: `kn` Kannada, `hi` Hindi, `mr` Marathi, `ta` Tamil, `te` Telugu,
 ## Licences of what is used
 
 Tesseract tessdata (Apache-2.0), EasyOCR (Apache-2.0), IndicPhotoOCR code and
-checkpoints (MIT), PaddleOCR / RapidOCR (Apache-2.0), eSpeak NG (GPL-3.0: fine for a
+checkpoints (MIT), English PARSeq-tiny weights from github.com/baudm/parseq (Apache-2.0), PaddleOCR / RapidOCR (Apache-2.0), eSpeak NG (GPL-3.0: fine for a
 prototype, check before shipping inside a closed app), fonts (OFL), Google language
 sample texts (Apache-2.0). The Kannada sign photos come from
 github.com/Anoshor/KannadaSceneTextDataset, whose README says "Feel free to use" but
 which has no licence file, so they are fetched by script and not copied here. Ask the
-owner before using them in anything public.
+owner before using them in anything public. The same goes for the English+Kannada
+word pairs from github.com/Naosekpam/IIITG-MLRIT2022-Scene-Text (no licence file).
 
 ## Safety note
 
