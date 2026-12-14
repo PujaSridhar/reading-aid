@@ -171,6 +171,37 @@ class ParseqEnglish(Parseq):
         self.size_mb = sum(p.numel() for p in self.model.parameters()) * 4 / 1e6
 
 
+class ParseqSmall(Parseq):
+    """A small reader trained by train/distill.py: PARSeq-tiny (6M params) copying the big one.
+
+    folder holds student.pt (plain weights, loaded with weights_only=True) and student.json.
+    int8=True quantises the linear layers to 8 bits, as on a phone (about 7 MB).
+    """
+    def __init__(self, folder, ipocr_repo, int8=False):
+        import io, json, torch
+        from torchvision import transforms as T
+        sys.path.insert(0, ipocr_repo)
+        from IndicPhotoOCR.utils.strhub.models.parseq.system import PARSeq
+        hp = json.load(open(os.path.join(folder, "student.json"), encoding="utf-8"))
+        keep = {k: v for k, v in hp.items() if k not in ("lang", "teacher", "steps", "kd", "T", "name")}
+        self.model = PARSeq(**keep).eval()
+        self.model.model.load_state_dict(torch.load(os.path.join(folder, "student.pt"), map_location="cpu",
+                                                    weights_only=True))
+        if int8:
+            # every linear layer but the output head, which PARSeq reads to find its device
+            names = {n for n, m in self.model.model.named_modules()
+                     if type(m) is torch.nn.Linear and n != "head"}
+            self.model.model = torch.ao.quantization.quantize_dynamic(self.model.model, names, dtype=torch.qint8)
+            buf = io.BytesIO(); torch.save(self.model.model.state_dict(), buf)
+            self.size_mb = len(buf.getvalue()) / 1e6
+        else:
+            self.size_mb = sum(p.numel() for p in self.model.parameters()) * 4 / 1e6
+        self.name = f"small_parseq_{hp.get('teacher', os.path.basename(folder))}" + ("_int8" if int8 else "")
+        self.tf = T.Compose([T.Resize(tuple(hp["img_size"]), T.InterpolationMode.BICUBIC),
+                             T.ToTensor(), T.Normalize(0.5, 0.5)])
+        self.torch = torch
+
+
 # Names used by week 1 code
 EasyOCRKannada = EasyOCR
 ParseqKannada = Parseq
@@ -188,4 +219,10 @@ def build(kind, lang, tessdata="", easyocr_dir="", parseq_dir="", ipocr_repo="")
         return EasyOCR(easyocr_dir, *L["easyocr"])
     if kind == "parseq":
         return Parseq(os.path.join(parseq_dir, L["parseq"] + ".ckpt"), ipocr_repo)
+    if kind in ("small", "small_int8"):
+        # SMALL_DIR/<checkpoint name>/student.pt, written by train/distill.py
+        d = os.path.join(os.environ.get("SMALL_DIR", ""), L["parseq"])
+        if not os.path.exists(os.path.join(d, "student.pt")):
+            raise ValueError(f"no small reader for {L['name']} in {d}")
+        return ParseqSmall(d, ipocr_repo, int8=kind == "small_int8")
     raise ValueError(kind)

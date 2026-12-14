@@ -32,6 +32,42 @@ def load_labels(p):
     return out
 
 
+def score_photos(rd, labels, images, lang):
+    """Run a Reader on every labelled photo and score it (see the module docstring)."""
+    b = LANGS[lang]["block"]
+    in_script = re.compile(f"[\\u{b:04x}-\\u{b + 0x7f:04x}]")
+    tot = Counter(); rows = []; ms = []; ed = 0; nch = 0; full = 0
+    for f, lines in labels.items():
+        t = time.perf_counter(); r = rd.read(os.path.join(images, f)); ms.append(time.perf_counter() - t)
+        pred_lines = [strip_punct(x) for x in r["lines"]]
+        gt_w = Counter(w for x in lines for w in x.split() if in_script.search(w))
+        gt_e = Counter(w.lower() for x in lines for w in x.split() if LATIN.search(w) and not in_script.search(w))
+        pr_e = Counter(w.lower() for x in pred_lines for w in x.split() if LATIN.search(w) and not in_script.search(w))
+        if gt_e:
+            he = sum((gt_e & pr_e).values())
+            tot["egt"] += sum(gt_e.values()); tot["epred"] += sum(pr_e.values()); tot["ehit"] += he
+        pr_w = Counter(w for x in pred_lines for w in x.split() if in_script.search(w))
+        hit = sum((gt_w & pr_w).values())
+        tot["gt"] += sum(gt_w.values()); tot["pred"] += sum(pr_w.values()); tot["hit"] += hit
+        g = "".join(w for x in lines for w in x.split() if in_script.search(w))
+        p = "".join(w for x in pred_lines for w in x.split() if in_script.search(w))
+        ed += lev(g, p); nch += len(g)
+        full += hit == sum(gt_w.values())
+        rows.append({"photo": f, "truth": " | ".join(lines), "read": " | ".join(r["lines"]), "found": f"{hit}/{sum(gt_w.values())}"})
+    ms.sort()
+    s = {"reader": rd.rec.name, "settings": {"unclip": rd.unclip, "pad": rd.pad, "merge": rd.merge, "split": rd.split}, "photos": len(labels), "words": tot["gt"],
+         "word_recall": round(tot["hit"] / tot["gt"], 3),
+         "word_precision": round(tot["hit"] / max(tot["pred"], 1), 3),
+         "cer": round(ed / nch, 3), "signs_all_right": round(full / len(labels), 3),
+         "ms_per_photo_median": round(1000 * ms[len(ms) // 2]), "rows": rows}
+    s["english"] = rd.english
+    if tot["egt"]:
+        s["en_words"] = tot["egt"]
+        s["en_recall"] = round(tot["ehit"] / tot["egt"], 3)
+        s["en_precision"] = round(tot["ehit"] / max(tot["epred"], 1), 3)
+    return s
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lang", default="kn")
@@ -48,8 +84,6 @@ def main():
     a = ap.parse_args()
     import torch; torch.set_num_threads(a.threads)
     from read_aloud import Reader
-    b = LANGS[a.lang]["block"]
-    in_script = re.compile(f"[\\u{b:04x}-\\u{b + 0x7f:04x}]")
     labels = load_labels(a.labels)
     res = {}
     for rec in a.recs.split(","):
@@ -59,35 +93,7 @@ def main():
                         english=False if a.no_english else None)
         except ValueError as e:
             print("skip", rec, e); continue
-        tot = Counter(); rows = []; ms = []; ed = 0; nch = 0; full = 0
-        for f, lines in labels.items():
-            t = time.perf_counter(); r = rd.read(os.path.join(a.images, f)); ms.append(time.perf_counter() - t)
-            pred_lines = [strip_punct(x) for x in r["lines"]]
-            gt_w = Counter(w for x in lines for w in x.split() if in_script.search(w))
-            gt_e = Counter(w.lower() for x in lines for w in x.split() if LATIN.search(w) and not in_script.search(w))
-            pr_e = Counter(w.lower() for x in pred_lines for w in x.split() if LATIN.search(w) and not in_script.search(w))
-            if gt_e:
-                he = sum((gt_e & pr_e).values())
-                tot["egt"] += sum(gt_e.values()); tot["epred"] += sum(pr_e.values()); tot["ehit"] += he
-            pr_w = Counter(w for x in pred_lines for w in x.split() if in_script.search(w))
-            hit = sum((gt_w & pr_w).values())
-            tot["gt"] += sum(gt_w.values()); tot["pred"] += sum(pr_w.values()); tot["hit"] += hit
-            g = "".join(w for x in lines for w in x.split() if in_script.search(w))
-            p = "".join(w for x in pred_lines for w in x.split() if in_script.search(w))
-            ed += lev(g, p); nch += len(g)
-            full += hit == sum(gt_w.values())
-            rows.append({"photo": f, "truth": " | ".join(lines), "read": " | ".join(r["lines"]), "found": f"{hit}/{sum(gt_w.values())}"})
-        ms.sort()
-        s = {"reader": rd.rec.name, "settings": {"unclip": a.unclip, "pad": a.pad, "merge": a.merge, "split": rd.split}, "photos": len(labels), "words": tot["gt"],
-             "word_recall": round(tot["hit"] / tot["gt"], 3),
-             "word_precision": round(tot["hit"] / max(tot["pred"], 1), 3),
-             "cer": round(ed / nch, 3), "signs_all_right": round(full / len(labels), 3),
-             "ms_per_photo_median": round(1000 * ms[len(ms) // 2]), "rows": rows}
-        s["english"] = rd.english
-        if tot["egt"]:
-            s["en_words"] = tot["egt"]
-            s["en_recall"] = round(tot["ehit"] / tot["egt"], 3)
-            s["en_precision"] = round(tot["ehit"] / max(tot["epred"], 1), 3)
+        s = score_photos(rd, labels, a.images, a.lang)
         res[rec] = s
         print(f"{a.lang} {rec:10s} recall={s['word_recall']:.3f} precision={s['word_precision']:.3f} "
               f"cer={s['cer']:.3f} all_right={s['signs_all_right']:.3f} ms={s['ms_per_photo_median']}"

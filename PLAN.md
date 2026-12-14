@@ -31,11 +31,28 @@
   fonts; or train the reader on whole lines.
 - Duplicated words from split boxes.
 
-## Then: a small reader per language
-- Fine-tune on the Rutgers cluster: PARSeq-tiny or SVTR-tiny distilled from the PARSeq
-  checkpoints, on Bharat Scene Text + IndicSTR12 + synthetic boards. Target: PARSeq-level
-  accuracy at under 10 MB and under 50 ms per word. Telugu needs the most work.
-- int8 ONNX for every language, scored on real crops.
+## Small reader per language (job written 14 Dec, runs on the Rutgers cluster)
+- [x] `train/distill.py`: PARSeq-tiny (6M parameters, 24 MB, 7.4 MB int8) taught by the
+      big PARSeq: its own answers plus the big reader's word-by-word odds. Starts from the
+      English PARSeq-tiny weights. Trains on synthetic words drawn on the fly (Wikipedia
+      word lists, sign fonts, glare, blur, foil); Kannada also on crops from 700 unlabelled
+      Bengaluru photos, labelled by the big reader where it is sure. Test words are kept out.
+- [x] Slurm job, setup script and steps to run: `cluster/RUN.md`. Checked here on a short
+      CPU run: after 400 small steps on made-up syllables only, it reads 25% of the clean
+      Kannada test words (big reader 72%). The real numbers come from the cluster.
+- [ ] Run the six jobs, then score with the harness. Target: within a few points of the
+      big reader on real photos, at about 7 MB per language.
+- [ ] If the small reader falls short: more steps, a bigger student (embed 256), or real
+      crops for more languages (Bharat Scene Text, IndicSTR12).
+- [ ] Export the small readers to ONNX int8 for the phone.
+
+## Test harness (built 14 Dec)
+- [x] `bench/harness.py`: every reader on the same test sets, real photos apart from
+      synthetic, English on mixed signs, size and time per word. One report in
+      `results/harness/REPORT.md`. New test sets are one entry in `bench/testsets.json`
+      (`bench/HARNESS.md`).
+- [ ] Test sets to add: medicine strips (name and expiry), currency notes, her own photos,
+      an aiming test (needs its own scorer).
 
 ## Android app
 - One big button, works with TalkBack, no internet. Language picked once in settings.

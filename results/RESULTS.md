@@ -8,6 +8,11 @@ Synthetic scores are useful for comparing readers and languages, but they are al
 higher than what a phone will get on the street. All labels for the real photos were
 typed by me from looking at each photo, so a few may be wrong.
 
+**14 Dec:** every reader on every test set now comes from one harness
+(`bench/harness.py`). Its report is [harness/REPORT.md](harness/REPORT.md); the numbers
+there match the sections below. The small readers trained on the Rutgers cluster will be
+added to the same report (`cluster/RUN.md`).
+
 ## 0. English words on two-language signs (added 13 Dec, evening)
 
 Most Indian signs carry English next to the Indian-language text. Until now every word

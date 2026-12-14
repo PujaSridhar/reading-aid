@@ -1,0 +1,4979 @@
+{
+ "real_kn_tuning|parseq": {
+  "set": "real_kn_tuning",
+  "reader": "parseq",
+  "reader_name": "indicphotoocr_parseq_kannada",
+  "lang": "kn",
+  "kind": "photos",
+  "note": "54 Bengaluru signs; reader settings were tuned on these, so they flatter the readers",
+  "english": true,
+  "size_mb": 95.3,
+  "limit": 0,
+  "result": {
+   "reader": "indicphotoocr_parseq_kannada",
+   "settings": {
+    "unclip": 1.8,
+    "pad": 0.12,
+    "merge": false,
+    "split": true
+   },
+   "photos": 54,
+   "words": 151,
+   "word_recall": 0.662,
+   "word_precision": 0.562,
+   "cer": 0.275,
+   "signs_all_right": 0.5,
+   "ms_per_photo_median": 2336,
+   "rows": [
+    {
+     "photo": "59.jpg",
+     "truth": "ಗೌರಿ ಗ್ರಾಫಿಕ್ಸ್",
+     "read": "ಗೌರಿ ಗ್ರಾ ್ರಫಿಕ್ಸ್ ಗು",
+     "found": "1/2"
+    },
+    {
+     "photo": "61.jpg",
+     "truth": "ನಾಡಪ್ರಭು ಕೆಂಪೇಗೌಡ",
+     "read": "ನಾಡ ನಾಡಪ್ರಭು ಕೆಂಪೇಗೌಡ",
+     "found": "2/2"
+    },
+    {
+     "photo": "73.jpg",
+     "truth": "ಹ್ಯಾಟ್ಸನ್ | ಮೊಸರು",
+     "read": "ಹ್ಯಾಟ ಟ್ಸನ್ | ಮೊಸರು",
+     "found": "1/2"
+    },
+    {
+     "photo": "79.jpg",
+     "truth": "ಬೆಂಗಳೂರು ಸಾರಿಗೆ",
+     "read": "ಬೆಂಗಳೂರುಸಾರಿಗೆ",
+     "found": "0/2"
+    },
+    {
+     "photo": "111.jpg",
+     "truth": "ಯೂರೋ ಗಾರ್ಡ್",
+     "read": "ಯೂರೋ ಗಾರ್ಡ್",
+     "found": "2/2"
+    },
+    {
+     "photo": "164.jpg",
+     "truth": "ಉಜ್ಜೀವನ್ | ಉಜ್ಜೀವನ್ ಸ್ಮಾಲ್ ಫೈನಾನ್ಸ್ ಬ್ಯಾಂಕ್",
+     "read": "ಉೞ್ತೀವನ್ ಉಜ್ಜೀವನ್",
+     "found": "1/5"
+    },
+    {
+     "photo": "177.jpg",
+     "truth": "ಜಸ್ಟ್ ಬೇಕ್ | ಭಾನುವಾರ ಬೆಳಗ್ಗೆ ಮಾತ್ರ",
+     "read": "ಜಸ್ಟ್ ಬೇಕ್ | ಭಾನುವಾರ ಬೆಳಗ್ಗೆ ಮಾತ್ರ",
+     "found": "5/5"
+    },
+    {
+     "photo": "207.jpg",
+     "truth": "ದಿನ ಬಳಕೆಯ",
+     "read": "ದಿನಬಳಕೆಯ",
+     "found": "0/2"
+    },
+    {
+     "photo": "215.jpg",
+     "truth": "ಪ್ಯಾಕೇಜಿಂಗ್",
+     "read": "ಪ್ಯಾಕೇಜಂಗ್",
+     "found": "0/1"
+    },
+    {
+     "photo": "219.jpg",
+     "truth": "ಅನ್ನಪೂರ್ಣೇಶ್ವರಿ ಟ್ರೇಡರ್ಸ್",
+     "read": "ಅನ್ನಪೂರ್ಣೇಶ್ವರಿ ಟ್ರ ರಿ ಟ್ರೇಡರ್ಸ್",
+     "found": "2/2"
+    },
+    {
+     "photo": "223.jpg",
+     "truth": "ಕ್ಯಾಸಿನೊಟೆಕ್ಸಲ್",
+     "read": "ಕ್ಯಾಸಿನೊಟೆಕ್ಸಲ್",
+     "found": "1/1"
+    },
+    {
+     "photo": "227.jpg",
+     "truth": "ಕೇಜಿಂಗ್",
+     "read": "ಕೇಜಂಗ್",
+     "found": "0/1"
+    },
+    {
+     "photo": "234.jpg",
+     "truth": "ಬಂಗಾರಪೇಟೆ ಚಾಟ್ಸ್",
+     "read": "ಬಂಗಾರಪೇಟೆ ಚಾಟ್ಸ್",
+     "found": "2/2"
+    },
+    {
+     "photo": "270.jpg",
+     "truth": "ಶ್ರೀ ಗಣೇಶ ಡ್ರೈಯಿಂಗ್ ಕ್ಲೀನಿಂಗ್",
+     "read": "ಶ್ರೀ ಗಣೇಶ ಡೈಯಿಂಗ್ ಸಿ ಕ್ಲೀನಿಂಗ್",
+     "found": "3/4"
+    },
+    {
+     "photo": "271.jpeg",
+     "truth": "ವಾಹನ ನಿಲುಗಡೆ ನಿಷೇಧಿಸಿದೆ | ಖಾಸಗಿ ವಾಹನಗಳಿಗೆ",
+     "read": "ವಾಹನ ೩೩ಲುಗಡೆ ಖಾಸಗಿ ವಾಹನಗಳಿಗೆ ನಿಷೇಧಿನಿದ",
+     "found": "3/5"
+    },
+    {
+     "photo": "297.jpg",
+     "truth": "ಓಂ ಶ್ರೀ | ಖಾದಿ ಭಂಡಾರ",
+     "read": "ಓಂ ಶ್ರೀ | ಖಾದಿ ಭಂಡಾರ",
+     "found": "4/4"
+    },
+    {
+     "photo": "311.jpg",
+     "truth": "ಶಿವಕುಮಾರ್ ಎಂಟರ್ಪ್ರೈಸಸ್",
+     "read": "11 ಶ್ರೀ ವೀರಭದ್ರಸ್ವಾಮಿ ಪ್ರಸನ್ನ | ಶಿವಕುಮಾರ್ ಎಂಟರ್ ಪ್ರೈಸಸ್",
+     "found": "1/2"
+    },
+    {
+     "photo": "314.jpg",
+     "truth": "ಟಾಪ್ ಸೆಂಟರ್ ಮೆನ್ಸ್ ವೇರ್",
+     "read": "ಟಾಪ್ ಸೆಂಟರ್ ಮೆನ್ಸ್ ವೇರ್",
+     "found": "4/4"
+    },
+    {
+     "photo": "335.jpg",
+     "truth": "ಕೆ ಹೊಸೈರಿ",
+     "read": "ಕೊಸ್ಕರಿ",
+     "found": "0/2"
+    },
+    {
+     "photo": "338.jpg",
+     "truth": "ಬಾಯರ್ಸ್ | ಕಾಫೀ",
+     "read": "ಬಾಯರ್ಸ್",
+     "found": "1/2"
+    },
+    {
+     "photo": "341.jpg",
+     "truth": "ಪ್ರೋಟೀನ್ | ಸ್ಟೇಷನ್",
+     "read": "ಪ್ರೋಟೀನ್ | ಸ್ಟೇಷನ್",
+     "found": "2/2"
+    },
+    {
+     "photo": "367.jpg",
+     "truth": "ಪ್ಲಾನೆಟ್ ಸ್ಪೋರ್ಟ್ಸ್",
+     "read": "ಪ್ಲಾನೆಟ್ ಸ್ಪೋರ್ಟ್ಸ್",
+     "found": "2/2"
+    },
+    {
+     "photo": "370.jpg",
+     "truth": "ಎಂ ಎಂ ಹಿಲ್ಸ್ ಪ್ರಾವಿಷನ್ ಸ್ಟೋರ್ | ಅಂಡ್ ಗ್ರೀನ್ ಫ್ರೆಶ್",
+     "read": "ಎಂಎಂಹಿಲ್ಸ್ ಪ್ರಾವಿಷನ್ ಸೆ ಸ್ಟೋರ್ | ಅಂಡ್ 5೦ ಗ್ರೀನ್ ಫೆಶ್",
+     "found": "4/8"
+    },
+    {
+     "photo": "389.jpg",
+     "truth": "ಚಂದ್ರ ಟೈಲರ್",
+     "read": "ಚಂದ್ರ ಟೆಲರ್",
+     "found": "1/2"
+    },
+    {
+     "photo": "418.jpg",
+     "truth": "ಪದ್ಮಾವತಿ ಎಂಟರ್ಪ್ರೈಸಸ್",
+     "read": "ಶ್ರೀ ವಿನಾಯಕ ಪ್ರಸನ್ನ ಶ್ರೀ ಕುಲದೇವತಾ ಪ್ರಸನ್ನ ಶ್ರೀ ಪದ್ಮಾವತಿ ಪ್ರಸನ್ನ | ಪದ್ಶಾಪ ವತಿ",
+     "found": "1/2"
+    },
+    {
+     "photo": "427.jpg",
+     "truth": "ತೀರ್ಥಕ್ಷೇತ್ರ ಯಾತ್ರೆ",
+     "read": "ತೀರ್ಥಕ್ಷೇತ್ರ ಯಾತ್ರೆ",
+     "found": "2/2"
+    },
+    {
+     "photo": "434.jpg",
+     "truth": "ಲಿವ್ ಫಾಸ್ಟ್",
+     "read": "ಲಿವ್ ಫಾಸ್ಟ್",
+     "found": "2/2"
+    },
+    {
+     "photo": "495.jpg",
+     "truth": "ಪಾರ್ಕಿಂಗ್ ನಿಷೇದಿಸಲಾಗಿದೆ",
+     "read": "ಪಾರ್ಕಿಂಗ್ ನಿಷೇದಿಸಲಾಗಿದೆ",
+     "found": "2/2"
+    },
+    {
+     "photo": "496.jpg",
+     "truth": "ಯುನಿಲೆಟ್",
+     "read": "ಯುನಿಲೆಟ್",
+     "found": "1/1"
+    },
+    {
+     "photo": "497.jpg",
+     "truth": "ಬಾಳ ದೀಪ | ಕೋಪವು ನಂದ ದೀಪವಾಗಿರಲಿ | ನಗುವು ನಂದಾ ದೀಪವಾಗಿರಲಿ",
+     "read": "ಬಾಳದೀಪ | ಕೋಪವು ವು ನಂದ್ರದೀಪವಾಗಿಸಲಿ | ನಗುವು ನಂದಾದೀಪವಾಗಿರಲಿ ಬೆಂಗಳೂರು ೫೬೦ ೦೧೧ ವೈಎಮ್ಎನ್ಎನ್ಏತಿ",
+     "found": "2/8"
+    },
+    {
+     "photo": "504.jpg",
+     "truth": "ಶ್ರೀ ದೊಡ್ಡಗಣಪತಿ ದೇವಸ್ಥಾನ",
+     "read": "ಶ್ರೀ ದೊ ತ್ದಗ | ಶ್ರೀ ದೊಡ್ಡಗಣಪತಿ ದೇವಸ್ಥಾನ",
+     "found": "3/3"
+    },
+    {
+     "photo": "508.jpg",
+     "truth": "ನೈಸ್ ಕಟ್ ಮೆನ್ಸ್ ಪಾರ್ಲರ್",
+     "read": "ನೈಸ್ ಕಟ್ ಪಾರ್ಲರ್",
+     "found": "3/4"
+    },
+    {
+     "photo": "512.jpg",
+     "truth": "ವಿವೇಕ್ ಮೋಟಾರ್ | ಡ್ರೈವಿಂಗ್ ಟ್ರೈನಿಂಗ್ ಸ್ಕೂಲ್",
+     "read": "ಶ್ರೀ ಬೋರೆದೇವರ | ವಿವೇಕ್ ಮೋಟಾರ್ | ಡ್ರೈವಿಂಗ್ ಟ್ರೈನಿಂಗ್ ಸ್ರೂಲ್",
+     "found": "4/5"
+    },
+    {
+     "photo": "514.jpg",
+     "truth": "ಕರ್ನಾಟಕ ಸರ್ಕಾರ",
+     "read": "ಕರ್ನಾಟಕ ಸರ್ಕಾರ",
+     "found": "2/2"
+    },
+    {
+     "photo": "548.jpg",
+     "truth": "ದೈನಂದಿನ ದಿನಸಿ | ಪದಾರ್ಥಗಳನ್ನು",
+     "read": "ದೈನಂದಿನದಿನಸಿ ಪದಾರ್ಥಗಳನ್ನು",
+     "found": "1/3"
+    },
+    {
+     "photo": "593.jpg",
+     "truth": "ಹರಸಿ ಹಾರೈಸ ಬನ್ನಿ",
+     "read": "ಹರಸ್ತಿ ಹಾರೈಸಬ ಬನ್ನಿ",
+     "found": "1/3"
+    },
+    {
+     "photo": "605.jpg",
+     "truth": "ಪೃಥ್ವಿರಾಜ್ ನೇಮಿಚಂದ್ ರಂಕಾ",
+     "read": "ಪ್ರಥ್ವಿರಾಜ್ ಜ್ ನೇಮಿಚಂದ್ ರಂಕಾ",
+     "found": "2/3"
+    },
+    {
+     "photo": "619.jpg",
+     "truth": "ಸೇವಾ | ಕೇಂದ್ರ",
+     "read": "ಸೇವಾ | ಕೇಂದ್ರ",
+     "found": "2/2"
+    },
+    {
+     "photo": "647.jpg",
+     "truth": "ರಮಣಶ್ರೀ ಫ್ರೂಟ್ ಜ್ಯೂಸ್ ಸೆಂಟರ್",
+     "read": "ರಮಣಶ್ರೀ ಫ್ರೂಟ್ ಜ್ಯೂಸ್ ಸೆಂಟರ್",
+     "found": "4/4"
+    },
+    {
+     "photo": "660.jpg",
+     "truth": "ನಾಯ್ಡು ಹೋಟೆಲ್",
+     "read": "N | ನಾಯ್ಡ ಹೋಟಲ್",
+     "found": "0/2"
+    },
+    {
+     "photo": "662.jpg",
+     "truth": "ಶ್ರೀ ವೆಂಕಟಾದ್ರಿ ಕಾಂಡಿಮೆಂಟ್ಸ್",
+     "read": "120ge ಶ್ರೀ ಲಕ್ಷ್ಮೀವೆಂಕಟೇಶ್ವರ ಪ್ರಸನ್ನ | ಶ್ರೀ ವೆಂಕಟಾದ್ರ ೦ಎ ಕಾಂಡಿಮೆಂಟ್ಸ್",
+     "found": "2/3"
+    },
+    {
+     "photo": "683.jpg",
+     "truth": "ಚಿಕ್ಕಪೇಟೆ",
+     "read": "ಚಿಕ್ಕಪೇಟೆ",
+     "found": "1/1"
+    },
+    {
+     "photo": "688.jpg",
+     "truth": "ಪ್ರವೇಶ",
+     "read": "ಮಾರ್ ಪ್ರವೇಶ",
+     "found": "1/1"
+    },
+    {
+     "photo": "690.jpg",
+     "truth": "ದೀಪಿಕಾ ಎಂಟರ್ಪ್ರೈಸಸ್",
+     "read": "ದೀಪಿಕಾ ಎಂಟರ್ ಪ್ರೈಸಸ್",
+     "found": "1/2"
+    },
+    {
+     "photo": "702.jpg",
+     "truth": "ಶ್ರೀ ರೇವಣ | ಸಿದ್ದೇಶ್ವರ | ಟೆಂಟ್ ಹೌಸ್ | ಮತ್ತು | ಕ್ಯಾಟರಿಂಗ್",
+     "read": "ಶ್ರೀರೇವಣ | ಸಿದ್ದೇಶ್ವರ | ಡಂಟ್ ಹೌಸ್ ಮಾರ್ ಮತ್ತು | ಕ್ಯಾಟರಂಗ್",
+     "found": "3/7"
+    },
+    {
+     "photo": "713.jpg",
+     "truth": "ಪಾರಿಜಾತ",
+     "read": "ಪಾರಿಜಾತ",
+     "found": "1/1"
+    },
+    {
+     "photo": "717.jpeg",
+     "truth": "ನೂತನವಾಗಿ ನಿರ್ಮಿಸಿರುವ ಪ್ರಕೃತಿ ಚಿಕಿತ್ಸಾ ಕೇಂದ್ರ | ಕ್ಷೇಮವನದ | ಉದ್ಘಾಟನ ಸಮಾರಂಭ",
+     "read": "ನೂತನವಾಗಿ ನಿರ್ಮಿಸಿರುವ ಪ್ರಕೃತಿ ಚಿಕಿತ್ಸಾಕೇಂದ್ರ | ಕ್ಷೇಮವನ | ಉದ್ಘಾಟನ ಸ ನಽ ಸಮಾರಂಭ",
+     "found": "5/8"
+    },
+    {
+     "photo": "723.jpg",
+     "truth": "ಹೋಟೆಲ್ | ದೇವರೇಗತಿ",
+     "read": "ಕೇರ | Care | Ladies Tallors | ಹೋಟೆಲ್ | ದೇವರೇಗತಿ",
+     "found": "2/2"
+    },
+    {
+     "photo": "730.jpeg",
+     "truth": "ಚಿಗುರು",
+     "read": "ಚಿಗುರು",
+     "found": "1/1"
+    },
+    {
+     "photo": "736.jpg",
+     "truth": "ಬೃಹತ್ ಬೆಂಗಳೂರು",
+     "read": "ಬೃಹತ್ ಬೆಂಗಳೂರು",
+     "found": "2/2"
+    },
+    {
+     "photo": "771.jpg",
+     "truth": "ಡ್ರೈವಿಂಗ್ ಸ್ಕೂಲ್",
+     "read": "ಡ್ರೈವಿಂಗ್ ಸ್ಕೂಲ್",
+     "found": "2/2"
+    },
+    {
+     "photo": "776.jpg",
+     "truth": "ನ್ಯೂ ಫ್ಯಾಷನ್",
+     "read": "ನ್ಯೂ ಫ್ಯಾಷನ್",
+     "found": "2/2"
+    },
+    {
+     "photo": "786.jpg",
+     "truth": "ಶ್ರೀನಿವಾಸ",
+     "read": "ಮಾರ್ ಶ್ರೀನಿವಾಸ",
+     "found": "1/1"
+    },
+    {
+     "photo": "796.jpg",
+     "truth": "ದಾಲ್ಮಿಯ | ಸಿಮೆಂಟ್ | ಫ್ಯೂಚರ್ ಟುಡೇ",
+     "read": "ದಾಲ್ಮಿಯ | ಸಿಮೆಂಟ್ | ಪ್ಯೂಚರ್ಟುಡೇ",
+     "found": "2/4"
+    }
+   ],
+   "english": true
+  }
+ },
+ "real_kn_heldout|parseq": {
+  "set": "real_kn_heldout",
+  "reader": "parseq",
+  "reader_name": "indicphotoocr_parseq_kannada",
+  "lang": "kn",
+  "kind": "photos",
+  "note": "32 more Bengaluru signs, never used for tuning: the honest Kannada number",
+  "english": true,
+  "size_mb": 95.3,
+  "limit": 0,
+  "result": {
+   "reader": "indicphotoocr_parseq_kannada",
+   "settings": {
+    "unclip": 1.8,
+    "pad": 0.12,
+    "merge": false,
+    "split": true
+   },
+   "photos": 32,
+   "words": 72,
+   "word_recall": 0.667,
+   "word_precision": 0.558,
+   "cer": 0.325,
+   "signs_all_right": 0.469,
+   "ms_per_photo_median": 2307,
+   "rows": [
+    {
+     "photo": "8.JPG",
+     "truth": "ಬುದ್ಧ ಪೂರ್ಣಿಮೆ | ಬಹುಜನ ವಿಮೋಚನಾ | ದಿನಾಚರಣೆ",
+     "read": "ಬುದ್ದ ಪೂರ್ಣಿಮೆ | ಬಹುಜನ ವಿಮೋಚನಾ | ದಿನಾಚರಣೆ",
+     "found": "4/5"
+    },
+    {
+     "photo": "23.JPG",
+     "truth": "ರಾಮ ವಸತಿ ಗೃಹ",
+     "read": "ರಾಮವಸತಿಗೃಹ",
+     "found": "0/3"
+    },
+    {
+     "photo": "66.jpg",
+     "truth": "ಸಚಿ ಬ್ರೈಡಲ್ ಹೌಸ್",
+     "read": "ಸಚಿ ರೈಡಲ್ ಹೌಸ್ | ಸ್ವೈಲ್ ಆಪ್ಬೈಡ್",
+     "found": "2/3"
+    },
+    {
+     "photo": "72.jpg",
+     "truth": "ಶ್ರೀಜಯ್ ದಂತಾಲಯ",
+     "read": "ಶ್ರೀಜಯ್ ದಂತಾಲಯ",
+     "found": "2/2"
+    },
+    {
+     "photo": "78.jpg",
+     "truth": "ಮಾಡಬೇಕಾದ್ದು",
+     "read": "ಮಾಡಬೇಕಾದ್ದು",
+     "found": "1/1"
+    },
+    {
+     "photo": "90.jpg",
+     "truth": "ಕಟ್ಟೆ ಭವನ ರಸ್ತೆ",
+     "read": "ಕಟ್ಟೆ ಭ ಭವನ",
+     "found": "2/3"
+    },
+    {
+     "photo": "96.jpg",
+     "truth": "ಶ್ರೀ ಮುನೇಶ್ವರಸ್ವಾಮಿ ಪ್ರಸನ್ನ | ದಿವ್ಯ ಬ್ಯಾಂಗಲ್ ಸ್ಟೋರ್ಸ್",
+     "read": "ಶ್ರೀ ಮುನೇಶ್ವರಸ್ವಾಮಿ ಪ್ರಸನ್ನ | ದಿವ್ಯ ಬ್ಯಾಂಗಲ್ ಸ್ಟೋರ್ಸ್",
+     "found": "6/6"
+    },
+    {
+     "photo": "179.jpg",
+     "truth": "ಡ್ಯೂರೋಫ್ಲೆಕ್ಸ್",
+     "read": "ಡ್ಯೂರೆ ರೋಫ್ಲೆಕ್ಸ್",
+     "found": "0/1"
+    },
+    {
+     "photo": "182.jpg",
+     "truth": "ತಾಂತ್ರಿಕ ಮಹಾವಿದ್ಯಾಲಯ",
+     "read": "ದ್ರಾ ಶಾಸ್ ಕ್ರಮಹಾವಿದ್ಯಾರ",
+     "found": "0/2"
+    },
+    {
+     "photo": "185.jpg",
+     "truth": "ದಿ ಫ್ಯಾಶನ್ ಸ್ಟೋರ್",
+     "read": "ಪಕ್ಷಾೕ 3 | ಫ್ಯಾಶನ್ ಸ್ಟೋರ್",
+     "found": "2/3"
+    },
+    {
+     "photo": "248.jpg",
+     "truth": "ಮೀರಾ",
+     "read": "ಮೀರಾ",
+     "found": "1/1"
+    },
+    {
+     "photo": "275.jpeg",
+     "truth": "ಅನಘಾ | ಗ್ರ್ಯಾಂಡ್",
+     "read": "ಅನಫಾ | ಗ್ರಾಂಡ್",
+     "found": "0/2"
+    },
+    {
+     "photo": "294.jpg",
+     "truth": "ಸ್ಮಾರ್ಟ್ ಟೈಲರಿಂಗ್ ಹಾಲ್",
+     "read": "ಶ್ರೀ ಲಕ್ಷಿವೆಂಕಟೇಶ್ವರನ್ವಾಮಿ ಪ್ರಸನ್ನ | ಸಾರ್ಟ್ ಟೈಲರಿಂಗ್ ಽರ ಹಾಲ್",
+     "found": "2/3"
+    },
+    {
+     "photo": "310.jpg",
+     "truth": "ಪುಳಿಯೋಗರೆ | ಪಾಯಿಂಟ್",
+     "read": "ಪು ಆಯೋಗರೆ | ಪಾಯಿಂಟ್",
+     "found": "1/2"
+    },
+    {
+     "photo": "325.jpg",
+     "truth": "ಪ್ರಗತಿ ಎಂಟರ್ಪ್ರೈಸಸ್",
+     "read": "ಪ್ರಗತಿ ಎಂಟರ್ಪ್ರೈ ಸ್ರೈಸಸ್",
+     "found": "1/2"
+    },
+    {
+     "photo": "346.jpg",
+     "truth": "ದೇವ್ ಫ್ಯಾಷನ್ಸ್",
+     "read": "ದೇವ್ ಫ್ಯಾಷನ್ಸ್",
+     "found": "2/2"
+    },
+    {
+     "photo": "349.jpg",
+     "truth": "ಅಂಡ್",
+     "read": "ಅಂಡ್",
+     "found": "1/1"
+    },
+    {
+     "photo": "435.jpg",
+     "truth": "ಬೇಸ್",
+     "read": "ಬೇಸ್",
+     "found": "1/1"
+    },
+    {
+     "photo": "474.jpg",
+     "truth": "ಶುದ್ಧ ತುಪ್ಪ ಮತ್ತು ಬೆಣ್ಣೆ",
+     "read": "ಶುದ್ಧ ತುಪ್ಪ ಮತ್ತು ಬೆಣ್ಣೆ",
+     "found": "4/4"
+    },
+    {
+     "photo": "477.jpg",
+     "truth": "ಏಂಜಲ್ಸ್",
+     "read": "ಏಂಜಲ್ಸ್",
+     "found": "1/1"
+    },
+    {
+     "photo": "481.jpg",
+     "truth": "ದಿ | ಬಿಂಜ್ | ಟೌನ್",
+     "read": "ಬಂಜ್ | ಟೌನ್",
+     "found": "1/3"
+    },
+    {
+     "photo": "499.jpg",
+     "truth": "ಮಹಾಲಕ್ಷ್ಮಿ ಹಾಟ್ಚಿಪ್ಸ್",
+     "read": "ಮಹಾಲಕ್ಷ್ಯಿ ಹಾಟ್ ಪ್ಸ್",
+     "found": "0/2"
+    },
+    {
+     "photo": "519.jpg",
+     "truth": "ಕೃಪ ನಿವಾಸ",
+     "read": "ಕೃಪನಿವಾಸ್ | ಎವರಲ್ ರಾವ್",
+     "found": "0/2"
+    },
+    {
+     "photo": "557.jpg",
+     "truth": "ಪೇ ಅಂಡ್",
+     "read": "ಪೇ ಅಂಡ್",
+     "found": "2/2"
+    },
+    {
+     "photo": "623.jpg",
+     "truth": "ಪಂಕಜ್",
+     "read": "ಪಂಕಜ್",
+     "found": "1/1"
+    },
+    {
+     "photo": "625.jpg",
+     "truth": "ಬಾಟ",
+     "read": "ಬಾಟ",
+     "found": "1/1"
+    },
+    {
+     "photo": "681.jpg",
+     "truth": "ಸನ್ಮಾನ | ಸಾಧಕಿಯರಿಗೆ ಸನ್ಮಾನ",
+     "read": "ಸಾಧಕಿಯರಿಗೆ ಸನ್ಮಾನ",
+     "found": "2/3"
+    },
+    {
+     "photo": "694.jpg",
+     "truth": "ಯೂನಿಯನ್ ಬ್ಯಾಂಕ್ ಆಫ್ ಇಂಡಿಯಾ",
+     "read": "ಯೂನಿಯನ್ ಆಫ್ ಬ್ಯಾಂಕ್ | ಇಂಡಿಯಾ",
+     "found": "4/4"
+    },
+    {
+     "photo": "708.jpg",
+     "truth": "ಪೂಜಾ ಹೋಮ್",
+     "read": "ಪೂಜಾ ಹೋಮ್",
+     "found": "2/2"
+    },
+    {
+     "photo": "758.jpg",
+     "truth": "ದೇವಸ್ಥಾನದ",
+     "read": "ದೇವಸಾನದ",
+     "found": "0/1"
+    },
+    {
+     "photo": "774.jpg",
+     "truth": "ವಿನಾಯಕ ಸ್ವಾಮಿ",
+     "read": "ದತ್ತಿಗಳ ಇಲಾಖೆ | ವಿನಾಯಕ ಹಿಂದೂ G QL ಸಂಸ್ದೆಗಳುಮತ ಸ್ವಾಮಿ",
+     "found": "2/2"
+    },
+    {
+     "photo": "781.jpg",
+     "truth": "ಫ್ಯಾಬ್ಇಂಡಿಯ",
+     "read": "ಫ್ಯಾಬ್ ್ಇಂಡಿ ಎಡಿಯ",
+     "found": "0/1"
+    }
+   ],
+   "english": true
+  }
+ },
+ "mixed_en_kn_iiitg|parseq": {
+  "set": "mixed_en_kn_iiitg",
+  "reader": "parseq",
+  "reader_name": "indicphotoocr_parseq_kannada",
+  "lang": "kn",
+  "kind": "photos",
+  "note": "48 real English + Kannada word pairs (TV captions, posters): mixed-language handling",
+  "english": true,
+  "size_mb": 95.3,
+  "limit": 0,
+  "result": {
+   "reader": "indicphotoocr_parseq_kannada",
+   "settings": {
+    "unclip": 1.8,
+    "pad": 0.12,
+    "merge": false,
+    "split": true
+   },
+   "photos": 48,
+   "words": 48,
+   "word_recall": 0.438,
+   "word_precision": 0.538,
+   "cer": 0.437,
+   "signs_all_right": 0.438,
+   "ms_per_photo_median": 1198,
+   "rows": [
+    {
+     "photo": "ek100.jpg",
+     "truth": "Pranab | ನಮ್ಮ",
+     "read": "಻",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek101.jpg",
+     "truth": "Andhra | ಸಿದ್ಧಾಂತದಲ್ಲಿ",
+     "read": "Andhra ಸಿದ್ಧಾಂತದಲ್ಲಿ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek102.jpg",
+     "truth": "Pradesh | ಬದಲಾವಣೆ",
+     "read": "ಆಗಿ ಹಬದಲಾವಣೆ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek103.jpg",
+     "truth": "action | ಇಲ್ಲ",
+     "read": "",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek104.jpg",
+     "truth": "MURRAY | ಬಿಜೆಪಿ",
+     "read": "",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek105.jpg",
+     "truth": "NINTENDO | ಸೋಲಿಸಲು",
+     "read": "",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek106.jpg",
+     "truth": "against | ಬಿಜೆಪಿ",
+     "read": "ಅಂತಗಳ಺",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek107.jpg",
+     "truth": "hate | ಸಂಖ್ಯೆಗಳು",
+     "read": "ಗತೀಪ್ರಸಂದ್ಯಗಳು",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek108.jpg",
+     "truth": "speech | ಶಾಸಕರ",
+     "read": "ನೀರ಴ಶಾಸಕರ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek109.jpg",
+     "truth": "of | ಕೊಟ್ಟರೆ",
+     "read": "of ಕೊಟ್ಟರೆ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek10.jpg",
+     "truth": "of | ಕೊಳ್ಳೇಗಾಲದ",
+     "read": "ಕೊಳ್ಳೇಗಾಲದ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek110.jpg",
+     "truth": "the | ಕನ್ನಡ",
+     "read": "",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek111.jpg",
+     "truth": "Preamble | ಬೇಡ",
+     "read": "ಬೀಟಗಾಂಬೇಡ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek113.jpg",
+     "truth": "PROFIT | ಬೆಂಗಳೂರಿನಲ್ಲಿ",
+     "read": "PROFIT ಬೆಂಗಳೂರಿನಲ್ಲಿ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek114.jpg",
+     "truth": "the | ಪ್ರತಿಪಕ್ಷ",
+     "read": "ಪ್ರತಿಪಕ್ಷ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek115.jpg",
+     "truth": "of | ಪ್ರತಿಪಕ್ಷ",
+     "read": "ಪ್ರತಿಪಕ್ಷ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek116.jpg",
+     "truth": "How | ನಾಯಕ",
+     "read": "",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek117.jpg",
+     "truth": "can | ಸಿದ್ದರಾಮಯ್ಯ",
+     "read": "can ಸಿದ್ದರಾಮಯ್ಯ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek119.jpg",
+     "truth": "justify | ಹೇಳಿಕೆ",
+     "read": "justify ಹೇಳಿಕೆ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek11.jpg",
+     "truth": "Hague | ರಾಮಯ್ಯ",
+     "read": "ಗಿಂಗ್ರ 000",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek120.jpg",
+     "truth": "his | ಫೇಸ್ಬುಕ್",
+     "read": "his ಫೇಸ್ ಬುಕ್",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek121.jpg",
+     "truth": "brother s | ಮೂಲಕ",
+     "read": "ಶೀಲೀಂರ್ಗೀ ಮೂಲಕ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek122.jpg",
+     "truth": "interactive | ಸಿನೆಮಾ",
+     "read": "interactive ಸಿ ಸಿನೆಮಾ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek123.jpg",
+     "truth": "speech | ಜಾಗೃತಿ",
+     "read": "",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek124.jpg",
+     "truth": "Why | ಮೂಡಿಸುತ್ತಿರುವ",
+     "read": "",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek126.jpg",
+     "truth": "after | ಬೆಂಗಳೂರಿನಲ್ಲಿ",
+     "read": "ಬೆಂಗಳೂರಿನಲ್ಲಿ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek127.jpg",
+     "truth": "so | ಪ್ರತಿಪಕ್ಷ",
+     "read": "so ಪ್ರತಿಪಕ್ಷ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek128.jpg",
+     "truth": "many | ನಾಯಕ",
+     "read": "",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek129.jpg",
+     "truth": "caste | ಚಿಕಿತ್ಸೆ",
+     "read": "",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek130.jpg",
+     "truth": "drive | ಸಿದ್ದರಾಮಯ್ಯ",
+     "read": "drive ಸಿದ್ದರಾಮಯ್ಯ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek131.jpg",
+     "truth": "not | ಹೇಳಿಕೆ",
+     "read": "",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek132.jpg",
+     "truth": "TRIAL | ಕನ್ನಡಿಗರೇ",
+     "read": "",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek133.jpg",
+     "truth": "insulted | ಕನ್ನಡ",
+     "read": "11501",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek134.jpg",
+     "truth": "be | ಕಣ್ಣಿಗೆ",
+     "read": "ಕಣ್ಣಿಗೆ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek135.jpg",
+     "truth": "epitome | ಮಾತನಾಡಲು",
+     "read": "epitome e ಮಾತನಾಡಲು",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek136.jpg",
+     "truth": "ABOUT | ನಾಚಿಕೆಪಟ್ಟರೆ",
+     "read": "48001 ಮಾಚೊಟ್ಟರ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek137.jpg",
+     "truth": "SAT | ಹೇಗೆ",
+     "read": "547ಹೇಗೆ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek138.jpg",
+     "truth": "IN | ಒಟ್ಟಾರೆಯಾಗಿ",
+     "read": "ಒಟ್ಟಾರೆಯಾರೆಯಾಗಿ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek139.jpg",
+     "truth": "to | ಬಿಜೆಪಿ",
+     "read": "to ಬಿಜೆಪಿ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek13.jpg",
+     "truth": "Nuclear | ಕೊಲೆಗೆ",
+     "read": "Nuclear ಕೊಲೆಗೆ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek140.jpg",
+     "truth": "KELLY | ಫಲಕಾರಿಯಾಗದೇ",
+     "read": "KELLY ಫಲಕಾರಿಯಾಗದೇ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek141.jpg",
+     "truth": "RIPA | ಸೋಲಿಸುವುದು",
+     "read": "80184ಸೋಲಿಸುವುದು",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek142.jpg",
+     "truth": "REGIS | ಎಲ್ಲರ",
+     "read": "REGIS ಎಲ್ಲರ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek143.jpg",
+     "truth": "TELL | ಮುಖ್ಯ",
+     "read": "7814ಮುಖ್ಯ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek144.jpg",
+     "truth": "THE | ಗುರಿ",
+     "read": "THETOO",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek145.jpg",
+     "truth": "MADE | ಶ್ರೀರಾಮುಲು",
+     "read": "MADE ಶ್ರೀರಾಮುಲು",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek146.jpg",
+     "truth": "COAT | ಸುಣ್ಣ",
+     "read": "0047ಸುಣ್ಣ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek147.jpg",
+     "truth": "OUT | ಮತ್ತು",
+     "read": "OUT ಮತ್ತು",
+     "found": "1/1"
+    }
+   ],
+   "english": true,
+   "en_words": 49,
+   "en_recall": 0.327,
+   "en_precision": 0.889
+  }
+ },
+ "synth_kn_clean|parseq": {
+  "set": "synth_kn_clean",
+  "reader": "parseq",
+  "reader_name": "indicphotoocr_parseq_kannada",
+  "lang": "kn",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": true,
+  "size_mb": 95.3,
+  "limit": 0,
+  "result": {
+   "n": 225,
+   "word_acc": 0.9422222222222222,
+   "cer": 0.019696969696969695,
+   "ms_per_word_median": 91.0,
+   "examples": [
+    [
+     "clean_0000.png",
+     "ಮೆಜೆಸ್ಟಿಕ್",
+     "ಮಜೆಸ್ಟಿಕ್"
+    ],
+    [
+     "clean_0001.png",
+     "ಕೆಂಪೇಗೌಡ ಬಸ್ ನಿಲ್ದಾಣ",
+     "ಕೆಂಪೇಗೌಡಬಸ್ನಿಲ್ದಾಣ"
+    ],
+    [
+     "clean_0002.png",
+     "ಶಿವಾಜಿನಗರ",
+     "ಶಿವಾಜಿನಗರ"
+    ],
+    [
+     "clean_0003.png",
+     "ಬನಶಂಕರಿ",
+     "ಬನಶಂಕರಿ"
+    ],
+    [
+     "clean_0004.png",
+     "ಜಯನಗರ",
+     "ಜಯನಗರ"
+    ],
+    [
+     "clean_0005.png",
+     "ಮಲ್ಲೇಶ್ವರಂ",
+     "ಮಲ್ಲೇಶ್ವರಂ"
+    ],
+    [
+     "clean_0006.png",
+     "ಯಶವಂತಪುರ",
+     "ಯಶವಂತಪುರ"
+    ],
+    [
+     "clean_0007.png",
+     "ಕೆ.ಆರ್. ಮಾರುಕಟ್ಟೆ",
+     "ಕೆಆರ್ ಮಾರುಕಟ್ಟೆ"
+    ],
+    [
+     "clean_0008.png",
+     "ಹೆಬ್ಬಾಳ",
+     "ಹೆಬ್ಬಾಳ"
+    ],
+    [
+     "clean_0009.png",
+     "ವಿಮಾನ ನಿಲ್ದಾಣ",
+     "ವಿಮಾನನಿಲ್ದಾಣ"
+    ],
+    [
+     "clean_0010.png",
+     "ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿ",
+     "ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸಿಟಿ"
+    ],
+    [
+     "clean_0011.png",
+     "ಮಾರತ್ತಹಳ್ಳಿ",
+     "ಮಾರತ್ತಹಳ್ಳಿ"
+    ]
+   ]
+  }
+ },
+ "synth_kn_street|parseq": {
+  "set": "synth_kn_street",
+  "reader": "parseq",
+  "reader_name": "indicphotoocr_parseq_kannada",
+  "lang": "kn",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": true,
+  "size_mb": 95.3,
+  "limit": 0,
+  "result": {
+   "n": 225,
+   "word_acc": 0.9244444444444444,
+   "cer": 0.022222222222222223,
+   "ms_per_word_median": 90.5,
+   "examples": [
+    [
+     "street_0000.png",
+     "ಮೆಜೆಸ್ಟಿಕ್",
+     "ಮಜೆಸ್ಟಿಕ್"
+    ],
+    [
+     "street_0001.png",
+     "ಕೆಂಪೇಗೌಡ ಬಸ್ ನಿಲ್ದಾಣ",
+     "ಕೆಂಪೇಗೌಡುಬಸ್ನಿಲ್ದಾಣ"
+    ],
+    [
+     "street_0002.png",
+     "ಶಿವಾಜಿನಗರ",
+     "ಶಿವಾಜಿನಗರ"
+    ],
+    [
+     "street_0003.png",
+     "ಬನಶಂಕರಿ",
+     "ಬನಶಂಕರಿ"
+    ],
+    [
+     "street_0004.png",
+     "ಜಯನಗರ",
+     "ಜಯನಗರ"
+    ],
+    [
+     "street_0005.png",
+     "ಮಲ್ಲೇಶ್ವರಂ",
+     "ಮಲ್ಲೇಶ್ವರಂ"
+    ],
+    [
+     "street_0006.png",
+     "ಯಶವಂತಪುರ",
+     "ಯಶವಂತಪುರ"
+    ],
+    [
+     "street_0007.png",
+     "ಕೆ.ಆರ್. ಮಾರುಕಟ್ಟೆ",
+     "ಕೆಆರ್ ಮಾರುಕಟ್ಟೆ"
+    ],
+    [
+     "street_0008.png",
+     "ಹೆಬ್ಬಾಳ",
+     "ಹೆಬ್ಬಾಳ"
+    ],
+    [
+     "street_0009.png",
+     "ವಿಮಾನ ನಿಲ್ದಾಣ",
+     "ವಿಮಾನನಿಲ್ದಾಣ"
+    ],
+    [
+     "street_0010.png",
+     "ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿ",
+     "ಎಲೆಕ್ಟಾನಿಕ್ಸಿಟಿ"
+    ],
+    [
+     "street_0011.png",
+     "ಮಾರತ್ತಹಳ್ಳಿ",
+     "ಮಾರತ್ತಹಳ್ಳಿ"
+    ]
+   ]
+  }
+ },
+ "synth_kn_hard|parseq": {
+  "set": "synth_kn_hard",
+  "reader": "parseq",
+  "reader_name": "indicphotoocr_parseq_kannada",
+  "lang": "kn",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": true,
+  "size_mb": 95.3,
+  "limit": 0,
+  "result": {
+   "n": 225,
+   "word_acc": 0.9066666666666666,
+   "cer": 0.03232323232323232,
+   "ms_per_word_median": 88.8,
+   "examples": [
+    [
+     "hard_0000.png",
+     "ಮೆಜೆಸ್ಟಿಕ್",
+     "ಮಜೆಸ್ಟಿಕ್"
+    ],
+    [
+     "hard_0001.png",
+     "ಕೆಂಪೇಗೌಡ ಬಸ್ ನಿಲ್ದಾಣ",
+     "ಕೆಂಪೇಗೌಡುಬನ್ನಿಲ್ದಾಣ"
+    ],
+    [
+     "hard_0002.png",
+     "ಶಿವಾಜಿನಗರ",
+     "ಶಿವಾಜಿನಗರ"
+    ],
+    [
+     "hard_0003.png",
+     "ಬನಶಂಕರಿ",
+     "ಬನಶಂಕರಿ"
+    ],
+    [
+     "hard_0004.png",
+     "ಜಯನಗರ",
+     "ಜಯನಗರ"
+    ],
+    [
+     "hard_0005.png",
+     "ಮಲ್ಲೇಶ್ವರಂ",
+     "ಮಲ್ಲೇಶ್ವರಂ"
+    ],
+    [
+     "hard_0006.png",
+     "ಯಶವಂತಪುರ",
+     "ಯಶವಂತಪುರ"
+    ],
+    [
+     "hard_0007.png",
+     "ಕೆ.ಆರ್. ಮಾರುಕಟ್ಟೆ",
+     "ಕೆಆರ್ ಮಾರುಕಟ್ಟಿ"
+    ],
+    [
+     "hard_0008.png",
+     "ಹೆಬ್ಬಾಳ",
+     "ಹೆಬ್ಬಾಳ"
+    ],
+    [
+     "hard_0009.png",
+     "ವಿಮಾನ ನಿಲ್ದಾಣ",
+     "ವಿಮಾನನಿಲ್ದಾಣ"
+    ],
+    [
+     "hard_0010.png",
+     "ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿ",
+     "ಎಲೆಕ್ಕಾನಿಕ್ ಸಿಟಿ"
+    ],
+    [
+     "hard_0011.png",
+     "ಮಾರತ್ತಹಳ್ಳಿ",
+     "ಮಾರತ್ತಹಳ್ಳಿ"
+    ]
+   ]
+  }
+ },
+ "real_kn_tuning|easyocr": {
+  "set": "real_kn_tuning",
+  "reader": "easyocr",
+  "reader_name": "easyocr_kannada",
+  "lang": "kn",
+  "kind": "photos",
+  "note": "54 Bengaluru signs; reader settings were tuned on these, so they flatter the readers",
+  "english": false,
+  "size_mb": 15.2,
+  "limit": 0,
+  "result": {
+   "reader": "easyocr_kannada",
+   "settings": {
+    "unclip": 1.8,
+    "pad": 0.12,
+    "merge": false,
+    "split": false
+   },
+   "photos": 54,
+   "words": 151,
+   "word_recall": 0.45,
+   "word_precision": 0.368,
+   "cer": 0.341,
+   "signs_all_right": 0.222,
+   "ms_per_photo_median": 1629,
+   "rows": [
+    {
+     "photo": "59.jpg",
+     "truth": "ಗೌರಿ ಗ್ರಾಫಿಕ್ಸ್",
+     "read": "ೌಅ ಗರೀ ರಢಿಕ್ಲಾ | ೬ಕ",
+     "found": "0/2"
+    },
+    {
+     "photo": "61.jpg",
+     "truth": "ನಾಡಪ್ರಭು ಕೆಂಪೇಗೌಡ",
+     "read": "ನಾಡ ಾಡಪ್ರಭು ಕೆಂಪೇಗೌಡ",
+     "found": "1/2"
+    },
+    {
+     "photo": "73.jpg",
+     "truth": "ಹ್ಯಾಟ್ಸನ್ | ಮೊಸರು",
+     "read": "ಹ್ಯಟ {ಟ್ಸನ್ | ಮೊಸರು",
+     "found": "1/2"
+    },
+    {
+     "photo": "79.jpg",
+     "truth": "ಬೆಂಗಳೂರು ಸಾರಿಗೆ",
+     "read": "ಬೆಂಗಳೂರುಸಾಲಿಗೆ",
+     "found": "0/2"
+    },
+    {
+     "photo": "111.jpg",
+     "truth": "ಯೂರೋ ಗಾರ್ಡ್",
+     "read": "ಯೂರೋ ಗಾರ್ಡ್ಕ",
+     "found": "1/2"
+    },
+    {
+     "photo": "164.jpg",
+     "truth": "ಉಜ್ಜೀವನ್ | ಉಜ್ಜೀವನ್ ಸ್ಮಾಲ್ ಫೈನಾನ್ಸ್ ಬ್ಯಾಂಕ್",
+     "read": "ಉಜೀವನ್ ಉಜ್ಜೀವನ್",
+     "found": "1/5"
+    },
+    {
+     "photo": "177.jpg",
+     "truth": "ಜಸ್ಟ್ ಬೇಕ್ | ಭಾನುವಾರ ಬೆಳಗ್ಗೆ ಮಾತ್ರ",
+     "read": "ಜಸ್ಟ್' ೬ಬೇಕ್ | ಭಾನುವಾರ ಬೆಆಗ್ಗೆ ಮಾತ",
+     "found": "2/5"
+    },
+    {
+     "photo": "207.jpg",
+     "truth": "ದಿನ ಬಳಕೆಯ",
+     "read": "ದಿನ ಬಳಕೆಯ",
+     "found": "2/2"
+    },
+    {
+     "photo": "215.jpg",
+     "truth": "ಪ್ಯಾಕೇಜಿಂಗ್",
+     "read": "[ಪಾಕೇಜಿಂಗ್]",
+     "found": "0/1"
+    },
+    {
+     "photo": "219.jpg",
+     "truth": "ಅನ್ನಪೂರ್ಣೇಶ್ವರಿ ಟ್ರೇಡರ್ಸ್",
+     "read": "ಅನ್ನಪೂರ್ಣೇಶ್ವರಿ ಟೆ ರಿ ಟ್ರೇಡರ್ಸ್",
+     "found": "2/2"
+    },
+    {
+     "photo": "223.jpg",
+     "truth": "ಕ್ಯಾಸಿನೊಟೆಕ್ಸಲ್",
+     "read": "^ಕ್ಯಾಸಿನೊಟೆಕ್ಸಲ್",
+     "found": "1/1"
+    },
+    {
+     "photo": "227.jpg",
+     "truth": "ಕೇಜಿಂಗ್",
+     "read": "ಕೇಜಿಂಗೌ",
+     "found": "0/1"
+    },
+    {
+     "photo": "234.jpg",
+     "truth": "ಬಂಗಾರಪೇಟೆ ಚಾಟ್ಸ್",
+     "read": "ಬಂಗಾರಪೇಟೆ ಚಾಟ್ಸ್",
+     "found": "2/2"
+    },
+    {
+     "photo": "270.jpg",
+     "truth": "ಶ್ರೀ ಗಣೇಶ ಡ್ರೈಯಿಂಗ್ ಕ್ಲೀನಿಂಗ್",
+     "read": "ತೀ ತ ಗನೇಶ ದೃಂಂಗ್ ಕೀನಿಂಗ್",
+     "found": "0/4"
+    },
+    {
+     "photo": "271.jpeg",
+     "truth": "ವಾಹನ ನಿಲುಗಡೆ ನಿಷೇಧಿಸಿದೆ | ಖಾಸಗಿ ವಾಹನಗಳಿಗೆ",
+     "read": ":ಒಗ ಖಾಸಗಿ ವಾಹನಗಳಗೆ {ಚೆ೫ಿkೆ",
+     "found": "1/5"
+    },
+    {
+     "photo": "297.jpg",
+     "truth": "ಓಂ ಶ್ರೀ | ಖಾದಿ ಭಂಡಾರ",
+     "read": "ಒಂ pಶ್ರೀ | ಖಾಲಿ _ಭಂಡಾರ",
+     "found": "0/4"
+    },
+    {
+     "photo": "311.jpg",
+     "truth": "ಶಿವಕುಮಾರ್ ಎಂಟರ್ಪ್ರೈಸಸ್",
+     "read": "<Il ಶೀ ವೀರಭದಸ್ವಾಮಿ ಪಸನ್ನ | |ಶಿವಕುಮಾರ್ ೯ ಎಂಟರ್ಪೈಸಸ್",
+     "found": "1/2"
+    },
+    {
+     "photo": "314.jpg",
+     "truth": "ಟಾಪ್ ಸೆಂಟರ್ ಮೆನ್ಸ್ ವೇರ್",
+     "read": "ಟಾಪ್' ಸೆಂಟರ್ ಮೆನ್ಸ್ ವೇರ್",
+     "found": "4/4"
+    },
+    {
+     "photo": "335.jpg",
+     "truth": "ಕೆ ಹೊಸೈರಿ",
+     "read": "ಕೆ. ಹೊಸೈರಿ",
+     "found": "2/2"
+    },
+    {
+     "photo": "338.jpg",
+     "truth": "ಬಾಯರ್ಸ್ | ಕಾಫೀ",
+     "read": "ಶಬಾಯರ್್",
+     "found": "0/2"
+    },
+    {
+     "photo": "341.jpg",
+     "truth": "ಪ್ರೋಟೀನ್ | ಸ್ಟೇಷನ್",
+     "read": "ಪ್ರೋಟೀನ್ | ಸ್ಚೇಪನ್",
+     "found": "1/2"
+    },
+    {
+     "photo": "367.jpg",
+     "truth": "ಪ್ಲಾನೆಟ್ ಸ್ಪೋರ್ಟ್ಸ್",
+     "read": "ಪ್ಲಾನೆಟ್ ಸ್ವೋರ್ಟ್ಸ್",
+     "found": "1/2"
+    },
+    {
+     "photo": "370.jpg",
+     "truth": "ಎಂ ಎಂ ಹಿಲ್ಸ್ ಪ್ರಾವಿಷನ್ ಸ್ಟೋರ್ | ಅಂಡ್ ಗ್ರೀನ್ ಫ್ರೆಶ್",
+     "read": "ಎಂ ಎಂ ಹಿಲ್ಸ್ ಪ ಪ್ರಾವಿಷನ್ ಸೆ ಸ್ಟೋರ್ | ಅಂಡ್ 6 ಗ್ರೀನ್ 'ಫೆಶ್",
+     "found": "7/8"
+    },
+    {
+     "photo": "389.jpg",
+     "truth": "ಚಂದ್ರ ಟೈಲರ್",
+     "read": "ಚಂದ ೭ಬೆಲರ್",
+     "found": "0/2"
+    },
+    {
+     "photo": "418.jpg",
+     "truth": "ಪದ್ಮಾವತಿ ಎಂಟರ್ಪ್ರೈಸಸ್",
+     "read": "ಶೀ ಖಿನಾಯಕೆ ಪಸನ್ನ ll ll ಶೀ ಕುಲದೇವತಾ ಪಸನ್ನ Il ^1l ಶೀ ಪದ್ಮಾವತಿ ಪಸನ್ನ Il | ಪದ್ರಶಶತ ವತ್ರ",
+     "found": "1/2"
+    },
+    {
+     "photo": "427.jpg",
+     "truth": "ತೀರ್ಥಕ್ಷೇತ್ರ ಯಾತ್ರೆ",
+     "read": "ತೀರ್ಥಕ್ಷೇತ ಯಾತರೆ",
+     "found": "0/2"
+    },
+    {
+     "photo": "434.jpg",
+     "truth": "ಲಿವ್ ಫಾಸ್ಟ್",
+     "read": "ಲಿವ್ಫಾಸ್ಟ್",
+     "found": "0/2"
+    },
+    {
+     "photo": "495.jpg",
+     "truth": "ಪಾರ್ಕಿಂಗ್ ನಿಷೇದಿಸಲಾಗಿದೆ",
+     "read": "ಏರ್ಕಂಗ್ ನಿಶೀಡಿಸಲಾಗಿದೆ",
+     "found": "0/2"
+    },
+    {
+     "photo": "496.jpg",
+     "truth": "ಯುನಿಲೆಟ್",
+     "read": "ಯಸಲೆಟ್",
+     "found": "0/1"
+    },
+    {
+     "photo": "497.jpg",
+     "truth": "ಬಾಳ ದೀಪ | ಕೋಪವು ನಂದ ದೀಪವಾಗಿರಲಿ | ನಗುವು ನಂದಾ ದೀಪವಾಗಿರಲಿ",
+     "read": "ಬಾಳ ವೀಪ | ಕೋಪವು ನಂದ ದೀಪವಾಗಿರಲಿ | 'ನಗುವು ನಂದಾ ದೀಪವಾಗಿರಲಿ ಯಬೆಂಗಳಾೂರು -೫೬೦ ೦೧೧ ^ವೈಎಮ್ ಎನ್ ಮೂರ್ತಿ",
+     "found": "7/8"
+    },
+    {
+     "photo": "504.jpg",
+     "truth": "ಶ್ರೀ ದೊಡ್ಡಗಣಪತಿ ದೇವಸ್ಥಾನ",
+     "read": "[ತ್ರೀ ದೊಡ್ಡರೆ | ಶರೀ ದೊಡ್ಡಗಣಪತ ದೇವಸ್ಥಾನ",
+     "found": "1/3"
+    },
+    {
+     "photo": "508.jpg",
+     "truth": "ನೈಸ್ ಕಟ್ ಮೆನ್ಸ್ ಪಾರ್ಲರ್",
+     "read": "ನೈಸ್ 6 ಕಟ್ ಮೆನ್ಸ್ ಪಾರ್ಲರ್",
+     "found": "4/4"
+    },
+    {
+     "photo": "512.jpg",
+     "truth": "ವಿವೇಕ್ ಮೋಟಾರ್ | ಡ್ರೈವಿಂಗ್ ಟ್ರೈನಿಂಗ್ ಸ್ಕೂಲ್",
+     "read": "ಶೀ ಬೋರೆದೇವರ ೬ | ವಿವೇಕ್ 1 ಮೋಟಾರ್ | \"ತ್ರಟಂಗ್ 'ಪ್ರನಿಂಗ್ ಸ್ತೂಲ್",
+     "found": "2/5"
+    },
+    {
+     "photo": "514.jpg",
+     "truth": "ಕರ್ನಾಟಕ ಸರ್ಕಾರ",
+     "read": "ಕರ್ನಾಟಕ ಸರ್ಕಾರ",
+     "found": "2/2"
+    },
+    {
+     "photo": "548.jpg",
+     "truth": "ದೈನಂದಿನ ದಿನಸಿ | ಪದಾರ್ಥಗಳನ್ನು",
+     "read": "ದೈನಂಡಿನ ದಿನಸಿ ಪದಾರ್ಥಗಳನ್ನು",
+     "found": "2/3"
+    },
+    {
+     "photo": "593.jpg",
+     "truth": "ಹರಸಿ ಹಾರೈಸ ಬನ್ನಿ",
+     "read": "ಹಠ೩ ಹಾರೈಿಸರE ೨@ಶ್ಟಿ",
+     "found": "0/3"
+    },
+    {
+     "photo": "605.jpg",
+     "truth": "ಪೃಥ್ವಿರಾಜ್ ನೇಮಿಚಂದ್ ರಂಕಾ",
+     "read": "ಪ್ರಥ್ವಿರಾಜ್ ಟರ್ ನೇಮಿಚಂದ್ ರೆಂಕಾ",
+     "found": "1/3"
+    },
+    {
+     "photo": "619.jpg",
+     "truth": "ಸೇವಾ | ಕೇಂದ್ರ",
+     "read": "ಸೇವಾ | 'ಕೇಂದ್ರ",
+     "found": "2/2"
+    },
+    {
+     "photo": "647.jpg",
+     "truth": "ರಮಣಶ್ರೀ ಫ್ರೂಟ್ ಜ್ಯೂಸ್ ಸೆಂಟರ್",
+     "read": "ಗನ೫೫ ಫರೂಟ್ ಇಸ್ 1 ಸ0Hಗ'",
+     "found": "0/4"
+    },
+    {
+     "photo": "660.jpg",
+     "truth": "ನಾಯ್ಡು ಹೋಟೆಲ್",
+     "read": "ನಾಯ್ಗು ಹೋಟಲ್",
+     "found": "0/2"
+    },
+    {
+     "photo": "662.jpg",
+     "truth": "ಶ್ರೀ ವೆಂಕಟಾದ್ರಿ ಕಾಂಡಿಮೆಂಟ್ಸ್",
+     "read": "'I ಓಂ ಶ್ರೀ ೀಲಕ್ಷ್ಮೀವೆಂಕಟೇಶ್ವರ ಪ್ರಸನ್ನ | ಶ್ರೀ ವೆಂಕಟಾಶ 9@ ಕಾಂಟಿಮೆಂಟ್್",
+     "found": "1/3"
+    },
+    {
+     "photo": "683.jpg",
+     "truth": "ಚಿಕ್ಕಪೇಟೆ",
+     "read": "ಚಿಕ್ಕಪೇಟೆ",
+     "found": "1/1"
+    },
+    {
+     "photo": "688.jpg",
+     "truth": "ಪ್ರವೇಶ",
+     "read": "7 [ಪ್ರವೇಶ",
+     "found": "1/1"
+    },
+    {
+     "photo": "690.jpg",
+     "truth": "ದೀಪಿಕಾ ಎಂಟರ್ಪ್ರೈಸಸ್",
+     "read": "ವೀಪಿಕಾ ಎಂಟರ್ಪ್ರಿಸಸ್",
+     "found": "0/2"
+    },
+    {
+     "photo": "702.jpg",
+     "truth": "ಶ್ರೀ ರೇವಣ | ಸಿದ್ದೇಶ್ವರ | ಟೆಂಟ್ ಹೌಸ್ | ಮತ್ತು | ಕ್ಯಾಟರಿಂಗ್",
+     "read": "(ಶೀರೇವಣ | ಸಿದ್ದೇಶಕರ | 1 ಟuಟ್ಡ್ವಹ'ಸ್ 'ಮತ್ತು | 'ಕ್ಯಾಟಶಂಗ್'",
+     "found": "1/7"
+    },
+    {
+     "photo": "713.jpg",
+     "truth": "ಪಾರಿಜಾತ",
+     "read": "(ಪಾಲಜಾತ",
+     "found": "0/1"
+    },
+    {
+     "photo": "717.jpeg",
+     "truth": "ನೂತನವಾಗಿ ನಿರ್ಮಿಸಿರುವ ಪ್ರಕೃತಿ ಚಿಕಿತ್ಸಾ ಕೇಂದ್ರ | ಕ್ಷೇಮವನದ | ಉದ್ಘಾಟನ ಸಮಾರಂಭ",
+     "read": "ನೂತನವಾಗಿ ನಿರ್ಮಿಸಿರುವ ಪ್ರಕೃತಿ ಚಿಕಿತ್ಸಾ ಕೇಂದ್ರ | ಕ್ಷೇಮವನದ | ಉದ್ಘಾಟನ ನ ನ ಸಮಾರಂಭ",
+     "found": "8/8"
+    },
+    {
+     "photo": "723.jpg",
+     "truth": "ಹೋಟೆಲ್ | ದೇವರೇಗತಿ",
+     "read": "ಕೇ | :Care | EKnthnn [nuidy Inllon | Nih ^WIJlill IWInIJll | ಹಂಟೆಲ್ | ದೇವರೇಗತಿ",
+     "found": "1/2"
+    },
+    {
+     "photo": "730.jpeg",
+     "truth": "ಚಿಗುರು",
+     "read": "ಚಿರುರು",
+     "found": "0/1"
+    },
+    {
+     "photo": "736.jpg",
+     "truth": "ಬೃಹತ್ ಬೆಂಗಳೂರು",
+     "read": "ಬೈಹತ್ ಬ ಬಂಗಳೂರು",
+     "found": "0/2"
+    },
+    {
+     "photo": "771.jpg",
+     "truth": "ಡ್ರೈವಿಂಗ್ ಸ್ಕೂಲ್",
+     "read": "ತರೈವಿಂಗ್ 'ಸ್ಕೂಲ್",
+     "found": "1/2"
+    },
+    {
+     "photo": "776.jpg",
+     "truth": "ನ್ಯೂ ಫ್ಯಾಷನ್",
+     "read": "ನ್ಯೂ ಫ್ಯಾಪನ್",
+     "found": "1/2"
+    },
+    {
+     "photo": "786.jpg",
+     "truth": "ಶ್ರೀನಿವಾಸ",
+     "read": "ಶೀನಿವಾಸ",
+     "found": "0/1"
+    },
+    {
+     "photo": "796.jpg",
+     "truth": "ದಾಲ್ಮಿಯ | ಸಿಮೆಂಟ್ | ಫ್ಯೂಚರ್ ಟುಡೇ",
+     "read": "ದಾಲ್ಕಿಯ | ಸಿಮೆಂಟ್ | ^ಫ್ಯೂಚರ್ಟುಡೇ",
+     "found": "1/4"
+    }
+   ],
+   "english": false
+  }
+ },
+ "real_kn_heldout|easyocr": {
+  "set": "real_kn_heldout",
+  "reader": "easyocr",
+  "reader_name": "easyocr_kannada",
+  "lang": "kn",
+  "kind": "photos",
+  "note": "32 more Bengaluru signs, never used for tuning: the honest Kannada number",
+  "english": false,
+  "size_mb": 15.2,
+  "limit": 0,
+  "result": {
+   "reader": "easyocr_kannada",
+   "settings": {
+    "unclip": 1.8,
+    "pad": 0.12,
+    "merge": false,
+    "split": false
+   },
+   "photos": 32,
+   "words": 72,
+   "word_recall": 0.347,
+   "word_precision": 0.281,
+   "cer": 0.482,
+   "signs_all_right": 0.219,
+   "ms_per_photo_median": 1514,
+   "rows": [
+    {
+     "photo": "8.JPG",
+     "truth": "ಬುದ್ಧ ಪೂರ್ಣಿಮೆ | ಬಹುಜನ ವಿಮೋಚನಾ | ದಿನಾಚರಣೆ",
+     "read": "ಬುದ ದಪೂರ್ಣಿಮೆ | ಬಹುಜನೇ 'ವಿಮೋಚನೂ | ದಿನಾಚರಣೆ",
+     "found": "1/5"
+    },
+    {
+     "photo": "23.JPG",
+     "truth": "ರಾಮ ವಸತಿ ಗೃಹ",
+     "read": "[ಃಗಗಣ",
+     "found": "0/3"
+    },
+    {
+     "photo": "66.jpg",
+     "truth": "ಸಚಿ ಬ್ರೈಡಲ್ ಹೌಸ್",
+     "read": "'ಸಚಿ ಶೈಡಲ್ [ಹೌಸ್' | ^ಸ್ಟೈಲ್ ಆಫ್ ಶರೈಡ್",
+     "found": "2/3"
+    },
+    {
+     "photo": "72.jpg",
+     "truth": "ಶ್ರೀಜಯ್ ದಂತಾಲಯ",
+     "read": "ಶೀಜಯ್ ದಂತಾಲಯ",
+     "found": "1/2"
+    },
+    {
+     "photo": "78.jpg",
+     "truth": "ಮಾಡಬೇಕಾದ್ದು",
+     "read": "[ಮಾಡಬೇಕಾದ್ದು",
+     "found": "1/1"
+    },
+    {
+     "photo": "90.jpg",
+     "truth": "ಕಟ್ಟೆ ಭವನ ರಸ್ತೆ",
+     "read": "[ಕಟ್ಟೆ ಭ ಷ್ಟ ಭವನ ರಕ್ತೆ`",
+     "found": "2/3"
+    },
+    {
+     "photo": "96.jpg",
+     "truth": "ಶ್ರೀ ಮುನೇಶ್ವರಸ್ವಾಮಿ ಪ್ರಸನ್ನ | ದಿವ್ಯ ಬ್ಯಾಂಗಲ್ ಸ್ಟೋರ್ಸ್",
+     "read": "[ತೀ[ 9 ಮುನೇಶ್ವರತ್ವಾಣ ಪ್ರಸನ್ಟ | ಐವ್ಯ 1 ಬ್ಯಾಂಗಲ್ ಕ್ಟೋಠ್ಡಹ್",
+     "found": "1/6"
+    },
+    {
+     "photo": "179.jpg",
+     "truth": "ಡ್ಯೂರೋಫ್ಲೆಕ್ಸ್",
+     "read": "ಡ್ಯೂರೆ ರೋಫ್ಲೆಕ್ಸ್",
+     "found": "0/1"
+    },
+    {
+     "photo": "182.jpg",
+     "truth": "ತಾಂತ್ರಿಕ ಮಹಾವಿದ್ಯಾಲಯ",
+     "read": "ಕಸಾಂತಾ ಶಾಂತ್ರಿಕ ಮಹಾವಿದ್ದಾಲ",
+     "found": "0/2"
+    },
+    {
+     "photo": "185.jpg",
+     "truth": "ದಿ ಫ್ಯಾಶನ್ ಸ್ಟೋರ್",
+     "read": "ಹಕ್ಲೋ @೧ | ಫ್ಯಾಶನ್ 5 ಸ್ಬೋರ್",
+     "found": "1/3"
+    },
+    {
+     "photo": "248.jpg",
+     "truth": "ಮೀರಾ",
+     "read": "ಖೀರಾ",
+     "found": "0/1"
+    },
+    {
+     "photo": "275.jpeg",
+     "truth": "ಅನಘಾ | ಗ್ರ್ಯಾಂಡ್",
+     "read": "ಅನಚಾ | ದಾಃಂದವೆ:",
+     "found": "0/2"
+    },
+    {
+     "photo": "294.jpg",
+     "truth": "ಸ್ಮಾರ್ಟ್ ಟೈಲರಿಂಗ್ ಹಾಲ್",
+     "read": "<Iಕೀ ಲಕ್ತಿವಿಂಕಟೀಶ್ಹರತ್ತಾಮಿ ಪ್ರನನ್ನ | ಸ್ಕಾರ್ಟ್ fಟೆಲಲಿಂಗ್ ಠಾಲ್",
+     "found": "0/3"
+    },
+    {
+     "photo": "310.jpg",
+     "truth": "ಪುಳಿಯೋಗರೆ | ಪಾಯಿಂಟ್",
+     "read": "ಪ ತಿಯೋಗರೆ | ಪಾಯಂಟ್",
+     "found": "0/2"
+    },
+    {
+     "photo": "325.jpg",
+     "truth": "ಪ್ರಗತಿ ಎಂಟರ್ಪ್ರೈಸಸ್",
+     "read": "ಪಗತ ಎಂಟರ್ಪ್ರೈ ತರೈಸಸ್",
+     "found": "0/2"
+    },
+    {
+     "photo": "346.jpg",
+     "truth": "ದೇವ್ ಫ್ಯಾಷನ್ಸ್",
+     "read": "ದೇವ್ ಫ್ಯಾಷನ್ಹ್ೇ",
+     "found": "1/2"
+    },
+    {
+     "photo": "349.jpg",
+     "truth": "ಅಂಡ್",
+     "read": "ಅಂಡ್",
+     "found": "1/1"
+    },
+    {
+     "photo": "435.jpg",
+     "truth": "ಬೇಸ್",
+     "read": ")ಬೇಸ್",
+     "found": "1/1"
+    },
+    {
+     "photo": "474.jpg",
+     "truth": "ಶುದ್ಧ ತುಪ್ಪ ಮತ್ತು ಬೆಣ್ಣೆ",
+     "read": "ಶದ್ಧ ತುಷ್ಣ ಮತ್ತು ಬೆಣ್ಣೆಿ",
+     "found": "1/4"
+    },
+    {
+     "photo": "477.jpg",
+     "truth": "ಏಂಜಲ್ಸ್",
+     "read": "ಏಂಜಲ್ಸ್",
+     "found": "1/1"
+    },
+    {
+     "photo": "481.jpg",
+     "truth": "ದಿ | ಬಿಂಜ್ | ಟೌನ್",
+     "read": "_ಚಂಜ್ | ಟೌನ್",
+     "found": "1/3"
+    },
+    {
+     "photo": "499.jpg",
+     "truth": "ಮಹಾಲಕ್ಷ್ಮಿ ಹಾಟ್ಚಿಪ್ಸ್",
+     "read": "ವಹಾಲಿಕ್ಷಿತ ಹಾಟಂಚಿಪ್ತ್",
+     "found": "0/2"
+    },
+    {
+     "photo": "519.jpg",
+     "truth": "ಕೃಪ ನಿವಾಸ",
+     "read": "ಕೃನನಿಎನ | ಎಏರಲೆರಾವ್",
+     "found": "0/2"
+    },
+    {
+     "photo": "557.jpg",
+     "truth": "ಪೇ ಅಂಡ್",
+     "read": "ಹೇ ಅಂಡ್",
+     "found": "1/2"
+    },
+    {
+     "photo": "623.jpg",
+     "truth": "ಪಂಕಜ್",
+     "read": "ಪಂತಜ್್",
+     "found": "0/1"
+    },
+    {
+     "photo": "625.jpg",
+     "truth": "ಬಾಟ",
+     "read": "'ಬಾಟ",
+     "found": "1/1"
+    },
+    {
+     "photo": "681.jpg",
+     "truth": "ಸನ್ಮಾನ | ಸಾಧಕಿಯರಿಗೆ ಸನ್ಮಾನ",
+     "read": "ಸಾಧಕಿಯಲಿಗೆ ಸನ್ಮಾನ",
+     "found": "1/3"
+    },
+    {
+     "photo": "694.jpg",
+     "truth": "ಯೂನಿಯನ್ ಬ್ಯಾಂಕ್ ಆಫ್ ಇಂಡಿಯಾ",
+     "read": "ಯೂನಿಯನ್ ಆಫ್ ಬ್ಯ್ಾಂಕ್ | ಇಂಡಿಯಾ",
+     "found": "3/4"
+    },
+    {
+     "photo": "708.jpg",
+     "truth": "ಪೂಜಾ ಹೋಮ್",
+     "read": "ಪೂಜಾ ಹೋಮ್",
+     "found": "2/2"
+    },
+    {
+     "photo": "758.jpg",
+     "truth": "ದೇವಸ್ಥಾನದ",
+     "read": "ದಳನನಾನದ",
+     "found": "0/1"
+    },
+    {
+     "photo": "774.jpg",
+     "truth": "ವಿನಾಯಕ ಸ್ವಾಮಿ",
+     "read": "~ರತ್ತಿದಳ ಇಲಾಖೆ | ವಿನಾಯಕ ಯಹಿಂದೂ ಧಾರ್ಖಕ ಸಂಸ್ಥೆಗಳು ಮತಗ ಸ್ವಾಮಿ",
+     "found": "2/2"
+    },
+    {
+     "photo": "781.jpg",
+     "truth": "ಫ್ಯಾಬ್ಇಂಡಿಯ",
+     "read": "ಥ್ಯಾರ್ಬ್ ಇoಟ ಂಟಿಯ",
+     "found": "0/1"
+    }
+   ],
+   "english": false
+  }
+ },
+ "mixed_en_kn_iiitg|easyocr": {
+  "set": "mixed_en_kn_iiitg",
+  "reader": "easyocr",
+  "reader_name": "easyocr_kannada",
+  "lang": "kn",
+  "kind": "photos",
+  "note": "48 real English + Kannada word pairs (TV captions, posters): mixed-language handling",
+  "english": false,
+  "size_mb": 15.2,
+  "limit": 0,
+  "result": {
+   "reader": "easyocr_kannada",
+   "settings": {
+    "unclip": 1.8,
+    "pad": 0.12,
+    "merge": false,
+    "split": false
+   },
+   "photos": 48,
+   "words": 48,
+   "word_recall": 0.292,
+   "word_precision": 0.275,
+   "cer": 0.335,
+   "signs_all_right": 0.292,
+   "ms_per_photo_median": 761,
+   "rows": [
+    {
+     "photo": "ek100.jpg",
+     "truth": "Pranab | ನಮ್ಮ",
+     "read": "(Pran:h ನಮ್ಮ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek101.jpg",
+     "truth": "Andhra | ಸಿದ್ಧಾಂತದಲ್ಲಿ",
+     "read": "Mura ಗಸಿದ್ದಾಂತದಲ್ಲಿ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek102.jpg",
+     "truth": "Pradesh | ಬದಲಾವಣೆ",
+     "read": "[]ಬದಲಾವಣೆ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek103.jpg",
+     "truth": "action | ಇಲ್ಲ",
+     "read": "IMಇಲ್ಲ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek104.jpg",
+     "truth": "MURRAY | ಬಿಜೆಪಿ",
+     "read": "MURRAY ಒಜಪ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek105.jpg",
+     "truth": "NINTENDO | ಸೋಲಿಸಲು",
+     "read": "NNTEND0ELೋ೮ಸ೮",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek106.jpg",
+     "truth": "against | ಬಿಜೆಪಿ",
+     "read": "agallst Eಜವ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek107.jpg",
+     "truth": "hate | ಸಂಖ್ಯೆಗಳು",
+     "read": "[ll\"ಬiw",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek108.jpg",
+     "truth": "speech | ಶಾಸಕರ",
+     "read": "[eeu] ಔಾಸಕರ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek109.jpg",
+     "truth": "of | ಕೊಟ್ಟರೆ",
+     "read": "[ಕೊಟ್ಟರ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek10.jpg",
+     "truth": "of | ಕೊಳ್ಳೇಗಾಲದ",
+     "read": "ಗಕೊಳ್ಳೀಗಾಲದ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek110.jpg",
+     "truth": "the | ಕನ್ನಡ",
+     "read": "(hಕನ್ನಡ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek111.jpg",
+     "truth": "Preamble | ಬೇಡ",
+     "read": "PrtanlkEೇಡ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek113.jpg",
+     "truth": "PROFIT | ಬೆಂಗಳೂರಿನಲ್ಲಿ",
+     "read": "PR0fll ಒ [ಬೆಂಗಳೂರಿನಲ್ಲಿ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek114.jpg",
+     "truth": "the | ಪ್ರತಿಪಕ್ಷ",
+     "read": "[ಪ್ರತಿಪಕ್ಷ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek115.jpg",
+     "truth": "of | ಪ್ರತಿಪಕ್ಷ",
+     "read": "[ಪ್ರತಿಪಕ್ಷ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek116.jpg",
+     "truth": "How | ನಾಯಕ",
+     "read": "[ನಾಯಕ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek117.jpg",
+     "truth": "can | ಸಿದ್ದರಾಮಯ್ಯ",
+     "read": "(illl [ಸಿದ್ದರಾಮಯ್ಯ]",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek119.jpg",
+     "truth": "justify | ಹೇಳಿಕೆ",
+     "read": "[til] ಹೇಳಿಕ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek11.jpg",
+     "truth": "Hague | ರಾಮಯ್ಯ",
+     "read": "[guರಾನುಯ್ಯ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek120.jpg",
+     "truth": "his | ಫೇಸ್ಬುಕ್",
+     "read": "^ll ಫೇಸಬು್",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek121.jpg",
+     "truth": "brother s | ಮೂಲಕ",
+     "read": "ltltry ಮೂಲ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek122.jpg",
+     "truth": "interactive | ಸಿನೆಮಾ",
+     "read": "interactive ಸ 8 ಸಿನಮಾ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek123.jpg",
+     "truth": "speech | ಜಾಗೃತಿ",
+     "read": "^{೧ ಔಗೃತಿ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek124.jpg",
+     "truth": "Why | ಮೂಡಿಸುತ್ತಿರುವ",
+     "read": "Ily ಮೂಡಿಸುತ್ತಿರವ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek126.jpg",
+     "truth": "after | ಬೆಂಗಳೂರಿನಲ್ಲಿ",
+     "read": "ೊ[uಬೆಂಗಳೂರಿನಲ್ಲಿ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek127.jpg",
+     "truth": "so | ಪ್ರತಿಪಕ್ಷ",
+     "read": "[ಪ್ರತಿಪಕ್ಷ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek128.jpg",
+     "truth": "many | ನಾಯಕ",
+     "read": "Lನಾಯಕ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek129.jpg",
+     "truth": "caste | ಚಿಕಿತ್ಸೆ",
+     "read": "(il4ಚಿಕ್ಸ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek130.jpg",
+     "truth": "drive | ಸಿದ್ದರಾಮಯ್ಯ",
+     "read": "[[i ಸಿದ್ದರಾಮಯ್ಯ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek131.jpg",
+     "truth": "not | ಹೇಳಿಕೆ",
+     "read": "[ಹೇಳಿಕ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek132.jpg",
+     "truth": "TRIAL | ಕನ್ನಡಿಗರೇ",
+     "read": "[ಕನ್ಟಿಗರಃ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek133.jpg",
+     "truth": "insulted | ಕನ್ನಡ",
+     "read": "AisullM u]",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek134.jpg",
+     "truth": "be | ಕಣ್ಣಿಗೆ",
+     "read": "^ಣ ಕಣ್ಣಗೆ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek135.jpg",
+     "truth": "epitome | ಮಾತನಾಡಲು",
+     "read": "@ltdilt ನೂತನಾಡಲ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek136.jpg",
+     "truth": "ABOUT | ನಾಚಿಕೆಪಟ್ಟರೆ",
+     "read": "AouT ata-d",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek137.jpg",
+     "truth": "SAT | ಹೇಗೆ",
+     "read": "SATET",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek138.jpg",
+     "truth": "IN | ಒಟ್ಟಾರೆಯಾಗಿ",
+     "read": "'IN ಒಟ್ಟಾರಯಾಗಿ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek139.jpg",
+     "truth": "to | ಬಿಜೆಪಿ",
+     "read": "ಬಿಜವಿ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek13.jpg",
+     "truth": "Nuclear | ಕೊಲೆಗೆ",
+     "read": "Nluur ಕೂಲೆಗ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek140.jpg",
+     "truth": "KELLY | ಫಲಕಾರಿಯಾಗದೇ",
+     "read": "KELLYಫ [ಫಲಕಾರಿಯಾಗದೇ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek141.jpg",
+     "truth": "RIPA | ಸೋಲಿಸುವುದು",
+     "read": "RIPA ಸೋಲಿಸುವದು",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek142.jpg",
+     "truth": "REGIS | ಎಲ್ಲರ",
+     "read": "REGIS ಎಲ್ಲರ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek143.jpg",
+     "truth": "TELL | ಮುಖ್ಯ",
+     "read": "TELL ಮುಖ್ಯ",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek144.jpg",
+     "truth": "THE | ಗುರಿ",
+     "read": "THt ಗುಲಿ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek145.jpg",
+     "truth": "MADE | ಶ್ರೀರಾಮುಲು",
+     "read": "MADE ಶ್ರೀರಾಮುಲು",
+     "found": "1/1"
+    },
+    {
+     "photo": "ek146.jpg",
+     "truth": "COAT | ಸುಣ್ಣ",
+     "read": "coATಸಣ",
+     "found": "0/1"
+    },
+    {
+     "photo": "ek147.jpg",
+     "truth": "OUT | ಮತ್ತು",
+     "read": "OUT ಮತ್ತು",
+     "found": "1/1"
+    }
+   ],
+   "english": false,
+   "en_words": 49,
+   "en_recall": 0.163,
+   "en_precision": 0.267
+  }
+ },
+ "synth_kn_clean|easyocr": {
+  "set": "synth_kn_clean",
+  "reader": "easyocr",
+  "reader_name": "easyocr_kannada",
+  "lang": "kn",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": false,
+  "size_mb": 15.2,
+  "limit": 0,
+  "result": {
+   "n": 225,
+   "word_acc": 0.9422222222222222,
+   "cer": 0.00909090909090909,
+   "ms_per_word_median": 22.0,
+   "examples": [
+    [
+     "clean_0000.png",
+     "ಮೆಜೆಸ್ಟಿಕ್",
+     "ಮೆಜೆಸ್ಟಿಕ್"
+    ],
+    [
+     "clean_0001.png",
+     "ಕೆಂಪೇಗೌಡ ಬಸ್ ನಿಲ್ದಾಣ",
+     "ಕೆಂಪೇಗೌಡ ಬಸ್ ನಿಲ್ದಾಣ"
+    ],
+    [
+     "clean_0002.png",
+     "ಶಿವಾಜಿನಗರ",
+     "ಶಿವಾಜಿನಗರ"
+    ],
+    [
+     "clean_0003.png",
+     "ಬನಶಂಕರಿ",
+     "ಬನಶಂಕರಿ"
+    ],
+    [
+     "clean_0004.png",
+     "ಜಯನಗರ",
+     "ಜಯನಗರ"
+    ],
+    [
+     "clean_0005.png",
+     "ಮಲ್ಲೇಶ್ವರಂ",
+     "ಮಲ್ಲೇಶ್ವರಂ"
+    ],
+    [
+     "clean_0006.png",
+     "ಯಶವಂತಪುರ",
+     "ಯಶವಂತಪುರ"
+    ],
+    [
+     "clean_0007.png",
+     "ಕೆ.ಆರ್. ಮಾರುಕಟ್ಟೆ",
+     "ಕೆಆರ್ ಮಾರುಕಟ್ಟೆ"
+    ],
+    [
+     "clean_0008.png",
+     "ಹೆಬ್ಬಾಳ",
+     "ಹೆಬ್ಬಾಳ"
+    ],
+    [
+     "clean_0009.png",
+     "ವಿಮಾನ ನಿಲ್ದಾಣ",
+     "ವಿಮಾನ ನಿಲ್ದಾಣ"
+    ],
+    [
+     "clean_0010.png",
+     "ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿ",
+     "ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿ"
+    ],
+    [
+     "clean_0011.png",
+     "ಮಾರತ್ತಹಳ್ಳಿ",
+     "ಮಾರತ್ತಹಳ್ಳಿ"
+    ]
+   ]
+  }
+ },
+ "synth_kn_street|easyocr": {
+  "set": "synth_kn_street",
+  "reader": "easyocr",
+  "reader_name": "easyocr_kannada",
+  "lang": "kn",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": false,
+  "size_mb": 15.2,
+  "limit": 0,
+  "result": {
+   "n": 225,
+   "word_acc": 0.7111111111111111,
+   "cer": 0.045454545454545456,
+   "ms_per_word_median": 22.9,
+   "examples": [
+    [
+     "street_0000.png",
+     "ಮೆಜೆಸ್ಟಿಕ್",
+     "ಮೆಜಿಸ್ಟಿಕ್"
+    ],
+    [
+     "street_0001.png",
+     "ಕೆಂಪೇಗೌಡ ಬಸ್ ನಿಲ್ದಾಣ",
+     "^ಕೆಂಪೇಗೌಡ ಬಸ್ ನಿಲ್ದಾಣ"
+    ],
+    [
+     "street_0002.png",
+     "ಶಿವಾಜಿನಗರ",
+     "~ಶಿವಾಜಿನಗರ"
+    ],
+    [
+     "street_0003.png",
+     "ಬನಶಂಕರಿ",
+     "^ಬನಶಂಕರಿ"
+    ],
+    [
+     "street_0004.png",
+     "ಜಯನಗರ",
+     "ಜಯನಗರ"
+    ],
+    [
+     "street_0005.png",
+     "ಮಲ್ಲೇಶ್ವರಂ",
+     "ಮಲ್ಲೇಶ್ವರಂ"
+    ],
+    [
+     "street_0006.png",
+     "ಯಶವಂತಪುರ",
+     "~ಯಶವಂತಪುರ"
+    ],
+    [
+     "street_0007.png",
+     "ಕೆ.ಆರ್. ಮಾರುಕಟ್ಟೆ",
+     "ಕೆ.ಆರ್ ಮಾರುಕಟ್ಟೆ"
+    ],
+    [
+     "street_0008.png",
+     "ಹೆಬ್ಬಾಳ",
+     "ಹೆಬ್ಬಾಳ"
+    ],
+    [
+     "street_0009.png",
+     "ವಿಮಾನ ನಿಲ್ದಾಣ",
+     "ವಿಮಾನ ನಿಲ್ದಾಣ"
+    ],
+    [
+     "street_0010.png",
+     "ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿ",
+     "\"ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿ"
+    ],
+    [
+     "street_0011.png",
+     "ಮಾರತ್ತಹಳ್ಳಿ",
+     "ಮಾರತ್ತಹಳ್ಳಿ"
+    ]
+   ]
+  }
+ },
+ "synth_kn_hard|easyocr": {
+  "set": "synth_kn_hard",
+  "reader": "easyocr",
+  "reader_name": "easyocr_kannada",
+  "lang": "kn",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": false,
+  "size_mb": 15.2,
+  "limit": 0,
+  "result": {
+   "n": 225,
+   "word_acc": 0.24888888888888888,
+   "cer": 0.25656565656565655,
+   "ms_per_word_median": 26.6,
+   "examples": [
+    [
+     "hard_0000.png",
+     "ಮೆಜೆಸ್ಟಿಕ್",
+     "ಮೆಜೆಸ್ಚಿಕ್"
+    ],
+    [
+     "hard_0001.png",
+     "ಕೆಂಪೇಗೌಡ ಬಸ್ ನಿಲ್ದಾಣ",
+     "==೫ಡ-ನ್ ]ಲ್ಾಡ್"
+    ],
+    [
+     "hard_0002.png",
+     "ಶಿವಾಜಿನಗರ",
+     "ಅವಾಜಿನಗರ"
+    ],
+    [
+     "hard_0003.png",
+     "ಬನಶಂಕರಿ",
+     "~ಬನಶಂಕರಿ"
+    ],
+    [
+     "hard_0004.png",
+     "ಜಯನಗರ",
+     "~ಒಯನಗರ"
+    ],
+    [
+     "hard_0005.png",
+     "ಮಲ್ಲೇಶ್ವರಂ",
+     "೭೮ೆತ್ತ--"
+    ],
+    [
+     "hard_0006.png",
+     "ಯಶವಂತಪುರ",
+     ":ಯಶವಂತವರ"
+    ],
+    [
+     "hard_0007.png",
+     "ಕೆ.ಆರ್. ಮಾರುಕಟ್ಟೆ",
+     "ಕೆ.ಆರ್ ಮಾರುಕಟ್ಟೆ"
+    ],
+    [
+     "hard_0008.png",
+     "ಹೆಬ್ಬಾಳ",
+     "\"ಹೆಬ್ಬಾಳ"
+    ],
+    [
+     "hard_0009.png",
+     "ವಿಮಾನ ನಿಲ್ದಾಣ",
+     "#ಲಮಾನ ನಿಲ್ಡಾಣ"
+    ],
+    [
+     "hard_0010.png",
+     "ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿ",
+     "೮ಕ=ೆ್ ಓಿಪಿ"
+    ],
+    [
+     "hard_0011.png",
+     "ಮಾರತ್ತಹಳ್ಳಿ",
+     "ಮಾರತ್ತಹಳ್ಳಿ"
+    ]
+   ]
+  }
+ },
+ "real_hi_delhi|parseq": {
+  "set": "real_hi_delhi",
+  "reader": "parseq",
+  "reader_name": "indicphotoocr_parseq_marathi",
+  "lang": "hi",
+  "kind": "photos",
+  "note": "3 Delhi Metro signs, Hindi and English",
+  "english": true,
+  "size_mb": 95.4,
+  "limit": 0,
+  "result": {
+   "reader": "indicphotoocr_parseq_marathi",
+   "settings": {
+    "unclip": 1.8,
+    "pad": 0.12,
+    "merge": false,
+    "split": true
+   },
+   "photos": 3,
+   "words": 15,
+   "word_recall": 0.467,
+   "word_precision": 0.636,
+   "cer": 0.254,
+   "signs_all_right": 0.667,
+   "ms_per_photo_median": 6000,
+   "rows": [
+    {
+     "photo": "image_141.jpg",
+     "truth": "राजीव चौक | Rajiv Chowk | बाराखम्बा रोड | Barakhamba Road | मण्डी हाऊस | Mandi House",
+     "read": "राजीव चौक बाराखम्बा रोड मण्डी हाऊस | Rajiv Chowk Mandi House | Barakhamba Road",
+     "found": "6/6"
+    },
+    {
+     "photo": "image_1164.jpg",
+     "truth": "पीतमपुरा | Pitampura",
+     "read": "पीतमपुरा | Pitampura | 04",
+     "found": "1/1"
+    },
+    {
+     "photo": "image_88.jpg",
+     "truth": "आनन्द विहार आई एस बी टी | मेट्रो स्टेशन | Anand Vihar ISBT | Metro Station",
+     "read": "आनन्दविहारावजीकची | मेट्रोस्टेशन | Anand Vihar 158ा | Metro Station | गेटनं३ | GATE No.3",
+     "found": "0/8"
+    }
+   ],
+   "english": true,
+   "en_words": 12,
+   "en_recall": 0.917,
+   "en_precision": 0.846
+  }
+ },
+ "synth_hi_clean|parseq": {
+  "set": "synth_hi_clean",
+  "reader": "parseq",
+  "reader_name": "indicphotoocr_parseq_marathi",
+  "lang": "hi",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": true,
+  "size_mb": 95.4,
+  "limit": 0,
+  "result": {
+   "n": 200,
+   "word_acc": 0.995,
+   "cer": 0.021969080553295363,
+   "ms_per_word_median": 126.4,
+   "examples": [
+    [
+     "clean_0000.png",
+     "बस अड्डा",
+     "बसअड्डा"
+    ],
+    [
+     "clean_0001.png",
+     "मेट्रो स्टेशन",
+     "मेट्रोस्टेशन"
+    ],
+    [
+     "clean_0002.png",
+     "प्रवेश",
+     "प्रवेश"
+    ],
+    [
+     "clean_0003.png",
+     "निकास",
+     "निकास"
+    ],
+    [
+     "clean_0004.png",
+     "अस्पताल",
+     "अस्पताल"
+    ],
+    [
+     "clean_0005.png",
+     "दवाखाना",
+     "दवाखाना"
+    ],
+    [
+     "clean_0006.png",
+     "दवा की दुकान",
+     "दवाकीदुकान"
+    ],
+    [
+     "clean_0007.png",
+     "सावधान",
+     "सावधान"
+    ],
+    [
+     "clean_0008.png",
+     "धूम्रपान निषेध",
+     "धूम्रपान।निषेध"
+    ],
+    [
+     "clean_0009.png",
+     "पार्किंग",
+     "पार्किंग"
+    ],
+    [
+     "clean_0010.png",
+     "महिलाओं के लिए",
+     "महिलाओंकेलिए"
+    ],
+    [
+     "clean_0011.png",
+     "पुरुष",
+     "पुरुष"
+    ]
+   ]
+  }
+ },
+ "synth_hi_street|parseq": {
+  "set": "synth_hi_street",
+  "reader": "parseq",
+  "reader_name": "indicphotoocr_parseq_marathi",
+  "lang": "hi",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": true,
+  "size_mb": 95.4,
+  "limit": 0,
+  "result": {
+   "n": 200,
+   "word_acc": 0.97,
+   "cer": 0.03417412530512612,
+   "ms_per_word_median": 123.0,
+   "examples": [
+    [
+     "street_0000.png",
+     "बस अड्डा",
+     "बसअड्डा"
+    ],
+    [
+     "street_0001.png",
+     "मेट्रो स्टेशन",
+     "मेट्रोस्टेशन"
+    ],
+    [
+     "street_0002.png",
+     "प्रवेश",
+     "प्रवेश"
+    ],
+    [
+     "street_0003.png",
+     "निकास",
+     "निकास"
+    ],
+    [
+     "street_0004.png",
+     "अस्पताल",
+     "अस्पताल"
+    ],
+    [
+     "street_0005.png",
+     "दवाखाना",
+     "दवाखाना"
+    ],
+    [
+     "street_0006.png",
+     "दवा की दुकान",
+     "दवाकीदुकान"
+    ],
+    [
+     "street_0007.png",
+     "सावधान",
+     "सावधान"
+    ],
+    [
+     "street_0008.png",
+     "धूम्रपान निषेध",
+     "धूम्रपाननिषेध"
+    ],
+    [
+     "street_0009.png",
+     "पार्किंग",
+     "पार्किंग"
+    ],
+    [
+     "street_0010.png",
+     "महिलाओं के लिए",
+     "महिलार्ओंलेए"
+    ],
+    [
+     "street_0011.png",
+     "पुरुष",
+     "पुरुष"
+    ]
+   ]
+  }
+ },
+ "synth_hi_hard|parseq": {
+  "set": "synth_hi_hard",
+  "reader": "parseq",
+  "reader_name": "indicphotoocr_parseq_marathi",
+  "lang": "hi",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": true,
+  "size_mb": 95.4,
+  "limit": 0,
+  "result": {
+   "n": 200,
+   "word_acc": 0.895,
+   "cer": 0.05126118795768918,
+   "ms_per_word_median": 136.3,
+   "examples": [
+    [
+     "hard_0000.png",
+     "बस अड्डा",
+     "बसअड्डा"
+    ],
+    [
+     "hard_0001.png",
+     "मेट्रो स्टेशन",
+     "मेट्रोस्टेशन"
+    ],
+    [
+     "hard_0002.png",
+     "प्रवेश",
+     "प्रवेश"
+    ],
+    [
+     "hard_0003.png",
+     "निकास",
+     "निकास"
+    ],
+    [
+     "hard_0004.png",
+     "अस्पताल",
+     "अस्पताल"
+    ],
+    [
+     "hard_0005.png",
+     "दवाखाना",
+     "दवाखाना"
+    ],
+    [
+     "hard_0006.png",
+     "दवा की दुकान",
+     "दवा कीदुकान"
+    ],
+    [
+     "hard_0007.png",
+     "सावधान",
+     "सावधान"
+    ],
+    [
+     "hard_0008.png",
+     "धूम्रपान निषेध",
+     "धूम्रपाननिषेध"
+    ],
+    [
+     "hard_0009.png",
+     "पार्किंग",
+     "पाकिंग"
+    ],
+    [
+     "hard_0010.png",
+     "महिलाओं के लिए",
+     "महिलाऔकेलिए"
+    ],
+    [
+     "hard_0011.png",
+     "पुरुष",
+     "पुरुष"
+    ]
+   ]
+  }
+ },
+ "real_hi_delhi|easyocr": {
+  "set": "real_hi_delhi",
+  "reader": "easyocr",
+  "reader_name": "easyocr_devanagari",
+  "lang": "hi",
+  "kind": "photos",
+  "note": "3 Delhi Metro signs, Hindi and English",
+  "english": false,
+  "size_mb": 215.4,
+  "limit": 0,
+  "result": {
+   "reader": "easyocr_devanagari",
+   "settings": {
+    "unclip": 1.8,
+    "pad": 0.12,
+    "merge": false,
+    "split": false
+   },
+   "photos": 3,
+   "words": 15,
+   "word_recall": 1.0,
+   "word_precision": 0.833,
+   "cer": 0.09,
+   "signs_all_right": 1.0,
+   "ms_per_photo_median": 4607,
+   "rows": [
+    {
+     "photo": "image_141.jpg",
+     "truth": "राजीव चौक | Rajiv Chowk | बाराखम्बा रोड | Barakhamba Road | मण्डी हाऊस | Mandi House",
+     "read": "राजीव चौक बाराखम्बा रोड मण्डी हाऊस | Rajiv Chowk Mandi House | Barakhamba Road",
+     "found": "6/6"
+    },
+    {
+     "photo": "image_1164.jpg",
+     "truth": "पीतमपुरा | Pitampura",
+     "read": "पीतमपुरा | Pitampura | CA",
+     "found": "1/1"
+    },
+    {
+     "photo": "image_88.jpg",
+     "truth": "आनन्द विहार आई एस बी टी | मेट्रो स्टेशन | Anand Vihar ISBT | Metro Station",
+     "read": "आनन्द विहार (आई एस बी टी) | मेट्रो स्टेशन | 7 Anand Vihar (ISBT) | Metro Station | गेट न॰.३ | GATE No. 3",
+     "found": "8/8"
+    }
+   ],
+   "english": false,
+   "en_words": 12,
+   "en_recall": 1.0,
+   "en_precision": 0.8
+  }
+ },
+ "synth_hi_clean|easyocr": {
+  "set": "synth_hi_clean",
+  "reader": "easyocr",
+  "reader_name": "easyocr_devanagari",
+  "lang": "hi",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": false,
+  "size_mb": 215.4,
+  "limit": 0,
+  "result": {
+   "n": 200,
+   "word_acc": 1.0,
+   "cer": 0.0,
+   "ms_per_word_median": 338.0,
+   "examples": [
+    [
+     "clean_0000.png",
+     "बस अड्डा",
+     "बस अड्डा"
+    ],
+    [
+     "clean_0001.png",
+     "मेट्रो स्टेशन",
+     "मेट्रो स्टेशन"
+    ],
+    [
+     "clean_0002.png",
+     "प्रवेश",
+     "प्रवेश"
+    ],
+    [
+     "clean_0003.png",
+     "निकास",
+     "निकास"
+    ],
+    [
+     "clean_0004.png",
+     "अस्पताल",
+     "अस्पताल"
+    ],
+    [
+     "clean_0005.png",
+     "दवाखाना",
+     "दवाखाना"
+    ],
+    [
+     "clean_0006.png",
+     "दवा की दुकान",
+     "दवा की दुकान"
+    ],
+    [
+     "clean_0007.png",
+     "सावधान",
+     "सावधान"
+    ],
+    [
+     "clean_0008.png",
+     "धूम्रपान निषेध",
+     "धूम्रपान निषेध"
+    ],
+    [
+     "clean_0009.png",
+     "पार्किंग",
+     "पार्किंग"
+    ],
+    [
+     "clean_0010.png",
+     "महिलाओं के लिए",
+     "महिलाओं के लिए"
+    ],
+    [
+     "clean_0011.png",
+     "पुरुष",
+     "पुरुष"
+    ]
+   ]
+  }
+ },
+ "synth_hi_street|easyocr": {
+  "set": "synth_hi_street",
+  "reader": "easyocr",
+  "reader_name": "easyocr_devanagari",
+  "lang": "hi",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": false,
+  "size_mb": 215.4,
+  "limit": 0,
+  "result": {
+   "n": 200,
+   "word_acc": 0.93,
+   "cer": 0.030105777054515868,
+   "ms_per_word_median": 407.4,
+   "examples": [
+    [
+     "street_0000.png",
+     "बस अड्डा",
+     "बस अड्डा"
+    ],
+    [
+     "street_0001.png",
+     "मेट्रो स्टेशन",
+     "मेट्रो स्टेशन"
+    ],
+    [
+     "street_0002.png",
+     "प्रवेश",
+     "प्रवेश"
+    ],
+    [
+     "street_0003.png",
+     "निकास",
+     "निकास"
+    ],
+    [
+     "street_0004.png",
+     "अस्पताल",
+     "अस्पताल"
+    ],
+    [
+     "street_0005.png",
+     "दवाखाना",
+     "दवाखाना"
+    ],
+    [
+     "street_0006.png",
+     "दवा की दुकान",
+     "दवा की दुकान"
+    ],
+    [
+     "street_0007.png",
+     "सावधान",
+     "सावधान"
+    ],
+    [
+     "street_0008.png",
+     "धूम्रपान निषेध",
+     "धून्रपान निषेध"
+    ],
+    [
+     "street_0009.png",
+     "पार्किंग",
+     "पार्किंग"
+    ],
+    [
+     "street_0010.png",
+     "महिलाओं के लिए",
+     "महिलाओं के लिए"
+    ],
+    [
+     "street_0011.png",
+     "पुरुष",
+     "पुरुष"
+    ]
+   ]
+  }
+ },
+ "synth_hi_hard|easyocr": {
+  "set": "synth_hi_hard",
+  "reader": "easyocr",
+  "reader_name": "easyocr_devanagari",
+  "lang": "hi",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": false,
+  "size_mb": 215.4,
+  "limit": 0,
+  "result": {
+   "n": 200,
+   "word_acc": 0.63,
+   "cer": 0.22945484133441824,
+   "ms_per_word_median": 284.8,
+   "examples": [
+    [
+     "hard_0000.png",
+     "बस अड्डा",
+     "नस =ड्"
+    ],
+    [
+     "hard_0001.png",
+     "मेट्रो स्टेशन",
+     "य"
+    ],
+    [
+     "hard_0002.png",
+     "प्रवेश",
+     "प्रवेश"
+    ],
+    [
+     "hard_0003.png",
+     "निकास",
+     "निकास"
+    ],
+    [
+     "hard_0004.png",
+     "अस्पताल",
+     "अस्पताल"
+    ],
+    [
+     "hard_0005.png",
+     "दवाखाना",
+     "दवाखाना"
+    ],
+    [
+     "hard_0006.png",
+     "दवा की दुकान",
+     "फीदक"
+    ],
+    [
+     "hard_0007.png",
+     "सावधान",
+     "व\"="
+    ],
+    [
+     "hard_0008.png",
+     "धूम्रपान निषेध",
+     "धूम्रपान निषेध"
+    ],
+    [
+     "hard_0009.png",
+     "पार्किंग",
+     "घावग"
+    ],
+    [
+     "hard_0010.png",
+     "महिलाओं के लिए",
+     "महिलाओं के लिए"
+    ],
+    [
+     "hard_0011.png",
+     "पुरुष",
+     "पुरुष"
+    ]
+   ]
+  }
+ },
+ "synth_mr_clean|parseq": {
+  "set": "synth_mr_clean",
+  "reader": "parseq",
+  "reader_name": "indicphotoocr_parseq_marathi",
+  "lang": "mr",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": true,
+  "size_mb": 95.4,
+  "limit": 0,
+  "result": {
+   "n": 198,
+   "word_acc": 0.9747474747474747,
+   "cer": 0.018317503392130258,
+   "ms_per_word_median": 145.6,
+   "examples": [
+    [
+     "clean_0000.png",
+     "बस स्थानक",
+     "बसस्थानक"
+    ],
+    [
+     "clean_0001.png",
+     "रेल्वे स्थानक",
+     "रेल्वेस्थानक"
+    ],
+    [
+     "clean_0002.png",
+     "प्रवेश",
+     "प्रवेश"
+    ],
+    [
+     "clean_0003.png",
+     "बाहेर जाण्याचा मार्ग",
+     "बाहेरजाण्याचार्ग"
+    ],
+    [
+     "clean_0004.png",
+     "रुग्णालय",
+     "रुग्णालय"
+    ],
+    [
+     "clean_0005.png",
+     "दवाखाना",
+     "दवाखाना"
+    ],
+    [
+     "clean_0006.png",
+     "औषधाचे दुकान",
+     "औषधाचेदुकान"
+    ],
+    [
+     "clean_0007.png",
+     "सावधान",
+     "सावधान"
+    ],
+    [
+     "clean_0008.png",
+     "धूम्रपान करू नये",
+     "धूम्रपानकरूनये"
+    ],
+    [
+     "clean_0009.png",
+     "वाहनतळ",
+     "वाहनतळ"
+    ],
+    [
+     "clean_0010.png",
+     "स्त्रियांसाठी",
+     "स्त्रियांसाठी"
+    ],
+    [
+     "clean_0011.png",
+     "पुरुष",
+     "पुरुष"
+    ]
+   ]
+  }
+ },
+ "synth_mr_street|parseq": {
+  "set": "synth_mr_street",
+  "reader": "parseq",
+  "reader_name": "indicphotoocr_parseq_marathi",
+  "lang": "mr",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": true,
+  "size_mb": 95.4,
+  "limit": 0,
+  "result": {
+   "n": 198,
+   "word_acc": 0.9797979797979798,
+   "cer": 0.015603799185888738,
+   "ms_per_word_median": 150.2,
+   "examples": [
+    [
+     "street_0000.png",
+     "बस स्थानक",
+     "बसस्थानक"
+    ],
+    [
+     "street_0001.png",
+     "रेल्वे स्थानक",
+     "रेल्वेस्थानक"
+    ],
+    [
+     "street_0002.png",
+     "प्रवेश",
+     "प्रवेश"
+    ],
+    [
+     "street_0003.png",
+     "बाहेर जाण्याचा मार्ग",
+     "बाहेरजाण्याचार्ग"
+    ],
+    [
+     "street_0004.png",
+     "रुग्णालय",
+     "रुग्णालय"
+    ],
+    [
+     "street_0005.png",
+     "दवाखाना",
+     "दवाखाना"
+    ],
+    [
+     "street_0006.png",
+     "औषधाचे दुकान",
+     "औषधाचेदुकान"
+    ],
+    [
+     "street_0007.png",
+     "सावधान",
+     "सावधान"
+    ],
+    [
+     "street_0008.png",
+     "धूम्रपान करू नये",
+     "धूम्रपानकरूनये"
+    ],
+    [
+     "street_0009.png",
+     "वाहनतळ",
+     "वाहनतळ"
+    ],
+    [
+     "street_0010.png",
+     "स्त्रियांसाठी",
+     "स्त्रियांसाठी"
+    ],
+    [
+     "street_0011.png",
+     "पुरुष",
+     "पुरुष"
+    ]
+   ]
+  }
+ },
+ "synth_mr_hard|parseq": {
+  "set": "synth_mr_hard",
+  "reader": "parseq",
+  "reader_name": "indicphotoocr_parseq_marathi",
+  "lang": "mr",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": true,
+  "size_mb": 95.4,
+  "limit": 0,
+  "result": {
+   "n": 198,
+   "word_acc": 0.8535353535353535,
+   "cer": 0.04341926729986431,
+   "ms_per_word_median": 98.7,
+   "examples": [
+    [
+     "hard_0000.png",
+     "बस स्थानक",
+     "बसस्थानक"
+    ],
+    [
+     "hard_0001.png",
+     "रेल्वे स्थानक",
+     "रेल्येस्थानक"
+    ],
+    [
+     "hard_0002.png",
+     "प्रवेश",
+     "प्रवेश"
+    ],
+    [
+     "hard_0003.png",
+     "बाहेर जाण्याचा मार्ग",
+     "बाहेरजाण्याचार्ग"
+    ],
+    [
+     "hard_0004.png",
+     "रुग्णालय",
+     "रुगृणालय"
+    ],
+    [
+     "hard_0005.png",
+     "दवाखाना",
+     "दवाखाना"
+    ],
+    [
+     "hard_0006.png",
+     "औषधाचे दुकान",
+     "औषधाचेदुकान"
+    ],
+    [
+     "hard_0007.png",
+     "सावधान",
+     "सावधान"
+    ],
+    [
+     "hard_0008.png",
+     "धूम्रपान करू नये",
+     "धूम्रपानकरूनये"
+    ],
+    [
+     "hard_0009.png",
+     "वाहनतळ",
+     "वाहनतळ"
+    ],
+    [
+     "hard_0010.png",
+     "स्त्रियांसाठी",
+     "सतृरियांसाठी"
+    ],
+    [
+     "hard_0011.png",
+     "पुरुष",
+     "पुरुष"
+    ]
+   ]
+  }
+ },
+ "synth_mr_clean|easyocr": {
+  "set": "synth_mr_clean",
+  "reader": "easyocr",
+  "reader_name": "easyocr_devanagari",
+  "lang": "mr",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": false,
+  "size_mb": 215.4,
+  "limit": 0,
+  "result": {
+   "n": 198,
+   "word_acc": 0.9848484848484849,
+   "cer": 0.0020352781546811396,
+   "ms_per_word_median": 378.0,
+   "examples": [
+    [
+     "clean_0000.png",
+     "बस स्थानक",
+     "बस स्थानक"
+    ],
+    [
+     "clean_0001.png",
+     "रेल्वे स्थानक",
+     "रेल्वे स्थानक"
+    ],
+    [
+     "clean_0002.png",
+     "प्रवेश",
+     "प्रवेश"
+    ],
+    [
+     "clean_0003.png",
+     "बाहेर जाण्याचा मार्ग",
+     "बाहेर जाण्याचा मार्ग"
+    ],
+    [
+     "clean_0004.png",
+     "रुग्णालय",
+     "रुग्णालय"
+    ],
+    [
+     "clean_0005.png",
+     "दवाखाना",
+     "दवाखाना"
+    ],
+    [
+     "clean_0006.png",
+     "औषधाचे दुकान",
+     "औषधाचे दुकान"
+    ],
+    [
+     "clean_0007.png",
+     "सावधान",
+     "सावधान"
+    ],
+    [
+     "clean_0008.png",
+     "धूम्रपान करू नये",
+     "धूम्रपान करू नये"
+    ],
+    [
+     "clean_0009.png",
+     "वाहनतळ",
+     "वाहनतळ"
+    ],
+    [
+     "clean_0010.png",
+     "स्त्रियांसाठी",
+     "स्त्रियांसाठी"
+    ],
+    [
+     "clean_0011.png",
+     "पुरुष",
+     "पुरुष"
+    ]
+   ]
+  }
+ },
+ "synth_mr_street|easyocr": {
+  "set": "synth_mr_street",
+  "reader": "easyocr",
+  "reader_name": "easyocr_devanagari",
+  "lang": "mr",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": false,
+  "size_mb": 215.4,
+  "limit": 0,
+  "result": {
+   "n": 198,
+   "word_acc": 0.9494949494949495,
+   "cer": 0.010854816824966078,
+   "ms_per_word_median": 275.8,
+   "examples": [
+    [
+     "street_0000.png",
+     "बस स्थानक",
+     "बस स्थानक"
+    ],
+    [
+     "street_0001.png",
+     "रेल्वे स्थानक",
+     "रेल्वे स्थानक"
+    ],
+    [
+     "street_0002.png",
+     "प्रवेश",
+     "प्रवेश"
+    ],
+    [
+     "street_0003.png",
+     "बाहेर जाण्याचा मार्ग",
+     "बाहेर जाण्याचा मार्ग"
+    ],
+    [
+     "street_0004.png",
+     "रुग्णालय",
+     "रुग्णालय"
+    ],
+    [
+     "street_0005.png",
+     "दवाखाना",
+     "दवाखाना"
+    ],
+    [
+     "street_0006.png",
+     "औषधाचे दुकान",
+     "औषधाचे दुकान"
+    ],
+    [
+     "street_0007.png",
+     "सावधान",
+     "सावधान"
+    ],
+    [
+     "street_0008.png",
+     "धूम्रपान करू नये",
+     "धूम्रपान करू नये"
+    ],
+    [
+     "street_0009.png",
+     "वाहनतळ",
+     "वाहनतळ"
+    ],
+    [
+     "street_0010.png",
+     "स्त्रियांसाठी",
+     "स्त्रियांसाठी"
+    ],
+    [
+     "street_0011.png",
+     "पुरुष",
+     "पुर्ुष"
+    ]
+   ]
+  }
+ },
+ "synth_mr_hard|easyocr": {
+  "set": "synth_mr_hard",
+  "reader": "easyocr",
+  "reader_name": "easyocr_devanagari",
+  "lang": "mr",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": false,
+  "size_mb": 215.4,
+  "limit": 0,
+  "result": {
+   "n": 198,
+   "word_acc": 0.6414141414141414,
+   "cer": 0.1614654002713704,
+   "ms_per_word_median": 304.9,
+   "examples": [
+    [
+     "hard_0000.png",
+     "बस स्थानक",
+     "बस स्थानक"
+    ],
+    [
+     "hard_0001.png",
+     "रेल्वे स्थानक",
+     "पल्य स्थातल"
+    ],
+    [
+     "hard_0002.png",
+     "प्रवेश",
+     "प्रवेश"
+    ],
+    [
+     "hard_0003.png",
+     "बाहेर जाण्याचा मार्ग",
+     "बाहेर जाण्याचा मार्ग"
+    ],
+    [
+     "hard_0004.png",
+     "रुग्णालय",
+     "रफत्य"
+    ],
+    [
+     "hard_0005.png",
+     "दवाखाना",
+     "ट्वन"
+    ],
+    [
+     "hard_0006.png",
+     "औषधाचे दुकान",
+     "मफ्धाचे दुक्ान"
+    ],
+    [
+     "hard_0007.png",
+     "सावधान",
+     "सावधान"
+    ],
+    [
+     "hard_0008.png",
+     "धूम्रपान करू नये",
+     "धूम्रपान करूनये"
+    ],
+    [
+     "hard_0009.png",
+     "वाहनतळ",
+     "वाहनतळ"
+    ],
+    [
+     "hard_0010.png",
+     "स्त्रियांसाठी",
+     "सतरियांसाठी"
+    ],
+    [
+     "hard_0011.png",
+     "पुरुष",
+     "पुरुष"
+    ]
+   ]
+  }
+ },
+ "synth_ta_clean|parseq": {
+  "set": "synth_ta_clean",
+  "reader": "parseq",
+  "reader_name": "indicphotoocr_parseq_tamil",
+  "lang": "ta",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": true,
+  "size_mb": 95.3,
+  "limit": 0,
+  "result": {
+   "n": 182,
+   "word_acc": 0.978021978021978,
+   "cer": 0.010707911957168352,
+   "ms_per_word_median": 146.8,
+   "examples": [
+    [
+     "clean_0000.png",
+     "பேருந்து நிலையம்",
+     "பேருந்து நிலையம்"
+    ],
+    [
+     "clean_0001.png",
+     "ரயில் நிலையம்",
+     "ரயில்நிலையம்"
+    ],
+    [
+     "clean_0002.png",
+     "நுழைவு",
+     "நுழைவு"
+    ],
+    [
+     "clean_0003.png",
+     "வெளியேறும் வழி",
+     "வெளியேறும் வழி"
+    ],
+    [
+     "clean_0004.png",
+     "மருத்துவமனை",
+     "மருத்துவமனை"
+    ],
+    [
+     "clean_0005.png",
+     "மருந்தகம்",
+     "ம௫ந்தகம்"
+    ],
+    [
+     "clean_0006.png",
+     "எச்சரிக்கை",
+     "எச்சரிக்கை"
+    ],
+    [
+     "clean_0007.png",
+     "புகைபிடிக்கக் கூடாது",
+     "புகைபிடிக்கக்கூடாது"
+    ],
+    [
+     "clean_0008.png",
+     "வாகன நிறுத்தம்",
+     "வாகன நிறுத்தம்"
+    ],
+    [
+     "clean_0009.png",
+     "பெண்கள்",
+     "பெண்கள்"
+    ],
+    [
+     "clean_0010.png",
+     "ஆண்கள்",
+     "ஆண்கள்"
+    ],
+    [
+     "clean_0011.png",
+     "கழிப்பறை",
+     "கழிப்பறை"
+    ]
+   ]
+  }
+ },
+ "synth_ta_street|parseq": {
+  "set": "synth_ta_street",
+  "reader": "parseq",
+  "reader_name": "indicphotoocr_parseq_tamil",
+  "lang": "ta",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": true,
+  "size_mb": 95.3,
+  "limit": 0,
+  "result": {
+   "n": 182,
+   "word_acc": 0.967032967032967,
+   "cer": 0.011302795954788817,
+   "ms_per_word_median": 132.3,
+   "examples": [
+    [
+     "street_0000.png",
+     "பேருந்து நிலையம்",
+     "பேருந்து நிலையம்"
+    ],
+    [
+     "street_0001.png",
+     "ரயில் நிலையம்",
+     "ரயில் நிலையம்"
+    ],
+    [
+     "street_0002.png",
+     "நுழைவு",
+     "நுழைவு"
+    ],
+    [
+     "street_0003.png",
+     "வெளியேறும் வழி",
+     "வெளியேறும் வழி"
+    ],
+    [
+     "street_0004.png",
+     "மருத்துவமனை",
+     "மருத்துவமனை"
+    ],
+    [
+     "street_0005.png",
+     "மருந்தகம்",
+     "மருந்தகம்"
+    ],
+    [
+     "street_0006.png",
+     "எச்சரிக்கை",
+     "எச்சரிக்கை"
+    ],
+    [
+     "street_0007.png",
+     "புகைபிடிக்கக் கூடாது",
+     "புகைபிடிக்கக்கூடாது"
+    ],
+    [
+     "street_0008.png",
+     "வாகன நிறுத்தம்",
+     "வாகன நிறுத்தம்"
+    ],
+    [
+     "street_0009.png",
+     "பெண்கள்",
+     "பெண்கள்"
+    ],
+    [
+     "street_0010.png",
+     "ஆண்கள்",
+     "ஆண்கள்"
+    ],
+    [
+     "street_0011.png",
+     "கழிப்பறை",
+     "கழிப்பறை"
+    ]
+   ]
+  }
+ },
+ "synth_ta_hard|parseq": {
+  "set": "synth_ta_hard",
+  "reader": "parseq",
+  "reader_name": "indicphotoocr_parseq_tamil",
+  "lang": "ta",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": true,
+  "size_mb": 95.3,
+  "limit": 0,
+  "result": {
+   "n": 182,
+   "word_acc": 0.9340659340659341,
+   "cer": 0.01903628792385485,
+   "ms_per_word_median": 115.1,
+   "examples": [
+    [
+     "hard_0000.png",
+     "பேருந்து நிலையம்",
+     "பேருந்துநிலையம்"
+    ],
+    [
+     "hard_0001.png",
+     "ரயில் நிலையம்",
+     "ரயில்நிலையம்"
+    ],
+    [
+     "hard_0002.png",
+     "நுழைவு",
+     "நுழைவு"
+    ],
+    [
+     "hard_0003.png",
+     "வெளியேறும் வழி",
+     "வெளியேறும் வழி"
+    ],
+    [
+     "hard_0004.png",
+     "மருத்துவமனை",
+     "மருத்துவமனை"
+    ],
+    [
+     "hard_0005.png",
+     "மருந்தகம்",
+     "மருந்தகம்"
+    ],
+    [
+     "hard_0006.png",
+     "எச்சரிக்கை",
+     "எச்சரிக்கை"
+    ],
+    [
+     "hard_0007.png",
+     "புகைபிடிக்கக் கூடாது",
+     "புகைபிடிடிக்ககூடாது"
+    ],
+    [
+     "hard_0008.png",
+     "வாகன நிறுத்தம்",
+     "வாகனநிறுத்தம்"
+    ],
+    [
+     "hard_0009.png",
+     "பெண்கள்",
+     "பெண்கள்"
+    ],
+    [
+     "hard_0010.png",
+     "ஆண்கள்",
+     "ஆண்கள்"
+    ],
+    [
+     "hard_0011.png",
+     "கழிப்பறை",
+     "கழிப்பறை"
+    ]
+   ]
+  }
+ },
+ "synth_ta_clean|easyocr": {
+  "set": "synth_ta_clean",
+  "reader": "easyocr",
+  "reader_name": "easyocr_tamil",
+  "lang": "ta",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": false,
+  "size_mb": 215.3,
+  "limit": 0,
+  "result": {
+   "n": 182,
+   "word_acc": 0.8076923076923077,
+   "cer": 0.02082093991671624,
+   "ms_per_word_median": 548.1,
+   "examples": [
+    [
+     "clean_0000.png",
+     "பேருந்து நிலையம்",
+     "பேருந்து நிலையம்"
+    ],
+    [
+     "clean_0001.png",
+     "ரயில் நிலையம்",
+     "ரயில் நிலையம்"
+    ],
+    [
+     "clean_0002.png",
+     "நுழைவு",
+     "நுழைவு"
+    ],
+    [
+     "clean_0003.png",
+     "வெளியேறும் வழி",
+     "வெளியேறும் வழி"
+    ],
+    [
+     "clean_0004.png",
+     "மருத்துவமனை",
+     "மருத்துவமனை"
+    ],
+    [
+     "clean_0005.png",
+     "மருந்தகம்",
+     "மருந்தகம்"
+    ],
+    [
+     "clean_0006.png",
+     "எச்சரிக்கை",
+     "எச்சரிக்கை"
+    ],
+    [
+     "clean_0007.png",
+     "புகைபிடிக்கக் கூடாது",
+     "புகைபிடிக்கக் கூடாது"
+    ],
+    [
+     "clean_0008.png",
+     "வாகன நிறுத்தம்",
+     "ாகன நிறுத்தம்"
+    ],
+    [
+     "clean_0009.png",
+     "பெண்கள்",
+     "பெண்கள்"
+    ],
+    [
+     "clean_0010.png",
+     "ஆண்கள்",
+     "ஆண்கள்"
+    ],
+    [
+     "clean_0011.png",
+     "கழிப்பறை",
+     "ழிப்பறை"
+    ]
+   ]
+  }
+ },
+ "synth_ta_street|easyocr": {
+  "set": "synth_ta_street",
+  "reader": "easyocr",
+  "reader_name": "easyocr_tamil",
+  "lang": "ta",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": false,
+  "size_mb": 215.3,
+  "limit": 0,
+  "result": {
+   "n": 182,
+   "word_acc": 0.9010989010989011,
+   "cer": 0.017251635930993457,
+   "ms_per_word_median": 480.0,
+   "examples": [
+    [
+     "street_0000.png",
+     "பேருந்து நிலையம்",
+     "பேருந்து நிலையம்"
+    ],
+    [
+     "street_0001.png",
+     "ரயில் நிலையம்",
+     "ச ரயில் நிலையம்"
+    ],
+    [
+     "street_0002.png",
+     "நுழைவு",
+     "நுழைவு"
+    ],
+    [
+     "street_0003.png",
+     "வெளியேறும் வழி",
+     "வெவெளியேறும் வழி"
+    ],
+    [
+     "street_0004.png",
+     "மருத்துவமனை",
+     "மருத்துவமனை"
+    ],
+    [
+     "street_0005.png",
+     "மருந்தகம்",
+     "மருந்தகம்"
+    ],
+    [
+     "street_0006.png",
+     "எச்சரிக்கை",
+     "எச்சரிக்கை"
+    ],
+    [
+     "street_0007.png",
+     "புகைபிடிக்கக் கூடாது",
+     "புகைபிடிக்கக் கூடாது"
+    ],
+    [
+     "street_0008.png",
+     "வாகன நிறுத்தம்",
+     "வாகன நிறுத்தம்"
+    ],
+    [
+     "street_0009.png",
+     "பெண்கள்",
+     "பெண்கள்"
+    ],
+    [
+     "street_0010.png",
+     "ஆண்கள்",
+     "ஆண்கள்"
+    ],
+    [
+     "street_0011.png",
+     "கழிப்பறை",
+     "கழிப்பறை"
+    ]
+   ]
+  }
+ },
+ "synth_ta_hard|easyocr": {
+  "set": "synth_ta_hard",
+  "reader": "easyocr",
+  "reader_name": "easyocr_tamil",
+  "lang": "ta",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": false,
+  "size_mb": 215.3,
+  "limit": 0,
+  "result": {
+   "n": 182,
+   "word_acc": 0.5989010989010989,
+   "cer": 0.19036287923854847,
+   "ms_per_word_median": 483.7,
+   "examples": [
+    [
+     "hard_0000.png",
+     "பேருந்து நிலையம்",
+     "உபேருந்துநிலையம்"
+    ],
+    [
+     "hard_0001.png",
+     "ரயில் நிலையம்",
+     "ரயில் நிலையம்"
+    ],
+    [
+     "hard_0002.png",
+     "நுழைவு",
+     "நுழைவு"
+    ],
+    [
+     "hard_0003.png",
+     "வெளியேறும் வழி",
+     "வெளியேறும் வழா"
+    ],
+    [
+     "hard_0004.png",
+     "மருத்துவமனை",
+     "ருதத5டைா"
+    ],
+    [
+     "hard_0005.png",
+     "மருந்தகம்",
+     "மருந்தகம்"
+    ],
+    [
+     "hard_0006.png",
+     "எச்சரிக்கை",
+     "எச்சரிகக"
+    ],
+    [
+     "hard_0007.png",
+     "புகைபிடிக்கக் கூடாது",
+     "புகைபிடிக்கக் கூடாது"
+    ],
+    [
+     "hard_0008.png",
+     "வாகன நிறுத்தம்",
+     "வாகனறிறுது்தம்"
+    ],
+    [
+     "hard_0009.png",
+     "பெண்கள்",
+     "=~00~5<\"="
+    ],
+    [
+     "hard_0010.png",
+     "ஆண்கள்",
+     "ஆண்கள்"
+    ],
+    [
+     "hard_0011.png",
+     "கழிப்பறை",
+     "அழிப்பறை"
+    ]
+   ]
+  }
+ },
+ "synth_te_clean|parseq": {
+  "set": "synth_te_clean",
+  "reader": "parseq",
+  "reader_name": "indicphotoocr_parseq_telugu",
+  "lang": "te",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": true,
+  "size_mb": 95.3,
+  "limit": 0,
+  "result": {
+   "n": 169,
+   "word_acc": 0.893491124260355,
+   "cer": 0.031228313671061762,
+   "ms_per_word_median": 114.9,
+   "examples": [
+    [
+     "clean_0000.png",
+     "బస్ స్టాండ్",
+     "బస్స్టాండ్"
+    ],
+    [
+     "clean_0001.png",
+     "రైల్వే స్టేషన్",
+     "రైల్వేస్టేషన"
+    ],
+    [
+     "clean_0002.png",
+     "ప్రవేశం",
+     "ప్రవేశం"
+    ],
+    [
+     "clean_0003.png",
+     "నిష్క్రమణ",
+     "నిష్క్రమణ"
+    ],
+    [
+     "clean_0004.png",
+     "ఆసుపత్రి",
+     "ఆసుపత్రి"
+    ],
+    [
+     "clean_0005.png",
+     "మందుల దుకాణం",
+     "మందులదుకాణం"
+    ],
+    [
+     "clean_0006.png",
+     "జాగ్రత్త",
+     "జాగ్రత్త"
+    ],
+    [
+     "clean_0007.png",
+     "ధూమపానం నిషేధం",
+     "ధూమపానంనిషేధం"
+    ],
+    [
+     "clean_0008.png",
+     "వాహనాల నిలుపుదల",
+     "వాహనాలనిలుపుదల"
+    ],
+    [
+     "clean_0009.png",
+     "మహిళలు",
+     "మహిళలు"
+    ],
+    [
+     "clean_0010.png",
+     "పురుషులు",
+     "పురుషఖల"
+    ],
+    [
+     "clean_0011.png",
+     "మరుగుదొడ్డి",
+     "మరుగుదొడ్డి"
+    ]
+   ]
+  }
+ },
+ "synth_te_street|parseq": {
+  "set": "synth_te_street",
+  "reader": "parseq",
+  "reader_name": "indicphotoocr_parseq_telugu",
+  "lang": "te",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": true,
+  "size_mb": 95.3,
+  "limit": 0,
+  "result": {
+   "n": 169,
+   "word_acc": 0.8520710059171598,
+   "cer": 0.0388619014573213,
+   "ms_per_word_median": 138.5,
+   "examples": [
+    [
+     "street_0000.png",
+     "బస్ స్టాండ్",
+     "బస్స్టాండ్"
+    ],
+    [
+     "street_0001.png",
+     "రైల్వే స్టేషన్",
+     "రైల్వేస్టషన్"
+    ],
+    [
+     "street_0002.png",
+     "ప్రవేశం",
+     "ప్రవేశం"
+    ],
+    [
+     "street_0003.png",
+     "నిష్క్రమణ",
+     "నిష్క్రమణ"
+    ],
+    [
+     "street_0004.png",
+     "ఆసుపత్రి",
+     "ఆసుపత్రి"
+    ],
+    [
+     "street_0005.png",
+     "మందుల దుకాణం",
+     "మందులదుకాణం"
+    ],
+    [
+     "street_0006.png",
+     "జాగ్రత్త",
+     "జాగ్రత్త"
+    ],
+    [
+     "street_0007.png",
+     "ధూమపానం నిషేధం",
+     "ధూమపానంనిషేధం"
+    ],
+    [
+     "street_0008.png",
+     "వాహనాల నిలుపుదల",
+     "వాహనాలనిలుపుదల"
+    ],
+    [
+     "street_0009.png",
+     "మహిళలు",
+     "మహిళలు"
+    ],
+    [
+     "street_0010.png",
+     "పురుషులు",
+     "పురుషుల"
+    ],
+    [
+     "street_0011.png",
+     "మరుగుదొడ్డి",
+     "మరుగుదొడ్డి"
+    ]
+   ]
+  }
+ },
+ "synth_te_hard|parseq": {
+  "set": "synth_te_hard",
+  "reader": "parseq",
+  "reader_name": "indicphotoocr_parseq_telugu",
+  "lang": "te",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": true,
+  "size_mb": 95.3,
+  "limit": 0,
+  "result": {
+   "n": 169,
+   "word_acc": 0.8047337278106509,
+   "cer": 0.04996530187369882,
+   "ms_per_word_median": 146.0,
+   "examples": [
+    [
+     "hard_0000.png",
+     "బస్ స్టాండ్",
+     "బస్స్టాండ్"
+    ],
+    [
+     "hard_0001.png",
+     "రైల్వే స్టేషన్",
+     "రైల్వేస్టేషన"
+    ],
+    [
+     "hard_0002.png",
+     "ప్రవేశం",
+     "ప్రచేశం"
+    ],
+    [
+     "hard_0003.png",
+     "నిష్క్రమణ",
+     "నిష్క్రమణ"
+    ],
+    [
+     "hard_0004.png",
+     "ఆసుపత్రి",
+     "ఆసుపత్రి"
+    ],
+    [
+     "hard_0005.png",
+     "మందుల దుకాణం",
+     "మందులదుకాణం"
+    ],
+    [
+     "hard_0006.png",
+     "జాగ్రత్త",
+     "జాగ్రత్త"
+    ],
+    [
+     "hard_0007.png",
+     "ధూమపానం నిషేధం",
+     "ధూమపానంనిషేధం"
+    ],
+    [
+     "hard_0008.png",
+     "వాహనాల నిలుపుదల",
+     "వాహనాలనిలుపుదల"
+    ],
+    [
+     "hard_0009.png",
+     "మహిళలు",
+     "మహిళలు"
+    ],
+    [
+     "hard_0010.png",
+     "పురుషులు",
+     "పురుషులం"
+    ],
+    [
+     "hard_0011.png",
+     "మరుగుదొడ్డి",
+     "మరుగుబొడ్డ"
+    ]
+   ]
+  }
+ },
+ "synth_te_clean|easyocr": {
+  "set": "synth_te_clean",
+  "reader": "easyocr",
+  "reader_name": "easyocr_telugu",
+  "lang": "te",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": false,
+  "size_mb": 15.2,
+  "limit": 0,
+  "result": {
+   "n": 169,
+   "word_acc": 0.9704142011834319,
+   "cer": 0.006245662734212352,
+   "ms_per_word_median": 26.0,
+   "examples": [
+    [
+     "clean_0000.png",
+     "బస్ స్టాండ్",
+     "బస్స్టాండ్"
+    ],
+    [
+     "clean_0001.png",
+     "రైల్వే స్టేషన్",
+     "రైల్వేస్టేషన్"
+    ],
+    [
+     "clean_0002.png",
+     "ప్రవేశం",
+     "ప్రవేశం"
+    ],
+    [
+     "clean_0003.png",
+     "నిష్క్రమణ",
+     "నిష్క్రమణ"
+    ],
+    [
+     "clean_0004.png",
+     "ఆసుపత్రి",
+     "ఆసుపత్రి"
+    ],
+    [
+     "clean_0005.png",
+     "మందుల దుకాణం",
+     "మందుల దుకాణం"
+    ],
+    [
+     "clean_0006.png",
+     "జాగ్రత్త",
+     "జాగ్రత్త"
+    ],
+    [
+     "clean_0007.png",
+     "ధూమపానం నిషేధం",
+     "ధూమపానం నిషేధం"
+    ],
+    [
+     "clean_0008.png",
+     "వాహనాల నిలుపుదల",
+     "వాహనాల నిలుపుదల"
+    ],
+    [
+     "clean_0009.png",
+     "మహిళలు",
+     "మహిళలు"
+    ],
+    [
+     "clean_0010.png",
+     "పురుషులు",
+     "పురుషులు"
+    ],
+    [
+     "clean_0011.png",
+     "మరుగుదొడ్డి",
+     "మరుగుదొడ్డి"
+    ]
+   ]
+  }
+ },
+ "synth_te_street|easyocr": {
+  "set": "synth_te_street",
+  "reader": "easyocr",
+  "reader_name": "easyocr_telugu",
+  "lang": "te",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": false,
+  "size_mb": 15.2,
+  "limit": 0,
+  "result": {
+   "n": 169,
+   "word_acc": 0.8047337278106509,
+   "cer": 0.031228313671061762,
+   "ms_per_word_median": 23.8,
+   "examples": [
+    [
+     "street_0000.png",
+     "బస్ స్టాండ్",
+     "మబస్స్టాండ్"
+    ],
+    [
+     "street_0001.png",
+     "రైల్వే స్టేషన్",
+     "రైల్వే స్టేషన్"
+    ],
+    [
+     "street_0002.png",
+     "ప్రవేశం",
+     "ప్రవేశం"
+    ],
+    [
+     "street_0003.png",
+     "నిష్క్రమణ",
+     "నిష్క్రమణ"
+    ],
+    [
+     "street_0004.png",
+     "ఆసుపత్రి",
+     "ఆసుపత్రి"
+    ],
+    [
+     "street_0005.png",
+     "మందుల దుకాణం",
+     "`మందుల దుకాణం"
+    ],
+    [
+     "street_0006.png",
+     "జాగ్రత్త",
+     "జాగ్రత్త"
+    ],
+    [
+     "street_0007.png",
+     "ధూమపానం నిషేధం",
+     "ధూమపానం నిషేధం"
+    ],
+    [
+     "street_0008.png",
+     "వాహనాల నిలుపుదల",
+     "వాహనాల నిలుపుదల"
+    ],
+    [
+     "street_0009.png",
+     "మహిళలు",
+     "మహిళలు"
+    ],
+    [
+     "street_0010.png",
+     "పురుషులు",
+     "పురుషులు"
+    ],
+    [
+     "street_0011.png",
+     "మరుగుదొడ్డి",
+     "మరుగుదొడ్డి"
+    ]
+   ]
+  }
+ },
+ "synth_te_hard|easyocr": {
+  "set": "synth_te_hard",
+  "reader": "easyocr",
+  "reader_name": "easyocr_telugu",
+  "lang": "te",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": false,
+  "size_mb": 15.2,
+  "limit": 0,
+  "result": {
+   "n": 169,
+   "word_acc": 0.3254437869822485,
+   "cer": 0.21651630811936157,
+   "ms_per_word_median": 27.1,
+   "examples": [
+    [
+     "hard_0000.png",
+     "బస్ స్టాండ్",
+     "డబస్స్టాండ్"
+    ],
+    [
+     "hard_0001.png",
+     "రైల్వే స్టేషన్",
+     "రైల్వే స్టేషన్"
+    ],
+    [
+     "hard_0002.png",
+     "ప్రవేశం",
+     "్రైతకం"
+    ],
+    [
+     "hard_0003.png",
+     "నిష్క్రమణ",
+     "నిష్క్రమణ"
+    ],
+    [
+     "hard_0004.png",
+     "ఆసుపత్రి",
+     "{ఆసుపత్రతి"
+    ],
+    [
+     "hard_0005.png",
+     "మందుల దుకాణం",
+     "మందుల నుకాణం"
+    ],
+    [
+     "hard_0006.png",
+     "జాగ్రత్త",
+     "~జాగ్రత్త"
+    ],
+    [
+     "hard_0007.png",
+     "ధూమపానం నిషేధం",
+     "ధూమధానంనిషెరు"
+    ],
+    [
+     "hard_0008.png",
+     "వాహనాల నిలుపుదల",
+     "వాహనాల నిలుపుదల"
+    ],
+    [
+     "hard_0009.png",
+     "మహిళలు",
+     "మహిళలు"
+    ],
+    [
+     "hard_0010.png",
+     "పురుషులు",
+     "సవక"
+    ],
+    [
+     "hard_0011.png",
+     "మరుగుదొడ్డి",
+     "సపయాకాక"
+    ]
+   ]
+  }
+ },
+ "synth_ml_clean|parseq": {
+  "set": "synth_ml_clean",
+  "reader": "parseq",
+  "reader_name": "indicphotoocr_parseq_malayalam",
+  "lang": "ml",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": true,
+  "size_mb": 95.4,
+  "limit": 0,
+  "result": {
+   "n": 140,
+   "word_acc": 0.8928571428571429,
+   "cer": 0.033093525179856115,
+   "ms_per_word_median": 147.8,
+   "examples": [
+    [
+     "clean_0000.png",
+     "ബസ് സ്റ്റാൻഡ്",
+     "ബസ്സ്റ്റാൻഡ്"
+    ],
+    [
+     "clean_0001.png",
+     "റെയിൽവേ സ്റ്റേഷൻ",
+     "റെയിൽവേർസ്റ്റേഷൻ"
+    ],
+    [
+     "clean_0002.png",
+     "പ്രവേശനം",
+     "പ്രവേശനം"
+    ],
+    [
+     "clean_0003.png",
+     "പുറത്തേക്കുള്ള വഴി",
+     "പുറത്തേക്കുള്ളവഴി"
+    ],
+    [
+     "clean_0004.png",
+     "ആശുപത്രി",
+     "ആശുപത്രി"
+    ],
+    [
+     "clean_0005.png",
+     "മെഡിക്കൽ സ്റ്റോർ",
+     "മെഡിക്കൽസ്റ്റോർ"
+    ],
+    [
+     "clean_0006.png",
+     "ശ്രദ്ധിക്കുക",
+     "ശ്രദ്ധിക്കുക"
+    ],
+    [
+     "clean_0007.png",
+     "പാർക്കിംഗ്",
+     "പാർക്കിംഗ്"
+    ],
+    [
+     "clean_0008.png",
+     "സ്ത്രീകൾ",
+     "സ്ത്രീകൾ"
+    ],
+    [
+     "clean_0009.png",
+     "പുരുഷന്മാർ",
+     "പുരുഷന്മാർ"
+    ],
+    [
+     "clean_0010.png",
+     "ശൗചാലയം",
+     "ശൗചാലയം"
+    ],
+    [
+     "clean_0011.png",
+     "കുടിവെള്ളം",
+     "കുടിവെള്ളം"
+    ]
+   ]
+  }
+ },
+ "synth_ml_street|parseq": {
+  "set": "synth_ml_street",
+  "reader": "parseq",
+  "reader_name": "indicphotoocr_parseq_malayalam",
+  "lang": "ml",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": true,
+  "size_mb": 95.4,
+  "limit": 0,
+  "result": {
+   "n": 140,
+   "word_acc": 0.9,
+   "cer": 0.03525179856115108,
+   "ms_per_word_median": 119.7,
+   "examples": [
+    [
+     "street_0000.png",
+     "ബസ് സ്റ്റാൻഡ്",
+     "ബസ്സ്റ്റാൻഡ്"
+    ],
+    [
+     "street_0001.png",
+     "റെയിൽവേ സ്റ്റേഷൻ",
+     "റെയിൽവേറ്റേഷൻ"
+    ],
+    [
+     "street_0002.png",
+     "പ്രവേശനം",
+     "പ്രവേശനം"
+    ],
+    [
+     "street_0003.png",
+     "പുറത്തേക്കുള്ള വഴി",
+     "പുറത്തേക്കുള്ളവഴി"
+    ],
+    [
+     "street_0004.png",
+     "ആശുപത്രി",
+     "ആശുപത്രി"
+    ],
+    [
+     "street_0005.png",
+     "മെഡിക്കൽ സ്റ്റോർ",
+     "മെഡിക്കൽ സ്റ്റോർ"
+    ],
+    [
+     "street_0006.png",
+     "ശ്രദ്ധിക്കുക",
+     "ശ്രദ്ധിക്കുക"
+    ],
+    [
+     "street_0007.png",
+     "പാർക്കിംഗ്",
+     "പാർക്കിംഗ്"
+    ],
+    [
+     "street_0008.png",
+     "സ്ത്രീകൾ",
+     "സ്ത്രീകൾ"
+    ],
+    [
+     "street_0009.png",
+     "പുരുഷന്മാർ",
+     "പുരുഷന്മാർ"
+    ],
+    [
+     "street_0010.png",
+     "ശൗചാലയം",
+     "ശൗചാലയം"
+    ],
+    [
+     "street_0011.png",
+     "കുടിവെള്ളം",
+     "കുടിവെള്ളം"
+    ]
+   ]
+  }
+ },
+ "synth_ml_hard|parseq": {
+  "set": "synth_ml_hard",
+  "reader": "parseq",
+  "reader_name": "indicphotoocr_parseq_malayalam",
+  "lang": "ml",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": true,
+  "size_mb": 95.4,
+  "limit": 0,
+  "result": {
+   "n": 140,
+   "word_acc": 0.85,
+   "cer": 0.053237410071942444,
+   "ms_per_word_median": 94.7,
+   "examples": [
+    [
+     "hard_0000.png",
+     "ബസ് സ്റ്റാൻഡ്",
+     "ബസ്സ്റ്റാൻഡ്"
+    ],
+    [
+     "hard_0001.png",
+     "റെയിൽവേ സ്റ്റേഷൻ",
+     "റെയിൽവേർസ്റ്റേഷൻ"
+    ],
+    [
+     "hard_0002.png",
+     "പ്രവേശനം",
+     "പ്രവേശനം"
+    ],
+    [
+     "hard_0003.png",
+     "പുറത്തേക്കുള്ള വഴി",
+     "പുറത്തേക്കുള്ളവഴി"
+    ],
+    [
+     "hard_0004.png",
+     "ആശുപത്രി",
+     "അനപതി"
+    ],
+    [
+     "hard_0005.png",
+     "മെഡിക്കൽ സ്റ്റോർ",
+     "മെഡിക്കൽസ്റ്റോർ"
+    ],
+    [
+     "hard_0006.png",
+     "ശ്രദ്ധിക്കുക",
+     "ശ്രദ്ധിക്കുക"
+    ],
+    [
+     "hard_0007.png",
+     "പാർക്കിംഗ്",
+     "പാർക്കിംഗ്"
+    ],
+    [
+     "hard_0008.png",
+     "സ്ത്രീകൾ",
+     "സ്ത്രീകൾ"
+    ],
+    [
+     "hard_0009.png",
+     "പുരുഷന്മാർ",
+     "പുരുഷന്മാർ"
+    ],
+    [
+     "hard_0010.png",
+     "ശൗചാലയം",
+     "ശൗചാലയം"
+    ],
+    [
+     "hard_0011.png",
+     "കുടിവെള്ളം",
+     "കുടിവെള്ളം"
+    ]
+   ]
+  }
+ },
+ "synth_bn_clean|parseq": {
+  "set": "synth_bn_clean",
+  "reader": "parseq",
+  "reader_name": "indicphotoocr_parseq_bengali",
+  "lang": "bn",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": true,
+  "size_mb": 95.4,
+  "limit": 0,
+  "result": {
+   "n": 197,
+   "word_acc": 0.9746192893401016,
+   "cer": 0.010622154779969651,
+   "ms_per_word_median": 96.0,
+   "examples": [
+    [
+     "clean_0000.png",
+     "বাস স্ট্যান্ড",
+     "বাসস্ট্যান্ড"
+    ],
+    [
+     "clean_0001.png",
+     "রেল স্টেশন",
+     "রেলস্টেশন"
+    ],
+    [
+     "clean_0002.png",
+     "প্রবেশ",
+     "প্রবেশ"
+    ],
+    [
+     "clean_0003.png",
+     "বাহির",
+     "বাহির"
+    ],
+    [
+     "clean_0004.png",
+     "হাসপাতাল",
+     "হাসপাতাল"
+    ],
+    [
+     "clean_0005.png",
+     "ওষুধের দোকান",
+     "ওষুধের দোকান"
+    ],
+    [
+     "clean_0006.png",
+     "সাবধান",
+     "সাবধান"
+    ],
+    [
+     "clean_0007.png",
+     "ধূমপান নিষেধ",
+     "ধূমপান নিষেধ"
+    ],
+    [
+     "clean_0008.png",
+     "পার্কিং",
+     "পার্কিং"
+    ],
+    [
+     "clean_0009.png",
+     "মহিলা",
+     "মহিলা"
+    ],
+    [
+     "clean_0010.png",
+     "পুরুষ",
+     "পুরুষ"
+    ],
+    [
+     "clean_0011.png",
+     "শৌচাগার",
+     "শৌচাগার"
+    ]
+   ]
+  }
+ },
+ "synth_bn_street|parseq": {
+  "set": "synth_bn_street",
+  "reader": "parseq",
+  "reader_name": "indicphotoocr_parseq_bengali",
+  "lang": "bn",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": true,
+  "size_mb": 95.4,
+  "limit": 0,
+  "result": {
+   "n": 197,
+   "word_acc": 0.9847715736040609,
+   "cer": 0.006069802731411229,
+   "ms_per_word_median": 143.4,
+   "examples": [
+    [
+     "street_0000.png",
+     "বাস স্ট্যান্ড",
+     "বাসস্ট্যাড"
+    ],
+    [
+     "street_0001.png",
+     "রেল স্টেশন",
+     "রেলস্টেশন"
+    ],
+    [
+     "street_0002.png",
+     "প্রবেশ",
+     "প্রবেশ"
+    ],
+    [
+     "street_0003.png",
+     "বাহির",
+     "বাহির"
+    ],
+    [
+     "street_0004.png",
+     "হাসপাতাল",
+     "হাসপাতাল"
+    ],
+    [
+     "street_0005.png",
+     "ওষুধের দোকান",
+     "ওষুধের দোকান"
+    ],
+    [
+     "street_0006.png",
+     "সাবধান",
+     "সাবধান"
+    ],
+    [
+     "street_0007.png",
+     "ধূমপান নিষেধ",
+     "ধূমপান নিষেধ"
+    ],
+    [
+     "street_0008.png",
+     "পার্কিং",
+     "পার্কিং"
+    ],
+    [
+     "street_0009.png",
+     "মহিলা",
+     "মহিলা"
+    ],
+    [
+     "street_0010.png",
+     "পুরুষ",
+     "পুরুষ"
+    ],
+    [
+     "street_0011.png",
+     "শৌচাগার",
+     "শৌচাগার"
+    ]
+   ]
+  }
+ },
+ "synth_bn_hard|parseq": {
+  "set": "synth_bn_hard",
+  "reader": "parseq",
+  "reader_name": "indicphotoocr_parseq_bengali",
+  "lang": "bn",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": true,
+  "size_mb": 95.4,
+  "limit": 0,
+  "result": {
+   "n": 197,
+   "word_acc": 0.9086294416243654,
+   "cer": 0.026555386949924126,
+   "ms_per_word_median": 100.0,
+   "examples": [
+    [
+     "hard_0000.png",
+     "বাস স্ট্যান্ড",
+     "বাস স্ট্যান্ড"
+    ],
+    [
+     "hard_0001.png",
+     "রেল স্টেশন",
+     "রেল ষ্টেশন"
+    ],
+    [
+     "hard_0002.png",
+     "প্রবেশ",
+     "প্রবেশ"
+    ],
+    [
+     "hard_0003.png",
+     "বাহির",
+     "বাহির"
+    ],
+    [
+     "hard_0004.png",
+     "হাসপাতাল",
+     "হাসপাতাল"
+    ],
+    [
+     "hard_0005.png",
+     "ওষুধের দোকান",
+     "ওষুঘের দোকান"
+    ],
+    [
+     "hard_0006.png",
+     "সাবধান",
+     "সাবধান"
+    ],
+    [
+     "hard_0007.png",
+     "ধূমপান নিষেধ",
+     "ধূনবান বিদেদ"
+    ],
+    [
+     "hard_0008.png",
+     "পার্কিং",
+     "পার্কিং"
+    ],
+    [
+     "hard_0009.png",
+     "মহিলা",
+     "মহিলা"
+    ],
+    [
+     "hard_0010.png",
+     "পুরুষ",
+     "পুরুষ"
+    ],
+    [
+     "hard_0011.png",
+     "শৌচাগার",
+     "শৌচাগার"
+    ]
+   ]
+  }
+ },
+ "synth_bn_clean|easyocr": {
+  "set": "synth_bn_clean",
+  "reader": "easyocr",
+  "reader_name": "easyocr_bengali",
+  "lang": "bn",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": false,
+  "size_mb": 215.4,
+  "limit": 0,
+  "result": {
+   "n": 197,
+   "word_acc": 0.9289340101522843,
+   "cer": 0.014415781487101669,
+   "ms_per_word_median": 301.8,
+   "examples": [
+    [
+     "clean_0000.png",
+     "বাস স্ট্যান্ড",
+     "বাস স্ট্যান্ড"
+    ],
+    [
+     "clean_0001.png",
+     "রেল স্টেশন",
+     "রেল স্টেশন"
+    ],
+    [
+     "clean_0002.png",
+     "প্রবেশ",
+     "প্রবেশ"
+    ],
+    [
+     "clean_0003.png",
+     "বাহির",
+     "বাহির"
+    ],
+    [
+     "clean_0004.png",
+     "হাসপাতাল",
+     "হাসপাতাল"
+    ],
+    [
+     "clean_0005.png",
+     "ওষুধের দোকান",
+     "ওষুধের দোকান"
+    ],
+    [
+     "clean_0006.png",
+     "সাবধান",
+     "সাবধান"
+    ],
+    [
+     "clean_0007.png",
+     "ধূমপান নিষেধ",
+     "ধূমপান নিষেধ"
+    ],
+    [
+     "clean_0008.png",
+     "পার্কিং",
+     "পার্কিং"
+    ],
+    [
+     "clean_0009.png",
+     "মহিলা",
+     "মহিলা"
+    ],
+    [
+     "clean_0010.png",
+     "পুরুষ",
+     "পুরুষ"
+    ],
+    [
+     "clean_0011.png",
+     "শৌচাগার",
+     "শৌচাগার"
+    ]
+   ]
+  }
+ },
+ "synth_bn_street|easyocr": {
+  "set": "synth_bn_street",
+  "reader": "easyocr",
+  "reader_name": "easyocr_bengali",
+  "lang": "bn",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": false,
+  "size_mb": 215.4,
+  "limit": 0,
+  "result": {
+   "n": 197,
+   "word_acc": 0.9137055837563451,
+   "cer": 0.03110773899848255,
+   "ms_per_word_median": 273.6,
+   "examples": [
+    [
+     "street_0000.png",
+     "বাস স্ট্যান্ড",
+     "বাস স্ট্যান্ড"
+    ],
+    [
+     "street_0001.png",
+     "রেল স্টেশন",
+     "রেল স্টেশন"
+    ],
+    [
+     "street_0002.png",
+     "প্রবেশ",
+     "প্রবেশ"
+    ],
+    [
+     "street_0003.png",
+     "বাহির",
+     "বাহির"
+    ],
+    [
+     "street_0004.png",
+     "হাসপাতাল",
+     "হাসপাতাল"
+    ],
+    [
+     "street_0005.png",
+     "ওষুধের দোকান",
+     "ওষুধের দোকান"
+    ],
+    [
+     "street_0006.png",
+     "সাবধান",
+     "সবক"
+    ],
+    [
+     "street_0007.png",
+     "ধূমপান নিষেধ",
+     "ধূমপান নিষেধ"
+    ],
+    [
+     "street_0008.png",
+     "পার্কিং",
+     "পার্কিং"
+    ],
+    [
+     "street_0009.png",
+     "মহিলা",
+     "মহিলা"
+    ],
+    [
+     "street_0010.png",
+     "পুরুষ",
+     "পুরুষ"
+    ],
+    [
+     "street_0011.png",
+     "শৌচাগার",
+     "শৌচাগার"
+    ]
+   ]
+  }
+ },
+ "synth_bn_hard|easyocr": {
+  "set": "synth_bn_hard",
+  "reader": "easyocr",
+  "reader_name": "easyocr_bengali",
+  "lang": "bn",
+  "kind": "crops",
+  "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil",
+  "english": false,
+  "size_mb": 215.4,
+  "limit": 0,
+  "result": {
+   "n": 197,
+   "word_acc": 0.49746192893401014,
+   "cer": 0.2708649468892261,
+   "ms_per_word_median": 334.6,
+   "examples": [
+    [
+     "hard_0000.png",
+     "বাস স্ট্যান্ড",
+     "বাস ষ্ট্যাণ্ড"
+    ],
+    [
+     "hard_0001.png",
+     "রেল স্টেশন",
+     "~বেল ষেেশন"
+    ],
+    [
+     "hard_0002.png",
+     "প্রবেশ",
+     "প্প্রবেশ্র"
+    ],
+    [
+     "hard_0003.png",
+     "বাহির",
+     "বাহির"
+    ],
+    [
+     "hard_0004.png",
+     "হাসপাতাল",
+     "হাসপাতাল"
+    ],
+    [
+     "hard_0005.png",
+     "ওষুধের দোকান",
+     "ওষুধের দোকান"
+    ],
+    [
+     "hard_0006.png",
+     "সাবধান",
+     "সাবধান"
+    ],
+    [
+     "hard_0007.png",
+     "ধূমপান নিষেধ",
+     "8=57=3"
+    ],
+    [
+     "hard_0008.png",
+     "পার্কিং",
+     "পোর্বিং"
+    ],
+    [
+     "hard_0009.png",
+     "মহিলা",
+     "মহিল]"
+    ],
+    [
+     "hard_0010.png",
+     "পুরুষ",
+     "পুরুষ"
+    ],
+    [
+     "hard_0011.png",
+     "শৌচাগার",
+     "শৌৌচাগার"
+    ]
+   ]
+  }
+ }
+}

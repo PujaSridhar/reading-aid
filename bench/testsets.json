@@ -1,0 +1,51 @@
+{
+ "_how": "Test sets for bench/harness.py. Paths are relative to the repo; ${VAR} and ${VAR:-default} are filled from the environment. kind 'photos': labels is a TSV (photo<TAB>line|line), read end to end (detector, word splitting, English routing). kind 'crops': one word or phrase per image, labels.json {file: {text: ...}} or a TSV (file<TAB>text), read by the Indian-language reader alone. 'langs' with {lang} in a path makes one set per language. See bench/HARNESS.md.",
+ "sets": [
+  {
+   "name": "real_kn_tuning",
+   "lang": "kn",
+   "kind": "photos",
+   "labels": "data/real_kn/labels.tsv",
+   "images": "${REAL_KN_IMAGES:-data/real_kn/src/Kannada Text Scene Images}",
+   "fetch": "data/real_kn/fetch.sh",
+   "note": "54 Bengaluru signs; reader settings were tuned on these, so they flatter the readers"
+  },
+  {
+   "name": "real_kn_heldout",
+   "lang": "kn",
+   "kind": "photos",
+   "labels": "data/real_kn/heldout.tsv",
+   "images": "${REAL_KN_IMAGES:-data/real_kn/src/Kannada Text Scene Images}",
+   "fetch": "data/real_kn/fetch.sh",
+   "note": "32 more Bengaluru signs, never used for tuning: the honest Kannada number"
+  },
+  {
+   "name": "real_hi_delhi",
+   "lang": "hi",
+   "kind": "photos",
+   "labels": "data/real_hi/labels.tsv",
+   "images": "${IPOCR_REPO}/test_images",
+   "fetch": "setup_models.sh (IndicPhotoOCR checkout)",
+   "note": "3 Delhi Metro signs, Hindi and English"
+  },
+  {
+   "name": "mixed_en_kn_iiitg",
+   "lang": "kn",
+   "kind": "photos",
+   "labels": "data/real_mixed_kn/labels.tsv",
+   "images": "${REAL_MIXED_KN_IMAGES:-data/real_mixed_kn/src/Data}",
+   "fetch": "data/real_mixed_kn/fetch.sh",
+   "note": "48 real English + Kannada word pairs (TV captions, posters): mixed-language handling"
+  },
+  {
+   "name": "synth_{lang}_{split}",
+   "langs": ["kn", "hi", "mr", "ta", "te", "ml", "bn"],
+   "splits": ["clean", "street", "hard"],
+   "kind": "crops",
+   "labels": "${SYNTH_DIR:-data/synth}/{lang}/{split}/labels.json",
+   "images": "${SYNTH_DIR:-data/synth}/{lang}/{split}",
+   "fetch": "bench/make_synth.py (cluster/setup.sh makes all of them)",
+   "note": "practice images: place names and phrases drawn in sign fonts; hard = glare, dark, foil"
+  }
+ ]
+}

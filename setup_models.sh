@@ -8,7 +8,7 @@
 set -euo pipefail
 LANGS="${*:-kn}"; [ "$LANGS" = all ] && LANGS="kn hi mr ta te ml bn"
 mkdir -p third_party && cd third_party
-python3 -m pip install -r ../requirements.txt
+[ -n "${SKIP_PIP:-}" ] || python3 -m pip install -r ../requirements.txt
 
 declare -A TESS=([kn]=kan [hi]=hin [mr]=mar [ta]=tam [te]=tel [ml]=mal [bn]=ben)
 declare -A PARSEQ=([kn]=kannada [hi]=marathi [mr]=marathi [ta]=tamil [te]=telugu [ml]=malayalam [bn]=bengali)

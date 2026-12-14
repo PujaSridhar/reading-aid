@@ -6,3 +6,7 @@ data/synth/
 results/*.wav
 data/real_kn/src/
 data/real_mixed_kn/src/
+slurm-logs/
+data/words/
+data/crops/
+data/real_kn/src_all/

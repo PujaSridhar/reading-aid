@@ -1,0 +1,14 @@
+# Python packages for training and testing on the cluster (torch is installed by setup.sh to match the GPU driver)
+numpy
+pillow
+opencv-python-headless
+onnxruntime
+rapidocr>=3.10
+pytorch-lightning
+timm
+nltk
+pyyaml
+huggingface_hub
+pyarrow
+easyocr
+espeakng-loader

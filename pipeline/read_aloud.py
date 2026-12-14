@@ -176,7 +176,7 @@ class Reader:
     def __init__(self, rec="parseq", lang="kn", split=None, unclip=1.8, pad=0.12, merge=False,
                  english=None, en_min=0.5):
         self.lang = lang
-        self.split = (rec == "parseq") if split is None else split
+        self.split = rec.startswith(("parseq", "small")) if split is None else split
         self.unclip, self.pad, self.merge = unclip, pad, merge
         from rapidocr import RapidOCR
         self.det = RapidOCR()

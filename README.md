@@ -11,6 +11,11 @@ signs are now read by a small English reader and spoken in English (11 of 12 Eng
 words right on the real Delhi signs). Full numbers and what is real vs synthetic:
 [results/RESULTS.md](results/RESULTS.md).
 
+New (14 Dec): one test harness that scores every reader on the same test sets
+([bench/HARNESS.md](bench/HARNESS.md), report in `results/harness/REPORT.md`), and a
+training job for the Rutgers cluster that makes a reader about 7 MB instead of 95 MB
+([cluster/RUN.md](cluster/RUN.md)).
+
 ## Pipeline
 
 ```
@@ -47,6 +52,10 @@ python bench/make_synth.py --lang ta --fonts third_party/fonts/ta --words data/t
 python bench/run_bench.py --lang ta --data data/synth/ta/clean --data data/synth/ta/street \
     --data data/synth/ta/hard --out results/synth_ta_v2.json
 python bench/summarise.py    # markdown table of every results/synth_<lang>_v2.json
+
+# every reader on every test set, one report (bench/HARNESS.md)
+python bench/harness.py --list
+python bench/harness.py --langs kn hi --readers parseq,small,small_int8,easyocr --skip_missing
 ```
 
 Languages: `kn` Kannada, `hi` Hindi, `mr` Marathi, `ta` Tamil, `te` Telugu,
@@ -56,6 +65,10 @@ Languages: `kn` Kannada, `hi` Hindi, `mr` Marathi, `ta` Tamil, `te` Telugu,
 
 - `bench/` scoring, recogniser wrappers, language table, synthetic set maker, benchmark
   runners (`run_bench.py` for word crops, `eval_real.py` for real photos end to end)
+- `bench/harness.py` + `bench/testsets.json`: every reader on every test set, one report
+- `train/` small reader training (`distill.py`), Wikipedia word lists (`words.py`),
+  word crops from unlabelled photos (`make_crops.py`)
+- `cluster/` Slurm jobs and setup for the Rutgers iLab cluster; steps in `cluster/RUN.md`
 - `pipeline/` read_aloud.py (end to end), tts_espeak.py, export_easyocr_onnx.py
 - `data/` phrase and word lists per language; `real_kn/`, `real_hi/` and
   `real_mixed_kn/` labels (photos are fetched, not committed)
