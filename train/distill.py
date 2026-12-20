@@ -22,6 +22,12 @@ summary.json with accuracy against the big reader on the synthetic test set.
 """
 import argparse, glob, json, math, os, random, sys, time
 
+# Each data worker is its own process. Without these limits OpenCV and the maths
+# libraries start one thread per core in every worker (128+ on a cluster node), and
+# the node's thread limit kills the workers ("Can't spawn new thread").
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
+
 import numpy as np
 from PIL import Image
 
@@ -140,6 +146,13 @@ class Synth:
                 yield self.render(w, rng, nrng), w
             except Exception:
                 continue
+
+
+def one_thread(_=None):
+    """Keep a data worker (or the main process) to one OpenCV thread and one torch thread."""
+    import cv2, torch
+    cv2.setNumThreads(1)
+    torch.set_num_threads(1)
 
 
 class Stream(__import__("torch").utils.data.IterableDataset):
@@ -280,6 +293,9 @@ def main():
     import recognisers as Rz
     torch.manual_seed(a.seed)
     dev = torch.device(a.device or ("cuda" if torch.cuda.is_available() else "cpu"))
+    import cv2
+    cv2.setNumThreads(1)
+    torch.set_num_threads(4 if dev.type == "cuda" else max(1, min(8, len(os.sched_getaffinity(0)))))
     os.makedirs(a.out, exist_ok=True)
     fonts_dir = a.fonts or os.path.join(REPO, "third_party", "fonts", a.lang)
     fonts = sorted(f for f in glob.glob(os.path.join(fonts_dir, "**", "*.ttf"), recursive=True) if "Italic" not in f)
@@ -301,8 +317,8 @@ def main():
     real = a.real_crops if a.real_crops and os.path.isdir(a.real_crops) else None
     ds = Stream(Synth(a.lang, fonts, words, charset, real, a.real_frac, a.seed), tf)
     nw = a.workers if a.workers is not None else max(1, len(os.sched_getaffinity(0)) - 1)
-    dl = torch.utils.data.DataLoader(ds, batch_size=a.bs, num_workers=nw, persistent_workers=nw > 0,
-                                     prefetch_factor=4 if nw else None)
+    dl = torch.utils.data.DataLoader(ds, batch_size=a.bs, num_workers=nw,
+                                     prefetch_factor=4 if nw else None, worker_init_fn=one_thread)
     vdirs = a.val or [os.path.join(REPO, "data", "synth", a.lang, s) for s in ("clean", "street", "hard")]
     vx, vy = synth_val(a.lang, tf, vdirs)
     print(f"{nw} data workers; {len(vx)} labelled test crops for checking", flush=True)
@@ -323,10 +339,18 @@ def main():
         print(f"big reader on the test crops: {teacher_acc:.3f}", flush=True)
     amp = dict(device_type="cuda", dtype=torch.bfloat16) if dev.type == "cuda" else dict(device_type="cpu", enabled=False)
     log = open(os.path.join(a.out, "log.jsonl"), "a")
-    t0, seen, it = time.time(), 0, iter(dl)
+    t0, seen, it, crashes = time.time(), 0, iter(dl), 0
     student.train()
     while step < a.steps:
-        x, labels = next(it)
+        try:
+            x, labels = next(it)
+        except RuntimeError as e:  # a data worker died: start fresh workers, give up after 20
+            crashes += 1
+            if crashes > 20 or "DataLoader worker" not in str(e):
+                raise
+            print(f"data worker stopped ({e}); restarting workers ({crashes}/20)", flush=True)
+            it = iter(dl)
+            continue
         x = x.to(dev, non_blocking=True); labels = list(labels)
         with torch.no_grad(), torch.autocast(**amp):
             tmem = tsys.model.encode(x)
