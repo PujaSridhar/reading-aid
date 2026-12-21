@@ -9,6 +9,6 @@
 set -euo pipefail
 source cluster/env.sh
 source "$VENV/bin/activate"
-python bench/harness.py --langs ${LANGS_ARG:-kn hi mr ta te ml bn} --readers parseq,small,small_int8,easyocr \
+python bench/harness.py --langs ${LANGS_ARG:-kn hi mr ta te ml bn} --readers ${READERS:-parseq,small,small_int8,small2,small2_int8,easyocr} \
     --out results/harness --skip_missing
 echo "done: results/harness/REPORT.md"

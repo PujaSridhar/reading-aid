@@ -9,6 +9,7 @@ run with one new reader or one new test set adds to the table; --fresh starts ov
 OUT/REPORT.md is rebuilt from everything in results.json each time.
 
 Readers: parseq (big, ~95 MB), small and small_int8 (train/distill.py, in $SMALL_DIR),
+small2 and small2_int8 (second training round, in $SMALL2_DIR),
 easyocr, tesseract. Times are on one CPU thread, the closest thing here to a phone core.
 """
 import argparse, fnmatch, glob, json, os, re, sys, time
@@ -20,6 +21,7 @@ from langs import LANGS
 from eval_real import load_labels, score_photos
 
 READER_NAMES = {"parseq": "big PARSeq", "small": "small PARSeq", "small_int8": "small PARSeq int8",
+                "small2": "small round 2", "small2_int8": "small round 2 int8",
                 "easyocr": "EasyOCR", "tesseract": "Tesseract"}
 
 

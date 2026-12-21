@@ -71,3 +71,28 @@ seven languages, and each reader's size and time per word.
 `LANG_CODE` (kn mr ta te ml bn; Hindi uses the Marathi reader), `STEPS` (default 60000),
 `WORKERS` (data workers, default 6), `SMALL_DIR` (where readers go) and `DISTILL_ARGS`
 (anything else for `train/distill.py`, such as `--bs 128` if a GPU runs out of memory).
+
+## Round 2: close the gap on real photos
+
+Round 1 small readers beat the big ones on practice images but found 60% of Kannada
+words on real signs against 67%. Round 2 starts from each round 1 reader and trains
+20,000 more steps on words drawn onto pieces of real street photos (the 86 test photos
+are left out), with more blur, low resolution and JPEG damage, and for Kannada a larger
+share of real word crops. It keeps the save that does best on practice images and on 400
+held-out real Kannada crops together. Round 1 stays where it is.
+
+```bash
+cd /common/users/$USER/reading-aid
+git pull
+bash cluster/submit_round2.sh
+```
+
+This queues six training jobs (about 1 to 2 hours each, 4 at a time) and a scoring job
+that starts by itself when they end and adds the round 2 readers to the existing report.
+
+**Paste back** when `squeue -u $USER` shows nothing left:
+
+```bash
+grep -h SUMMARY slurm-logs/ra-round2-*.out
+cat results/harness/REPORT.md
+```

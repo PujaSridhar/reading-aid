@@ -84,12 +84,50 @@ def number_word(lang, rng, charset):
 
 class Synth:
     """Endless stream of (PIL image, label). Safe to use in DataLoader workers."""
-    def __init__(self, lang, fonts, words, charset, real_crops=None, real_frac=0.0, seed=0):
+    def __init__(self, lang, fonts, words, charset, real_crops=None, real_frac=0.0, seed=0,
+                 hard_frac=0.55, bg_photos=(), bg_frac=0.0, real_skip=()):
         self.lang, self.fonts, self.words, self.charset = lang, fonts, words, set(charset)
         self.charset_str = charset
-        self.real = sorted(glob.glob(os.path.join(real_crops, "*.png"))) if real_crops else []
+        skip = set(real_skip)
+        self.real = [f for f in sorted(glob.glob(os.path.join(real_crops, "*.png"))) if f not in skip] if real_crops else []
         self.real_frac = real_frac if self.real else 0.0
-        self.seed = seed
+        self.seed, self.hard_frac = seed, hard_frac
+        self.bg_photos, self.bg_frac = list(bg_photos), (bg_frac if bg_photos else 0.0)
+        self._bg = {}
+
+    def bg_patch(self, w, h, rng):
+        """A random w x h patch of a real street photo (photos shrunk to 384 px and kept in memory)."""
+        f = rng.choice(self.bg_photos)
+        if f not in self._bg:
+            if len(self._bg) >= 1000:
+                self._bg.pop(next(iter(self._bg)))
+            im = Image.open(f).convert("RGB"); im.thumbnail((384, 384))
+            self._bg[f] = im
+        im = self._bg[f]
+        s = rng.uniform(0.6, 1.4)
+        pw, ph = max(8, min(im.width, int(w * s))), max(8, min(im.height, int(h * s)))
+        x, y = rng.randint(0, im.width - pw), rng.randint(0, im.height - ph)
+        return im.crop((x, y, x + pw, y + ph)).resize((w, h))
+
+    def on_photo(self, w, font, size, rng):
+        """Text drawn straight onto a piece of a real photo, in a colour that stands out from it."""
+        import make_synth as MS
+        mask = np.array(MS.render(w, font, size, (255, 255, 255), (0, 0, 0), rng).convert("L"),
+                        dtype=np.float32)[:, :, None] / 255.0
+        h_, w_ = mask.shape[:2]
+        from PIL import ImageFilter
+        bg = np.array(self.bg_patch(w_, h_, rng).filter(ImageFilter.GaussianBlur(rng.uniform(1.5, 4))),
+                      dtype=np.float32)  # soft, so text in the photo can't be read as part of the word
+        bg = bg.mean() + (bg - bg.mean()) * 0.5
+        if rng.random() < 0.6:  # plain paint behind the letters, as on most boards
+            bg = bg * 0.35 + np.array(rng.choice([(250, 250, 245), (20, 60, 140), (20, 110, 60), (240, 200, 30),
+                                                  (170, 30, 30), (15, 15, 15)]), np.float32) * 0.65
+        lum = bg.mean()
+        fg = np.array([rng.randint(0, 60)] * 3 if lum > 128 else [rng.randint(200, 255)] * 3, np.float32)
+        if rng.random() < 0.3:
+            c = np.array([rng.randint(0, 255) for _ in range(3)], np.float32)
+            fg = c if abs(c.mean() - lum) > 90 else fg  # any colour, if it still stands out
+        return Image.fromarray(np.clip(bg * (1 - mask) + fg * mask, 0, 255).astype(np.uint8))
 
     def label(self, rng):
         r = rng.random()
@@ -109,7 +147,7 @@ class Synth:
             uniform = staticmethod(rng.uniform); random = staticmethod(rng.random)
             choice = staticmethod(rng.choice); normal = staticmethod(nrng.normal)
 
-        hard = rng.random() < 0.55
+        hard = rng.random() < self.hard_frac
         kind = rng.choice(["glare", "dark", "foil", None, None, None, None, None]) if hard else None
         fg, bg = MS.colours(rng, hard)
         if rng.random() < 0.15:  # light text on dark, any colour
@@ -117,7 +155,11 @@ class Synth:
         if kind == "foil":
             fg, bg = (rng.randint(40, 90),) * 3, (190, 190, 190)
         size = rng.randint(22, 34) if kind == "foil" else rng.randint(24, 64)
-        img = MS.render(w, rng.choice(self.fonts), size, fg, bg, rng)
+        if kind != "foil" and self.bg_frac and rng.random() < self.bg_frac:
+            img = self.on_photo(w, rng.choice(self.fonts), size, rng)
+            kind = None if kind == "dark" else kind  # dark paint on a dark photo is unreadable
+        else:
+            img = MS.render(w, rng.choice(self.fonts), size, fg, bg, rng)
         if kind == "foil":
             t = np.array(img).astype(np.float32); mask = t.mean(2, keepdims=True) < 150
             img = Image.fromarray(np.where(mask, t, MS.foil(t.shape[1], t.shape[0], rng)).astype(np.uint8))
@@ -285,6 +327,13 @@ def main():
     ap.add_argument("--eval_every", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--device", default=None)
+    ap.add_argument("--init", default=None, help="start from these small-reader weights (student.pt of an earlier run)")
+    ap.add_argument("--hard_frac", type=float, default=0.55, help="share of practice words that get blur, low resolution, glare")
+    ap.add_argument("--bg_photos", default=None, help="folder of real street photos to draw words onto")
+    ap.add_argument("--bg_exclude", action="append", default=[], help="label TSVs whose photos stay out (test photos)")
+    ap.add_argument("--bg_frac", type=float, default=0.0, help="share of practice words drawn onto real photos")
+    ap.add_argument("--real_val", type=int, default=0,
+                    help="hold out this many real crops, read by the big reader, to pick the best save by real crops")
     a = ap.parse_args()
 
     import torch, torch.nn.functional as F
@@ -307,15 +356,32 @@ def main():
     for p in tsys.parameters():
         p.requires_grad_(False)
     charset = thp["charset_train"]
-    student, shp = build_student(thp, a.en_weights or None)
+    student, shp = build_student(thp, None if a.init else (a.en_weights or None))
+    if a.init:
+        student.model.load_state_dict(torch.load(a.init, map_location="cpu", weights_only=True))
+        print(f"started from {a.init}", flush=True)
     student.to(dev)
+    cfg = dict(shp); cfg.update(lang=a.lang, teacher=LANGS[a.lang]["parseq"], steps=a.steps, kd=a.kd, T=a.T)
+    json.dump(cfg, open(os.path.join(a.out, "student.json"), "w"), ensure_ascii=False, indent=1)  # early, so a save can be scored
     print(f"big reader {sum(p.numel() for p in tsys.parameters()) / 1e6:.1f}M parameters, "
           f"small {sum(p.numel() for p in student.parameters()) / 1e6:.1f}M", flush=True)
 
     tf = T.Compose([T.Resize((32, 128), T.InterpolationMode.BICUBIC), T.ToTensor(), T.Normalize(0.5, 0.5)])
     words = load_words(a.words or [os.path.join(REPO, "data", "words", f"{a.lang}.txt")], a.lang, charset)
     real = a.real_crops if a.real_crops and os.path.isdir(a.real_crops) else None
-    ds = Stream(Synth(a.lang, fonts, words, charset, real, a.real_frac, a.seed), tf)
+    held = []
+    if real and a.real_val:
+        pool = sorted(glob.glob(os.path.join(real, "*.png")))
+        held = random.Random(1234).sample(pool, min(a.real_val, len(pool) // 4))
+    bg = []
+    if a.bg_photos and os.path.isdir(a.bg_photos):
+        skip = set()
+        for t in a.bg_exclude:
+            skip |= {ln.split("\t")[0] for ln in open(t, encoding="utf-8") if ln.strip() and not ln.startswith("#")}
+        bg = sorted(f for f in glob.glob(os.path.join(a.bg_photos, "*")) if os.path.basename(f) not in skip
+                    and f.lower().endswith((".jpg", ".jpeg", ".png")))
+        print(f"{len(bg)} street photos for backgrounds ({len(skip)} test photos left out)", flush=True)
+    ds = Stream(Synth(a.lang, fonts, words, charset, real, a.real_frac, a.seed, a.hard_frac, bg, a.bg_frac, held), tf)
     nw = a.workers if a.workers is not None else max(1, len(os.sched_getaffinity(0)) - 1)
     dl = torch.utils.data.DataLoader(ds, batch_size=a.bs, num_workers=nw,
                                      prefetch_factor=4 if nw else None, worker_init_fn=one_thread)
@@ -337,6 +403,16 @@ def main():
     teacher_acc = accuracy(tsys, vx, vy, dev) if vx else None
     if teacher_acc is not None:
         print(f"big reader on the test crops: {teacher_acc:.3f}", flush=True)
+    rx, ry = [], []
+    if held:  # real crops the big reader is sure of: the small one should read them the same way
+        xs = [tf(Image.open(f).convert("RGB")) for f in held]
+        with torch.no_grad():
+            for i in range(0, len(xs), 256):
+                preds, confs = read(tsys, torch.stack(xs[i:i + 256]).to(dev))
+                for x, p, c in zip(xs[i:i + 256], preds, confs):
+                    if c >= 0.9 and 0 < len(p) <= 25:
+                        rx.append(x); ry.append(p)
+        print(f"{len(rx)} held-out real crops the big reader is sure of, for checking", flush=True)
     amp = dict(device_type="cuda", dtype=torch.bfloat16) if dev.type == "cuda" else dict(device_type="cpu", enabled=False)
     log = open(os.path.join(a.out, "log.jsonl"), "a")
     t0, seen, it, crashes = time.time(), 0, iter(dl), 0
@@ -385,11 +461,15 @@ def main():
                 print(r, flush=True)
         if step % a.eval_every == 0 or step == a.steps:
             acc = accuracy(student, vx, vy, dev) if vx else 0.0
+            ragree = accuracy(student, rx, ry, dev) if rx else None
             student.train()
             msg = dict(step=step, test_acc=round(acc, 4), big_reader=teacher_acc)
+            if ragree is not None:
+                msg["real_agree"] = round(ragree, 4)
             print(msg, flush=True); log.write(json.dumps(msg) + "\n"); log.flush()
-            if acc >= best:
-                best = acc
+            score = acc if ragree is None else (acc + ragree) / 2  # with real crops, they count half
+            if score >= best:
+                best = score
                 torch.save(student.model.state_dict(), os.path.join(a.out, "student.pt"))
             torch.save(dict(model=student.model.state_dict(), opt=opt.state_dict(), sched=sched.state_dict(),
                             step=step, best=best), last + ".tmp")
@@ -399,7 +479,12 @@ def main():
     cfg.update(lang=a.lang, teacher=LANGS[a.lang]["parseq"], steps=a.steps, kd=a.kd, T=a.T)
     json.dump(cfg, open(os.path.join(a.out, "student.json"), "w"), ensure_ascii=False, indent=1)
     student.model.load_state_dict(torch.load(os.path.join(a.out, "student.pt"), map_location="cpu", weights_only=True))
-    summary = dict(lang=a.lang, steps=step, test_acc_small=round(best, 4), test_acc_big=teacher_acc,
+    student.to(dev)
+    acc_s = accuracy(student, vx, vy, dev) if vx else 0.0
+    real_s = round(accuracy(student, rx, ry, dev), 4) if rx else None
+    student.cpu()
+    summary = dict(lang=a.lang, steps=step, test_acc_small=round(acc_s, 4), test_acc_big=teacher_acc,
+                   real_agree_small=real_s, real_check_crops=len(rx),
                    test_crops=len(vx), size_mb_fp32=round(os.path.getsize(os.path.join(a.out, "student.pt")) / 1e6, 1),
                    size_mb_int8=round(int8_size_mb(student), 1), hours=round((time.time() - t0) / 3600, 2))
     json.dump(summary, open(os.path.join(a.out, "summary.json"), "w"), indent=1)

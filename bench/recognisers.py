@@ -219,10 +219,14 @@ def build(kind, lang, tessdata="", easyocr_dir="", parseq_dir="", ipocr_repo="")
         return EasyOCR(easyocr_dir, *L["easyocr"])
     if kind == "parseq":
         return Parseq(os.path.join(parseq_dir, L["parseq"] + ".ckpt"), ipocr_repo)
-    if kind in ("small", "small_int8"):
-        # SMALL_DIR/<checkpoint name>/student.pt, written by train/distill.py
-        d = os.path.join(os.environ.get("SMALL_DIR", ""), L["parseq"])
-        if not os.path.exists(os.path.join(d, "student.pt")):
+    if kind in ("small", "small_int8", "small2", "small2_int8"):
+        # SMALL_DIR/<checkpoint name>/student.pt, written by train/distill.py; round 2 in SMALL2_DIR
+        base = os.environ.get("SMALL2_DIR" if kind.startswith("small2") else "SMALL_DIR", "")
+        d = os.path.join(base, L["parseq"])
+        if not (os.path.exists(os.path.join(d, "student.pt")) and os.path.exists(os.path.join(d, "student.json"))):
             raise ValueError(f"no small reader for {L['name']} in {d}")
-        return ParseqSmall(d, ipocr_repo, int8=kind == "small_int8")
+        r = ParseqSmall(d, ipocr_repo, int8=kind.endswith("_int8"))
+        if kind.startswith("small2"):
+            r.name = r.name.replace("small_", "small2_", 1)
+        return r
     raise ValueError(kind)
