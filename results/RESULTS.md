@@ -13,6 +13,12 @@ typed by me from looking at each photo, so a few may be wrong.
 there match the sections below. The small readers trained on the Rutgers cluster will be
 added to the same report (`cluster/RUN.md`).
 
+**21 Dec: small readers.** The int8 small readers trained on the Rutgers cluster are
+7.4 MB each (big: 95 MB) and about 3.5 times faster per word. They beat the big readers on
+synthetic images in all seven languages but not on real photos: 60% of Kannada words on
+the 32 held-out Bengaluru signs (big 67%). Full table:
+[harness/REPORT_cluster_2026-12-21.md](harness/REPORT_cluster_2026-12-21.md).
+
 ## 0. English words on two-language signs (added 13 Dec, evening)
 
 Most Indian signs carry English next to the Indian-language text. Until now every word

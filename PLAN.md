@@ -40,8 +40,11 @@
 - [x] Slurm job, setup script and steps to run: `cluster/RUN.md`. Checked here on a short
       CPU run: after 400 small steps on made-up syllables only, it reads 25% of the clean
       Kannada test words (big reader 72%). The real numbers come from the cluster.
-- [ ] Run the six jobs, then score with the harness. Target: within a few points of the
-      big reader on real photos, at about 7 MB per language.
+- [x] Ran the six jobs on iLab (20-21 Dec), scored with the harness
+      (`results/harness/REPORT_cluster_2026-12-21.md`). int8 small reader: 7.4 MB, about
+      26 ms per word (big: 95 MB, about 90 ms). Synthetic: better than the big reader in all
+      seven languages. Real Kannada held-out: 60% of words (big 67%); IIITG low-resolution
+      pairs: 29% (big 44%). Short of the target on real photos.
 - [ ] If the small reader falls short: more steps, a bigger student (embed 256), or real
       crops for more languages (Bharat Scene Text, IndicSTR12).
 - [ ] Export the small readers to ONNX int8 for the phone.
