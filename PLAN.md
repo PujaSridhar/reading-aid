@@ -71,6 +71,7 @@
 - [x] App: one big button, the phone's camera, offline speech per word language, TalkBack
       labels, language switch, read a saved photo (`android/app`). Builds on the cluster:
       `cluster/build_app.sh`, which also scores the app's own reading code with round 2 inside.
+      Built 22 Dec: 110 MB; the app's reading finds 64% of words on unseen Kannada signs.
 - [ ] Run it on a phone: time from tap to first word on a budget phone (target under 2 s),
       offline voices for each language.
 - [ ] Aiming help (spoken cues before the photo), a camera view inside the app.

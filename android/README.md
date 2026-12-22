@@ -31,4 +31,7 @@ ONNX, reads the real photos as the Python pipeline does: 68% of Kannada words on
 held-out signs (Python 67%), 68% on the 54 tuning signs (Python 66%), 48% of the Kannada
 and 33% of the English words on the mixed pairs (Python 44% and 33%). 8-bit ONNX reads
 the 150 hard synthetic Kannada crops exactly as well as full size (97 each).
-The app itself has not been run on a phone yet.
+Built on the Rutgers cluster on 22 Dec (`cluster/build_app.sh`): a 110 MB app with all seven
+round 2 readers inside. Its own reading code, with those 8-bit files, finds 64% of Kannada
+words on the 32 held-out signs (round 2 in PyTorch 64%, big reader 67%), at about 0.7 s per
+photo on 4 cluster CPU threads. Not yet run on a phone.
