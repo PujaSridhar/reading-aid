@@ -1,7 +1,7 @@
 #!/bin/bash -l
 # Build the Android app on the login node (no GPU needed), with the small readers inside.
 #   bash cluster/build_app.sh          -> /common/users/$USER/reading-aid-work/reading-aid.apk
-# The first run downloads Java 17 (only if the node has no Java 17 or newer) and the Android
+# The first run downloads Java 17 (unless the node's Java is 17 to 21) and the Android
 # SDK command-line tools into $RA_ROOT, and shows the Android SDK licence: read it and type y
 # if you agree (the build can't go on without it).
 #   LANGS_ARG="kn hi" bash cluster/build_app.sh   only some languages (a smaller app)
@@ -11,8 +11,8 @@ cd "$RA_REPO"
 source "$VENV/bin/activate"
 SDK="$RA_ROOT/android-sdk"
 
-# 1. Java 17 or newer
-if ! java -version 2>&1 | grep -qE 'version "(1[7-9]|[2-9][0-9])'; then
+# 1. Java 17 to 21 (the Android build tools don't run on newer Java, such as the node's Java 25)
+if ! java -version 2>&1 | grep -qE 'version "(1[7-9]|2[01])[."]'; then
   if [ ! -x "$RA_ROOT/jdk/bin/java" ]; then
     echo "Getting Java 17 (Eclipse Temurin)..."
     mkdir -p "$RA_ROOT/jdk"
@@ -20,7 +20,10 @@ if ! java -version 2>&1 | grep -qE 'version "(1[7-9]|[2-9][0-9])'; then
       | tar xz -C "$RA_ROOT/jdk" --strip-components=1
   fi
   export JAVA_HOME="$RA_ROOT/jdk"; export PATH="$JAVA_HOME/bin:$PATH"
+else
+  export JAVA_HOME="$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")"
 fi
+echo "Java for the build: $("$JAVA_HOME/bin/java" -version 2>&1 | head -1)"
 
 # 2. Android SDK: command-line tools, platform 35, build tools 35
 if [ ! -x "$SDK/cmdline-tools/latest/bin/sdkmanager" ]; then
