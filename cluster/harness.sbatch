@@ -1,7 +1,7 @@
 #!/bin/bash -l
 # Score every reader on every test set (bench/harness.py), CPU only, one thread like a phone core.
 #   sbatch cluster/harness.sbatch            (all languages)
-#   sbatch --export=ALL,LANGS_ARG="kn hi" cluster/harness.sbatch
+#   LANGS_ARG="kn hi" READERS=small2,small2_int8 sbatch --export=ALL cluster/harness.sbatch
 #SBATCH --job-name=ra-harness
 #SBATCH --output=slurm-logs/%x-%j.out
 #SBATCH --nodes=1

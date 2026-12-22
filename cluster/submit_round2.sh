@@ -9,5 +9,6 @@ for l in kn mr ta te ml bn; do
   ids+=("$(sbatch --parsable -G 1 "$@" --export=ALL,LANG_CODE=$l cluster/round2.sbatch)")
 done
 dep="$(IFS=:; echo "${ids[*]}")"
-sbatch --dependency=afterany:"$dep" --export=ALL,READERS=small2,small2_int8 cluster/harness.sbatch
+# (READERS goes through the environment: sbatch --export splits values at commas)
+READERS=small2,small2_int8 sbatch --dependency=afterany:"$dep" --export=ALL cluster/harness.sbatch
 squeue -u "$USER"

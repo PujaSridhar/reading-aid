@@ -45,10 +45,12 @@
       26 ms per word (big: 95 MB, about 90 ms). Synthetic: better than the big reader in all
       seven languages. Real Kannada held-out: 60% of words (big 67%); IIITG low-resolution
       pairs: 29% (big 44%). Short of the target on real photos.
-- [ ] Round 2 (written 21 Dec, `cluster/submit_round2.sh`): start from round 1, 20,000 steps
+- [x] Round 2 (run 21-22 Dec, `cluster/submit_round2.sh`): start from round 1, 20,000 steps
       on words drawn onto real street photos, more blur and low resolution, Kannada real crops
-      at 35% (was 15%), best save picked on 400 held-out real Kannada crops as well as practice
-      images. Scored next to round 1 by the harness.
+      at 35% (was 15%). Kannada held-out 64% (round 1 60%, big 67%); tiny TV-caption words did
+      not improve (27%, big 44%). `results/harness/REPORT_cluster_2026-12-22_round2.md`.
+- [ ] Score round 2 at int8 (`READERS=small2_int8 sbatch --export=ALL cluster/harness.sbatch`).
+- [ ] A bigger real test set (her own photos): 72 held-out words can't separate 64% from 67%.
 - [ ] If round 2 still falls short: a bigger student (embed 256, about 13 MB int8), or real
       crops for more languages (Bharat Scene Text, IndicSTR12).
 - [ ] Export the small readers to ONNX int8 for the phone.

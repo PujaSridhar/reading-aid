@@ -19,6 +19,10 @@ synthetic images in all seven languages but not on real photos: 60% of Kannada w
 the 32 held-out Bengaluru signs (big 67%). Full table:
 [harness/REPORT_cluster_2026-12-21.md](harness/REPORT_cluster_2026-12-21.md).
 
+**22 Dec: round 2.** A second, shorter training round on words drawn onto real street
+photos brought the small Kannada reader to 64% of words on the held-out signs (round 1:
+60%, big: 67%). [harness/REPORT_cluster_2026-12-22_round2.md](harness/REPORT_cluster_2026-12-22_round2.md).
+
 ## 0. English words on two-language signs (added 13 Dec, evening)
 
 Most Indian signs carry English next to the Indian-language text. Until now every word
