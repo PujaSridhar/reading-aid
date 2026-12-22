@@ -16,6 +16,9 @@ New (14 Dec): one test harness that scores every reader on the same test sets
 training job for the Rutgers cluster that makes a reader about 7 MB instead of 95 MB
 ([cluster/RUN.md](cluster/RUN.md)).
 
+New (22 Dec): an offline Android app ([android/README.md](android/README.md)), built on the
+cluster with `bash cluster/build_app.sh`.
+
 ## Pipeline
 
 ```
@@ -69,6 +72,8 @@ Languages: `kn` Kannada, `hi` Hindi, `mr` Marathi, `ta` Tamil, `te` Telugu,
 - `train/` small reader training (`distill.py`), Wikipedia word lists (`words.py`),
   word crops from unlabelled photos (`make_crops.py`)
 - `cluster/` Slurm jobs and setup for the Rutgers iLab cluster; steps in `cluster/RUN.md`
+- `android/` the Android app and its shared Kotlin reading code (`android/README.md`);
+  `export/export_onnx.py` makes the ONNX files it reads with
 - `pipeline/` read_aloud.py (end to end), tts_espeak.py, export_easyocr_onnx.py
 - `data/` phrase and word lists per language; `real_kn/`, `real_hi/` and
   `real_mixed_kn/` labels (photos are fetched, not committed)

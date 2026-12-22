@@ -96,3 +96,22 @@ that starts by itself when they end and adds the round 2 readers to the existing
 grep -h SUMMARY slurm-logs/ra-round2-*.out
 cat results/harness/REPORT.md
 ```
+
+## The Android app
+
+Builds on the login node in about 10 minutes the first time, with the round 2 readers
+inside (round 1 if round 2 isn't there). The first run downloads Java 17 if the node has
+none, and the Android SDK, and shows Google's Android SDK licence: read it, and type `y`
+if you agree. It then scores the app's own reading code on the 32 unseen Bengaluru signs.
+
+```bash
+cd /common/users/$USER/reading-aid
+git pull
+bash cluster/build_app.sh
+```
+
+**Paste back:** the last few lines (the app's size and the `kn kotlin recall=...` line).
+
+Then, on your Mac: `scp <netid>@ilab1.cs.rutgers.edu:/common/users/<netid>/reading-aid-work/reading-aid.apk ~/Downloads/`
+and send the file to your Android phone (for example by Google Drive or a USB cable). On the
+phone, opening it asks you to allow installing apps from that source.

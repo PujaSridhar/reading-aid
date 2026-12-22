@@ -63,11 +63,17 @@
 - [ ] Test sets to add: medicine strips (name and expiry), currency notes, her own photos,
       an aiming test (needs its own scorer).
 
-## Android app
-- One big button, works with TalkBack, no internet. Language picked once in settings.
-- ONNX Runtime Mobile for the detector and reader; Android TextToSpeech with the
-  phone's own offline voice, eSpeak NG as fallback.
-- Test on a budget phone (2-3 GB RAM). Target under 2 s from tap to first word.
+## Android app (started 22 Dec)
+- [x] Readers exported to ONNX, 8-bit (`export/export_onnx.py`): about 10 MB each; 8-bit
+      reads as well as full size.
+- [x] Reading steps in plain Kotlin (`android/core`), scored on a desktop on the same
+      photos as the Python pipeline: the same accuracy (68% vs 67% on unseen Kannada signs).
+- [x] App: one big button, the phone's camera, offline speech per word language, TalkBack
+      labels, language switch, read a saved photo (`android/app`). Builds on the cluster:
+      `cluster/build_app.sh`, which also scores the app's own reading code with round 2 inside.
+- [ ] Run it on a phone: time from tap to first word on a budget phone (target under 2 s),
+      offline voices for each language.
+- [ ] Aiming help (spoken cues before the photo), a camera view inside the app.
 
 ## Users
 - 5 blind users through an NGO; words read right and time per read. Native speakers to

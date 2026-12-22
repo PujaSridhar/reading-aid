@@ -10,3 +10,8 @@ slurm-logs/
 data/words/
 data/crops/
 data/real_kn/src_all/
+android/app/src/main/assets/models/
+android/**/build/
+android/.gradle/
+android/jvm/.gradle/
+android/local.properties
