@@ -29,7 +29,7 @@ import java.util.concurrent.Executors
  * (no internet) and spoken, each word in its own language's voice. Every control has a
  * spoken label for TalkBack, and the result area announces itself when it changes.
  */
-class MainActivity : Activity(), TextToSpeech.OnInitListener {
+open class MainActivity : Activity(), TextToSpeech.OnInitListener {
     private lateinit var status: TextView
     private lateinit var readButton: Button
     private lateinit var galleryButton: Button
@@ -62,7 +62,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         super.onCreate(savedInstanceState)
         buildScreen()
         try {
-            val m = Models { name -> assets.open("models/$name").use { it.readBytes() } }
+            val m = Models { name -> modelBytes(name) }
             models = m
             langs = m.languages.keys.toList()
         } catch (e: Exception) {
@@ -74,6 +74,9 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         updateLangButton()
         tts = TextToSpeech(this, this)
     }
+
+    /** The model files ship inside the app; the desktop test (android/robotest) reads them from a folder. */
+    protected open fun modelBytes(name: String): ByteArray = assets.open("models/$name").use { it.readBytes() }
 
     private fun dp(v: Float) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, resources.displayMetrics).toInt()
 

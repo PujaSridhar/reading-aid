@@ -15,7 +15,9 @@ from the gallery. Android 10 or later.
   test photos with the same scoring as the harness.
 - `appcheck/` compiles the app's Kotlin against the Android framework classes from Maven
   Central, to catch mistakes without the Android SDK.
-- `jvm/` the desktop build of `core`, `evalcli` and `appcheck`: `gradle -p android/jvm :evalcli:installDist`.
+- `robotest/` runs the app's screen in a simulated Android 13 phone (Robolectric) on a desktop,
+  with the real models: see "Simulated phone test" below.
+- `jvm/` the desktop build of `core`, `evalcli`, `appcheck` and `robotest`: `gradle -p android/jvm :evalcli:installDist`.
 
 Models go in `app/src/main/assets/models` (`export/export_onnx.py` writes them; not committed).
 
@@ -35,3 +37,16 @@ Built on the Rutgers cluster on 22 Dec (`cluster/build_app.sh`): a 110 MB app wi
 round 2 readers inside. Its own reading code, with those 8-bit files, finds 64% of Kannada
 words on the 32 held-out signs (round 2 in PyTorch 64%, big reader 67%), at about 0.7 s per
 photo on 4 cluster CPU threads. Not yet run on a phone.
+
+## Simulated phone test (24 Dec)
+
+    MODELS_DIR=<folder with models.json> SIGN_PHOTO=<a sign photo> gradle -p android/jvm :robotest:test
+
+It opens the app in a simulated Android 13 phone and checks that the three buttons show and
+carry spoken labels for TalkBack, that Read a sign opens the camera app, and that a saved
+photo picked from the gallery is read and its lines handed to the speech engine in Kannada.
+Run on 24 Dec with the big Kannada reader on 4 held-out signs (23, 8, 66 and 72): all checks
+passed; it spoke "ರಾಮವಸತಿಗೃಹ", "ಬುದ್ದ ಪೂರ್ಣಿಮೆ / ಬಹುಜನ ವಿಮೋಚನಾ / ದಿನಾಚರಣೆ", "ಸಚಿ ರೈಡಲ್ ಹೌಸ್ / ಸ್ವೈಲ್ ಆಪ್ ಬೈಡ್"
+and "ಶ್ರೀಜಯ್ ದಂತಾಲಯ", about 3 s per photo including loading the models. Not covered: a real
+camera, a real voice, and real phone speed. androidx.test is only on Google's Maven, so the
+few classes Robolectric touches are stubbed in `robotest/src/test/java/androidx`.

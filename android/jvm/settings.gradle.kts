@@ -3,7 +3,8 @@
 pluginManagement { repositories { gradlePluginPortal(); mavenCentral() } }
 dependencyResolutionManagement { repositories { mavenCentral() } }
 rootProject.name = "reading-aid-jvm"
-include(":core", ":evalcli", ":appcheck")
+include(":core", ":evalcli", ":appcheck", ":robotest")
 project(":core").projectDir = file("../core")
 project(":evalcli").projectDir = file("../evalcli")
 project(":appcheck").projectDir = file("../appcheck")
+project(":robotest").projectDir = file("../robotest")
