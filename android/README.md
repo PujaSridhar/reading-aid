@@ -50,3 +50,29 @@ passed; it spoke "ರಾಮವಸತಿಗೃಹ", "ಬುದ್ದ ಪೂರ್
 and "ಶ್ರೀಜಯ್ ದಂತಾಲಯ", about 3 s per photo including loading the models. Not covered: a real
 camera, a real voice, and real phone speed. androidx.test is only on Google's Maven, so the
 few classes Robolectric touches are stubbed in `robotest/src/test/java/androidx`.
+
+## Wider checks (26 Dec)
+
+`robotest/.../WiderChecksTest.kt` runs in the same simulated phone (it reads the held-out
+list and photos from `data/real_kn`, or HELDOUT_TSV and HELDOUT_IMAGES):
+
+- All 32 held-out signs, one after another in one sitting: no errors, 66.7% of Kannada words
+  found (55.8% of what it said was right, 15 signs fully right), about 1.3 s per photo in
+  the simulated phone with the big Kannada reader. Same as the desktop runner.
+- A photo of a plain wall and a 16 x 12 photo: it says it couldn't find any text.
+- A file that isn't a photo: it says sorry, and the buttons work again.
+- An 8192-pixel-wide photo: read the same as the 4096-pixel original, about 12 MB extra memory.
+- A sideways photo with the camera's turn tag: read the same as upright. Without the tag
+  (rare: phone cameras write it) it reads the lines in the wrong order.
+- No Kannada voice: it shows the text and says, in English, how to add the voice.
+- Camera cancelled, or no camera app: it says so aloud, removes the empty photo, no crash.
+- The voice still starting when the reading is done: it speaks once the voice is ready.
+- Speech not working at all: the text shows with a note saying why it is silent.
+- The Language button goes round all seven languages, and the choice is kept after closing.
+- Leaving the app while it reads: no crash.
+
+Fixed on the way (26 Dec): the result text was a TalkBack live region, so with TalkBack on
+TalkBack and the app would both read the sign at once (now the app speaks every message
+itself, and says "Reading" when it starts); messages such as "No photo was taken" were only
+shown, not spoken; a voice that was slow to start, or failed, meant silence with no word why.
+Rebuild the app (`cluster/build_app.sh`) to get these fixes into the APK.

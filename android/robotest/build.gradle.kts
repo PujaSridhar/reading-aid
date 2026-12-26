@@ -46,6 +46,9 @@ tasks.test {
     dependsOn(roboConfig)
     environment("MODELS_DIR", System.getenv("MODELS_DIR") ?: file("../app/src/main/assets/models").absolutePath)
     environment("SIGN_PHOTO", System.getenv("SIGN_PHOTO") ?: "")
+    environment("HELDOUT_TSV", System.getenv("HELDOUT_TSV") ?: file("../../data/real_kn/heldout.tsv").absolutePath)
+    environment("HELDOUT_IMAGES", System.getenv("HELDOUT_IMAGES") ?: file("../../data/real_kn/src/Kannada Text Scene Images").absolutePath)
+    maxHeapSize = "4g"   // the huge-photo check makes an 8000-pixel-wide photo
     // Only the simulated Android 13 image is needed (the test runs on it).
     systemProperty("robolectric.enabledSdks", "33")
     // Robolectric downloads its simulated Android at the first run; ROBOLECTRIC_REPO points it at a mirror.

@@ -32,48 +32,10 @@ import java.util.Locale
  * The app's one screen in a simulated Android 13 phone, with the real models and a real photo.
  * What it can't cover: a real camera app, a real voice, and real phone speed.
  */
-/** The app's screen, with the model files read from MODELS_DIR instead of from inside an APK. */
-class TestActivity : MainActivity() {
-    override fun modelBytes(name: String): ByteArray = File(System.getenv("MODELS_DIR"), name).readBytes()
-    /** Hands the app the photo the gallery would return, through its own result handler. */
-    @Suppress("DEPRECATION")
-    fun deliverResult(requestCode: Int, resultCode: Int, data: Intent?) = onActivityResult(requestCode, resultCode, data)
-}
-
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [33])
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class MainActivityTest {
-
-    private fun buttons(a: Activity): List<Button> {
-        val out = ArrayList<Button>()
-        fun walk(v: View) {
-            if (v is Button) out.add(v)
-            if (v is ViewGroup) for (i in 0 until v.childCount) walk(v.getChildAt(i))
-        }
-        walk(a.window.decorView)
-        return out
-    }
-
-    /** The result text: the one TextView inside the screen's ScrollView. */
-    private fun statusText(a: Activity): String {
-        var t = ""
-        fun walk(v: View) {
-            if (v is ScrollView) { t = (v.getChildAt(0) as TextView).text.toString(); return }
-            if (v is ViewGroup) for (i in 0 until v.childCount) walk(v.getChildAt(i))
-        }
-        walk(a.window.decorView)
-        return t
-    }
-
-    private fun idleUntil(timeoutMs: Long, done: () -> Boolean) {
-        val end = System.currentTimeMillis() + timeoutMs
-        while (!done()) {
-            assertTrue("timed out", System.currentTimeMillis() < end)
-            Thread.sleep(50)
-            shadowOf(Looper.getMainLooper()).idle()
-        }
-    }
 
     @Test
     fun opensWithLabelledButtons() {

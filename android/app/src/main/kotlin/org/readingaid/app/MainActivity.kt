@@ -35,7 +35,8 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
     private lateinit var galleryButton: Button
     private lateinit var langButton: Button
     private var tts: TextToSpeech? = null
-    private var ttsReady = false
+    private var ttsState = TTS_STARTING
+    private var pendingSpeech: List<Pair<String, String>>? = null
     private val worker = Executors.newSingleThreadExecutor()
     private var models: Models? = null
     private var reader: Reader? = null
@@ -52,7 +53,7 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
             TAKE -> {
                 val uri = photoUri
                 if (resultCode == RESULT_OK && uri != null) readPhoto(uri, deleteAfter = true)
-                else { uri?.let { contentResolver.delete(it, null, null) }; show("No photo was taken.") }
+                else { uri?.let { contentResolver.delete(it, null, null) }; say("No photo was taken.") }
             }
             PICK -> data?.data?.let { readPhoto(it, deleteAfter = false) }
         }
@@ -66,7 +67,7 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
             models = m
             langs = m.languages.keys.toList()
         } catch (e: Exception) {
-            show("The reading models are missing from this build of the app.")
+            say("The reading models are missing from this build of the app.")
             readButton.isEnabled = false; galleryButton.isEnabled = false
         }
         val saved = getPreferences(MODE_PRIVATE).getString("lang", null)
@@ -114,7 +115,8 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
         status = TextView(this).apply {
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 24f)
             gravity = Gravity.START
-            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            // Not a live region: the app speaks every message itself, and TalkBack reading the
+            // same text at the same time would talk over it.
             text = "Point the camera at a sign, about an arm's length away."
         }
         val scroll = ScrollView(this).apply { addView(status) }
@@ -146,7 +148,7 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
             put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Reading Aid")
         }
         val uri = contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
-        if (uri == null) { show("The phone wouldn't let the app save a photo."); return }
+        if (uri == null) { say("The phone wouldn't let the app save a photo."); return }
         photoUri = uri
         val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
             .putExtra(MediaStore.EXTRA_OUTPUT, uri)
@@ -156,7 +158,7 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
             startActivityForResult(intent, TAKE)
         } catch (e: Exception) {
             contentResolver.delete(uri, null, null)
-            show("No camera app was found on this phone.")
+            say("No camera app was found on this phone.")
         }
     }
 
@@ -166,10 +168,14 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
 
     private fun show(msg: String) { status.text = msg }
 
+    /** Show a message and say it aloud in English. */
+    private fun say(msg: String) { show(msg); speak(listOf(msg to "en")) }
+
     private fun readPhoto(uri: Uri, deleteAfter: Boolean) {
         val m = models ?: return
         setBusy(true)
         show("Reading…")
+        if (ttsState != TTS_FAILED) speak(listOf("Reading." to "en"))
         val language = lang
         worker.execute {
             try {
@@ -244,8 +250,11 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
 
     private fun speak(parts: List<Pair<String, String>>) {
         val t = tts
-        if (t == null || !ttsReady) return
-        t.stop()
+        when {
+            ttsState == TTS_STARTING -> { pendingSpeech = parts; return }   // spoken once the voice is ready
+            t == null || ttsState == TTS_FAILED -> { noSpeechNote(); return }
+        }
+        t!!.stop()
         val missing = LinkedHashSet<String>()
         for ((text, code) in parts) {
             if (code == "pause") { t.playSilentUtterance(400, TextToSpeech.QUEUE_ADD, "u${utterance++}"); continue }
@@ -263,10 +272,29 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
         }
     }
 
-    companion object { private const val TAKE = 1; private const val PICK = 2 }
+    companion object {
+        private const val TAKE = 1; private const val PICK = 2
+        private const val TTS_STARTING = 0; private const val TTS_READY = 1; private const val TTS_FAILED = 2
+    }
 
     override fun onInit(result: Int) {
-        ttsReady = result == TextToSpeech.SUCCESS
+        runOnUiThread {
+            if (result == TextToSpeech.SUCCESS) {
+                ttsState = TTS_READY
+                pendingSpeech?.let { pendingSpeech = null; speak(it) }
+            } else {
+                ttsState = TTS_FAILED
+                if (pendingSpeech != null) { pendingSpeech = null; noSpeechNote() }
+            }
+        }
+    }
+
+    /** With no working voice, add a note under the text and let TalkBack, if it is on, read it all. */
+    private fun noSpeechNote() {
+        val msg = "Speech isn't working on this phone, so I can't read aloud. Check Settings, under Text-to-speech output."
+        val cur = status.text.toString()
+        if (!cur.contains(msg)) show(if (cur.isBlank()) msg else "$cur\n\n$msg")
+        status.announceForAccessibility(status.text)
     }
 
     override fun onDestroy() {
